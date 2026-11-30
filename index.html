@@ -4313,6 +4313,37 @@
     body.reviewing .game-box{grid-template-columns:minmax(0,720px) minmax(0,1fr)}
   }
 </style>
+<style id="v28-chesscom">
+  /* ===== v28: Chess.com-like Play game screen =====
+     The move-bar arrows were display:none on every theme except
+     Marine, and the Play Options button was display:none too — both
+     are the point of this version, so both are shown here. The extra
+     Play controls (New game, Save / Export PGN / Flip, the Auto-hint
+     and Engine switches) leave the main screen for the Options sheet:
+     their buttons stay in the DOM and the Options rows press them. */
+  .bot-nav-arrow{display:inline-flex !important;width:34px;height:34px;flex:none;align-items:center;justify-content:center}
+  .bot-nav-arrow:disabled{opacity:.28}
+  #botOptionsBtn{display:flex !important}
+  body[data-view="bot"] .bot-controls .play-toggles,
+  body[data-view="bot"] #botNewBtn{display:none !important}
+  body[data-view="bot"] .bot-controls .bot-btnrow ~ .bot-btnrow{display:none !important}
+  .bot-moves{min-height:46px}
+  /* Captured-pieces corners, directly above the board, Chess.com style:
+     small piece icons at the far left and far right, +N for the side ahead. */
+  .v28-capcorners{display:flex;justify-content:space-between;align-items:center;min-height:24px;padding:0 2px;margin-bottom:2px}
+  .v28-capcorners .v28-caps{display:flex;align-items:center;min-width:0}
+  .v28-capcorners .v28-capright{justify-content:flex-end}
+  .v28-capcorners img{width:19px;height:19px;margin-right:-5px;vertical-align:middle}
+  .v28-capcorners img:last-child{margin-right:0}
+  .v28-capcorners .v28-mat{font-weight:800;font-size:13px;margin-left:6px;color:var(--ink);vertical-align:middle}
+  /* Clickable move tokens in the move bar; the move being viewed is underlined. */
+  #botMoveList .v28-mv,#pzMoveList .v28-mv{cursor:pointer;padding:1px 3px;border-radius:5px}
+  #botMoveList .v28-mv.v28-cur,#pzMoveList .v28-mv.v28-cur{text-decoration:underline;text-underline-offset:3px;font-weight:800}
+  /* While browsing an old move, the bubble spotlights that move's entry
+     and dims the rest, so the previous bubble is what you see. */
+  .bubble-scroll.v28-browsing .ch-entry{opacity:.45}
+  .bubble-scroll.v28-browsing .ch-entry.v28-viewed{opacity:1;outline:2px solid var(--accent,#769656);outline-offset:1px}
+</style>
 </head>
 <body data-view="home">
   <div id="splashOverlay" aria-hidden="true">
@@ -4452,6 +4483,7 @@
         <span class="mat" id="matTop"></span>
       </div>
       <div class="board-slot">
+        <div class="v28-capcorners" id="pzCapCorners" aria-label="Captured pieces"><span class="v28-caps v28-capleft" id="pzCapLeft"></span><span class="v28-caps v28-capright" id="pzCapRight"></span></div>
         <div class="board" id="board" role="application" aria-label="Chess board. Tap a piece, then tap a square to move."></div>
       </div>
       <div class="player-bar" aria-label="You">
@@ -4550,6 +4582,7 @@
         <span class="bot-clock" id="botClockTop" hidden>10:00</span>
       </div>
       <div class="bot-board-slot">
+        <div class="v28-capcorners" id="botCapCorners" aria-label="Captured pieces"><span class="v28-caps v28-capleft" id="botCapLeft"></span><span class="v28-caps v28-capright" id="botCapRight"></span></div>
         <div class="board" id="botBoard" role="application" aria-label="Play chess board. Tap a piece, then tap a square to move."></div>
       </div>
       <div class="player-bar" aria-label="You">
@@ -4572,9 +4605,9 @@
         <button id="botNewBtn" type="button" class="bot-newbtn">+ New game</button>
         <div class="bot-btnrow">
           <button id="botOptionsBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg><span>Options</span></button>
-          <button id="botHintBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.4 1 2.3h6c0-.9.4-1.8 1-2.3A7 7 0 0 0 12 2z"/></svg><span>Hint</span></button>
-          <button id="botUndoBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5A5.5 5.5 0 0 1 20 14.5 5.5 5.5 0 0 1 14.5 20H11"/></svg><span>Take back</span></button>
           <button id="botResignBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 22V4c4-2 8 2 12 0v10c-4 2-8-2-12 0"/></svg><span id="botResignLabel">Resign</span></button>
+          <button id="botHintBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.4 1 2.3h6c0-.9.4-1.8 1-2.3A7 7 0 0 0 12 2z"/></svg><span>Hint</span></button>
+          <button id="botUndoBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5A5.5 5.5 0 0 1 20 14.5 5.5 5.5 0 0 1 14.5 20H11"/></svg><span>Undo</span></button>
         </div>
         <div class="bot-btnrow" style="margin-top:8px">
           <button id="botSaveBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h12a.5.5 0 0 1 .5.5v16.5l-6.5-4-6.5 4V4a.5.5 0 0 1 .5-.5z"/></svg><span>Save game</span></button>
@@ -4600,6 +4633,7 @@
         <button id="optMarks" type="button" aria-pressed="true">Move signs · On</button>
         <button id="optArrows" type="button" aria-pressed="true">Best-move arrows · On</button>
         <button id="optFocusMode" type="button" aria-pressed="false">Focus mode · Off</button>
+        <button id="optCoach" type="button">Change coach</button>
         <button id="optSettings" type="button">Settings</button>
       </div>
       <div class="play-setup-actions">
@@ -4623,6 +4657,7 @@
         <button id="optPzMarks" type="button" aria-pressed="true">Move signs · On</button>
         <button id="optPzArrows" type="button" aria-pressed="true">Best-move arrows · On</button>
         <button id="optPzFocusMode" type="button" aria-pressed="false">Focus mode · Off</button>
+        <button id="optPzCoach" type="button">Change coach</button>
         <button id="optPzSettings" type="button">Settings</button>
       </div>
       <div class="play-setup-actions">
@@ -8217,6 +8252,11 @@ function renderPlayerBars(){
   var mt = mat(oppColor), mb = mat(youColor);
   $("matTop").textContent = mt > 0 ? "+" + mt : "";
   $("matBot").textContent = mb > 0 ? "+" + mb : "";
+  /* v28: captured-pieces corners above the board, same as Play — left
+     is what White took, right is what Black took, +N for the side ahead. */
+  var pcL = $("pzCapLeft"), pcR = $("pzCapRight");
+  if (pcL) pcL.innerHTML = capsHtml(capturedBy.w, "w") + (mat("w") > 0 ? '<span class="v28-mat">+' + mat("w") + "</span>" : "");
+  if (pcR) pcR.innerHTML = capsHtml(capturedBy.b, "b") + (mat("b") > 0 ? '<span class="v28-mat">+' + mat("b") + "</span>" : "");
 }
 function setStatus(){
   var chip = $("turnChip"), st = $("stateChip");
@@ -8247,6 +8287,17 @@ function setStatus(){
 
 /* Puzzle screen bottom area, mirroring the bot screen exactly:
    "Your move." line, a Material row and a move-list bar with a copy button. */
+/* v28: same clickable move tokens as the Play board — tap a move to
+   view it and its coach bubble; the viewed move is underlined. */
+function pzMoveListHtml(){
+  var cur = pzBrowse >= 0 ? pzBrowse : playedSans.length;
+  var out = [];
+  for (var i = 0; i < playedSans.length; i += 2){
+    out.push('<span class="v28-mv' + (i === cur - 1 ? ' v28-cur' : '') + '" data-ply="' + (i + 1) + '">' + (i / 2 + 1) + '. ' + escHtml(playedSans[i]) + (settings.showMarks !== false && pzMarks[i] ? escHtml(pzMarks[i].glyph) : '') + '</span>');
+    if (playedSans[i + 1]) out.push('<span class="v28-mv' + (i + 1 === cur - 1 ? ' v28-cur' : '') + '" data-ply="' + (i + 2) + '">' + escHtml(playedSans[i + 1]) + (settings.showMarks !== false && pzMarks[i + 1] ? escHtml(pzMarks[i + 1].glyph) : '') + '</span>');
+  }
+  return out.join("  ");
+}
 function renderPuzzleInfo(){
   var tt = $("pzTurnText");
   if (tt) tt.textContent = pzBrowse >= 0 ? ("Viewing move " + pzBrowse + " of " + playedSans.length + " — tap Play from here or one of your pieces to change the line from here; › returns to the live position.") : !cur ? "Your move." : finished ? (revealed ? "Solution shown." : "Puzzle solved ✓") : busy ? "Opponent is replying…" : "Your move.";
@@ -8256,10 +8307,7 @@ function renderPuzzleInfo(){
   if (ml){
     if (!playedSans.length) ml.textContent = "No moves yet";
     else {
-      var out = [];
-      for (var i = 0; i < playedSans.length; i += 2)
-        out.push((i / 2 + 1) + ". " + playedSans[i] + (settings.showMarks !== false && pzMarks[i] ? pzMarks[i].glyph : "") + (playedSans[i + 1] ? " " + playedSans[i + 1] + (settings.showMarks !== false && pzMarks[i + 1] ? pzMarks[i + 1].glyph : "") : ""));
-      ml.textContent = out.join("  ");
+      ml.innerHTML = pzMoveListHtml();
       pzStripShow();
     }
   }
@@ -9491,6 +9539,7 @@ function pzGoTo(k){
     }
   }
   renderPlayerBars(); renderPuzzleInfo();
+  showBubbleForPly("pz", k);
 }
 /* Play from here: while browsing, make the viewed position the live
    one. The line is cut at the viewed move — the moves after it, their
@@ -9522,6 +9571,7 @@ function pzBranch(){
   var sb = $("summaryBox"); if (sb) sb.classList.remove("show");
   selected = null; legalSel = []; hintSquares = []; wrongSq = null;
   renderBoard(); resetView(); renderPlayerBars(); renderPuzzleInfo(); pzNavUI();
+  restoreBubbleLive("pz");
   try { renderBranchBar(); } catch(e){}
   playSound("move");
   var step = cur.moves[ply];
@@ -9540,6 +9590,7 @@ function pzExitBrowse(){
   if (pzLive){ state = pzLive.state; capturedBy = pzLive.capturedBy; lastMove = pzLive.lastMove; pzLive = null; }
   selected = null; legalSel = []; hintSquares = []; wrongSq = null;
   renderBoard(); resetView(); renderPlayerBars(); renderPuzzleInfo();
+  restoreBubbleLive("pz");
   /* If browsing cancelled a reply that was still on its way (the
      player stepped back in the 500ms before it landed), the reply
      is owed again now that we are back at the live position. */
@@ -9554,6 +9605,7 @@ $("btnMvFwd").addEventListener("click", function(){
   if (ml) ml.scrollBy({ left: Math.max(60, Math.round(ml.clientWidth * 0.8)), behavior: "smooth" });
 });
 $("pzMoveList").addEventListener("scroll", function(){ pzNavUI(); });
+$("pzMoveList").addEventListener("click", function(e){ if (viewerMode) return; var t = e.target && e.target.closest ? e.target.closest(".v28-mv") : null; if (t) pzGoTo(+t.getAttribute("data-ply")); });
 $("btnMvEnd").addEventListener("click", function(){ if (viewerMode){ viewerGoTo(viewerEnd()); return; } pzExitBrowse(); });
 $("btnMvBranch").addEventListener("click", function(){ pzBranch(); });
 var prevView = "home";
@@ -12166,9 +12218,21 @@ function botMoveListText(){
   }
   return out.join("  ");
 }
+/* v28: the move bar is clickable Chess.com-style tokens — tap a move to
+   view it (and its coach bubble), and the move being viewed is
+   underlined. `cur` is the ply count being viewed (live = all plies). */
+function botMoveListHtml(){
+  var cur = botBrowse >= 0 ? botBrowse : botSans.length;
+  var out = [];
+  for (var i = 0; i < botSans.length; i += 2){
+    out.push('<span class="v28-mv' + (i === cur - 1 ? ' v28-cur' : '') + '" data-ply="' + (i + 1) + '">' + (i / 2 + 1) + '. ' + escHtml(botSans[i]) + (botMarks[i] ? escHtml(botMarks[i].glyph) : '') + '</span>');
+    if (botSans[i + 1]) out.push('<span class="v28-mv' + (i + 1 === cur - 1 ? ' v28-cur' : '') + '" data-ply="' + (i + 2) + '">' + escHtml(botSans[i + 1]) + (botMarks[i + 1] ? escHtml(botMarks[i + 1].glyph) : '') + '</span>');
+  }
+  return out.join("  ");
+}
 function renderBotInfo(){
   var ml = $("botMoveList");
-  ml.textContent = botSans.length ? botMoveListText() : "No moves yet";
+  ml.innerHTML = botSans.length ? botMoveListHtml() : "No moves yet";
   botStripShow();
   var diff = 0, i;
   for (i = 0; i < 64; i++) if (botState.b[i]) diff += (botState.b[i][0] === "w" ? 1 : -1) * VAL[botState.b[i][1]];
@@ -12202,6 +12266,12 @@ function renderBotInfo(){
   var mte = $("botMatTop"), mbe = $("botMatBot");
   if (mte) mte.textContent = mt > 0 ? "+" + mt : "";
   if (mbe) mbe.textContent = mb > 0 ? "+" + mb : "";
+  /* v28: captured-pieces corners above the board — left is what White
+     took (black pieces), right is what Black took (white pieces),
+     with +N on the side that is ahead on material. */
+  var ccL = $("botCapLeft"), ccR = $("botCapRight");
+  if (ccL) ccL.innerHTML = capHtml(botCaptured.w, "w") + (capMat("w") > 0 ? '<span class="v28-mat">+' + capMat("w") + "</span>" : "");
+  if (ccR) ccR.innerHTML = capHtml(botCaptured.b, "b") + (capMat("b") > 0 ? '<span class="v28-mat">+' + capMat("b") + "</span>" : "");
   botClockRender();
 }
 function botGameEndCheck(){
@@ -13088,6 +13158,7 @@ function botGoTo(k){
     }
   }
   renderBotInfo();
+  showBubbleForPly("bot", k);
   botSetTurn("Viewing move " + k + " of " + n + " — tap Play from here or one of your pieces to change the line from here; › returns to the live position.");
   botNavUI();
 }
@@ -13121,6 +13192,7 @@ function botBranch(){
   pendingUserPart = "";
   clearBestArrow("bot");
   resetBotView(); renderBotSquares(); renderBotInfo(); botNavUI();
+  restoreBubbleLive("bot");
   playSound("move");
   if (botGameEndCheck()){ try { runEnginePanel("bot"); } catch(e){} return true; }
   if (botFreeMode() || botRetryActive){
@@ -13148,6 +13220,7 @@ function botExitBrowse(){
   if (botLive){ botState = botLive.state; botCaptured = botLive.captured; botLastMove = botLive.lastMove; botLive = null; }
   botSelected = null; botLegalSel = []; botHintSq = [];
   resetBotView(); renderBotSquares(); renderBotInfo();
+  restoreBubbleLive("bot");
   botSetTurn(botOver ? "Game over." : botBusy ? "Bot is thinking…" : botFreeMode() ? (botState.turn === "w" ? "White to move." : "Black to move.") : "Your move.");
   botNavUI();
   try { runEnginePanel("bot"); } catch(e){}
@@ -13161,6 +13234,7 @@ $("botMvFwd").addEventListener("click", function(){
   if (ml) ml.scrollBy({ left: Math.max(60, Math.round(ml.clientWidth * 0.8)), behavior: "smooth" });
 });
 $("botMoveList").addEventListener("scroll", function(){ botNavUI(); });
+$("botMoveList").addEventListener("click", function(e){ var t = e.target && e.target.closest ? e.target.closest(".v28-mv") : null; if (t) botGoTo(+t.getAttribute("data-ply")); });
 $("botBranchBtn").addEventListener("click", function(){ botBranch(); });
 /* ================= coach history — inside the bubble =================
    There is no log box outside the coach bubble. Every coach
@@ -13187,6 +13261,51 @@ function setCurrentCoachEntry(kind, entry){
   var oldSp = $(spId); if (oldSp && oldSp !== entry.querySelector(".ch-text")) oldSp.removeAttribute("id");
   var t = entry.querySelector(".ch-text"); if (t) t.id = spId;
   if (kind === "pz") pzCurEntry = entry; else botCurEntry = entry;
+}
+/* ================= v28: bubble history while stepping back =================
+   Stepping back used to move the board but leave the coach bubble on the
+   newest move. Now the bubble follows the viewed ply: the review entry
+   recorded for that ply (botLogEls / pzLogEls, keyed by ply index) is
+   spotlighted and scrolled into view, and returning to the live
+   position restores the newest entry. A ply with no recorded review
+   entry leaves the bubble alone rather than blanking it. */
+function bubbleEntryForPly(kind, k){
+  if (k <= 0) return null;
+  var map = kind === "pz" ? pzLogEls : botLogEls;
+  if (map && map[k - 1] && map[k - 1].parentNode) return map[k - 1];
+  var sans = kind === "pz" ? playedSans : botSans;
+  var sc = coachScrollEl(kind);
+  if (sc && sans[k - 1]){
+    var kids = sc.children;
+    for (var i = 0; i < kids.length; i++){
+      var sEl = kids[i].querySelector(".rv-san");
+      if (sEl && sEl.textContent === sans[k - 1]) return kids[i];
+    }
+  }
+  return null;
+}
+function showBubbleForPly(kind, k){
+  var sc = coachScrollEl(kind);
+  if (!sc) return;
+  var entries = sc.querySelectorAll(".ch-entry");
+  var target = bubbleEntryForPly(kind, k);
+  if (!target && k <= 0) target = entries[0] || null;
+  if (!target) return;
+  sc.classList.add("v28-browsing");
+  for (var i = 0; i < entries.length; i++) entries[i].classList.remove("v28-viewed");
+  target.classList.add("v28-viewed");
+  setCurrentCoachEntry(kind, target);
+  try { sc.scrollTop = Math.max(0, target.offsetTop - 4); } catch(e){}
+}
+function restoreBubbleLive(kind){
+  var sc = coachScrollEl(kind);
+  if (!sc) return;
+  sc.classList.remove("v28-browsing");
+  var entries = sc.querySelectorAll(".ch-entry");
+  for (var i = 0; i < entries.length; i++) entries[i].classList.remove("v28-viewed");
+  var last = sc.lastElementChild;
+  if (last) setCurrentCoachEntry(kind, last);
+  scrollCoachBubble(kind);
 }
 function currentCoachEntry(kind){
   var cur = kind === "pz" ? pzCurEntry : botCurEntry;
@@ -13258,7 +13377,7 @@ function appendCoachLine(kind, text){
 }
 function clearReviewLog(kind){
   var sc = coachScrollEl(kind);
-  if (sc) sc.innerHTML = "";
+  if (sc){ sc.innerHTML = ""; sc.classList.remove("v28-browsing"); }
   if (kind === "pz"){ pzLogEls = {}; pzCurEntry = null; lastWrongPzLogEl = null; } else { botLogEls = {}; botCurEntry = null; }
 }
 function addReviewEntry(kind, actorKey, san, text, plyIndex){
@@ -15267,6 +15386,8 @@ setHomeTab("puzzles");  // the Puzzles tab is the default tab, and it shows the 
   optClick("optPgn", "botPgnBtn"); optClick("optFlip", "botFlipBtn");
   var os = el("optSettings");
   if (os) os.addEventListener("click", function(){ closeOptions(); try { showView("settings"); } catch(e){} });
+  var oc2 = el("optCoach");
+  if (oc2) oc2.addEventListener("click", function(){ closeOptions(); try { openCharPicker(); } catch(e){} });
   /* Puzzle Options sheet (everything the puzzle screen's Compact
      row tucks away: Solution, Flip, Save, Prev / Next and the two
      switches — each row simply presses the real button) */
@@ -15281,6 +15402,8 @@ setHomeTab("puzzles");  // the Puzzles tab is the default tab, and it shows the 
     b.addEventListener("click", function(){ closePzOptions(); var t2 = el(target); if (t2) t2.click(); });
   }
   pzOptClick("optPzSolution", "btnSolution"); pzOptClick("optPzFlip", "btnFlip");
+  var opc = el("optPzCoach");
+  if (opc) opc.addEventListener("click", function(){ closePzOptions(); try { openCharPicker(); } catch(e){} });
   pzOptClick("optPzSave", "btnSavePuzzle"); pzOptClick("optPzPrev", "btnPrev");
   pzOptClick("optPzNext", "btnNavNext");
   var opi = el("optPzImportPgn");
@@ -15367,13 +15490,13 @@ setHomeTab("puzzles");  // the Puzzles tab is the default tab, and it shows the 
     try { syncBotEloRuler(); } catch(e){}
     try { renderBotEloLine(); } catch(e){}
   });
-  /* Marine renames Take back to Undo, like the reference screen */
+  /* v28: the button is Undo on every theme, like the Chess.com bar —
+     it used to say "Take back" unless the theme was Marine. */
   function syncMarineLabels(){
     var u = el("botUndoBtn");
     if (u){
       var sp = u.querySelector("span");
-      var txt = (document.body.classList.contains("theme-marine") || document.body.classList.contains("ctl-compact")) ? "Undo" : "Take back";
-      if (sp) sp.textContent = txt; else u.textContent = txt;
+      if (sp) sp.textContent = "Undo"; else u.textContent = "Undo";
     }
   }
   new MutationObserver(syncMarineLabels).observe(document.body, { attributes:true, attributeFilter:["class"] });
