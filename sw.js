@@ -1,7 +1,7 @@
 /* Chaturanga service worker: cache the site's own files so the installed
    app opens fast and works offline. Only same-origin files listed below are
    cached; Lichess/Stockfish requests always go to the network. */
-var CACHE = 'chaturanga-v28';
+var CACHE = 'chaturanga-v28-1';
 var FILES = [
   "index.html",
   "manifest.json",
@@ -21,6 +21,7 @@ var FILES = [
   "assets/manifest-space.json",
   "assets/manifest-space2.json",
   "assets/manifest-jungle.json",
+  "assets/manifest-miami.json",
   "icon-192.png",
   "icon-512.png",
   "icon-maskable-512.png",
@@ -135,8 +136,16 @@ var FILES = [
   "assets/sounds/nature-promote.mp3"
 ];
 self.addEventListener('install', function (e) {
-  e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(FILES); })
-    .then(function () { return self.skipWaiting(); }));
+  /* v28.4: add files one by one — a single missing file used to fail
+     the whole atomic addAll() and the worker never installed. A bad
+     entry is now skipped and logged instead. */
+  e.waitUntil(caches.open(CACHE).then(function (c) {
+    return Promise.all(FILES.map(function (f) {
+      return c.add(f).catch(function (err) {
+        try { console.warn('[sw] skip precache', f, err); } catch (e2) {}
+      });
+    }));
+  }).then(function () { return self.skipWaiting(); }));
 });
 self.addEventListener('activate', function (e) {
   e.waitUntil(caches.keys().then(function (keys) {
@@ -146,6 +155,19 @@ self.addEventListener('activate', function (e) {
 });
 self.addEventListener('fetch', function (e) {
   if (e.request.method !== 'GET') return;
+  /* v28.4: Stockfish JS from the CDN is runtime-cached (network-first,
+     cache fallback) so the bot keeps working offline after one online
+     load; everything else is cache-first as before. */
+  if (e.request.url.indexOf('stockfish.js') !== -1) {
+    e.respondWith(fetch(e.request).then(function (res) {
+      try {
+        var copy = res.clone();
+        caches.open(CACHE).then(function (c) { c.put(e.request, copy); });
+      } catch (err) {}
+      return res;
+    }).catch(function () { return caches.match(e.request); }));
+    return;
+  }
   e.respondWith(caches.match(e.request).then(function (hit) {
     if (hit) return hit;
     return fetch(e.request);
