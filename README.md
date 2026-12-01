@@ -3,10 +3,13 @@
 A chess app that runs as a single-page web app — play against a bot, solve puzzles, and replay legendary matches, with a coach that explains your moves.
 
 **Live site:** https://suryansh9016-bot.github.io/chaturanga/
-**Latest version:** v28.12 — 1 Dec 2026, “Deploy v28.12: Explainer (Classic/Dynamic/Human-like), Review polish, v28.2–v28.11 fixes, sw v28-12”, building on v28.1 “Deploy v28.1: design system, homepage, Game Review, stability, sw v28-1” (commit `b3dadd9`)
+**Latest version:** v28.15 — 1 Dec 2026, “Deploy v28.15: bot 5s think, tiles + icon splash, Stockfish Review graph, Green/Bubble/board-scroll defaults, sw v28-15”, building on v28.12 “Deploy v28.12: Explainer (Classic/Dynamic/Human-like), Review polish, v28.2–v28.11 fixes, sw v28-12” (commit `b192b4f`)
 
 ## What it does
 
+- **v28.15 — defaults: Green theme, Bubble coach, board-scroll** — the screenshot theme (warm charcoal `#262421` / `#302E2B`, OG green `#81B64C`) confirmed as the factory default Green theme, with a one-time migration moving saved blue/dark themes to Green (deliberate Miami/Jungle/Space picks untouched). Bubble coach mode is now the default for Green (fresh users get the white single bubble; an explicit Text-box pick is still respected). “Scroll the page from the board” is now ON by default, with a touch guard so dragging one of your own pieces still moves the piece while dragging elsewhere on the board scrolls the page.
+- **v28.14 — Review graph uses real Stockfish evals** — the Game Review eval graph now reads real per-ply Stockfish evals stored as moves are played (zero extra engine work for live games), filling missing plies with depth-10 searches when Review opens; the heuristic remains only as a fallback. Also fixed negative evals losing their minus sign in graph titles.
+- **v28.13 — bot thinks 5s, polished tiles, icon-only splash** — the bot now waits 5 seconds before each move (cancellable on resign/new game) so it feels like a real person thinking. Play setup side tiles use crisp Merida SVGs instead of thin Unicode king/queen glyphs. The splash screen is only the app icon (the dark-grey 3D knight), no text, lingering ~1.5s.
 - **v28.12 — Explainer + Game Review polish** — Settings → Coach → “How the coach explains”: Classic (the coach as before), Dynamic (Stockfish + a deterministic rule-based explainer — every move classified Brilliant / Great / Best / Excellent / Good / Book / Inaccuracy / Mistake / Blunder / Missed Win from eval loss *and* position context, with the real reason: what it wins, hangs or misses), and Human-like (Dynamic spoken like a real coach beside you — conversational, varied, asks questions, explains why not just what). No generative AI or external APIs. Game Review now shows accuracy % and classification counts, per-move explanations with best continuation, a tappable eval graph, and three modes: Quick Review, Deep Analysis and Learn From Mistakes.
 - **v28.2–v28.11 — cumulative UI fixes** — warm charcoal theme with OG green accent and classic green board; docked 2-row Play bar (Options + side tiles + full-width Play); borderless 5-zone game screen with edge-to-edge board and flat squares; universal full-screen window template for Onboarding/Setup/Settings; compact Learn/Daily Puzzle row and text-first Puzzle Packs; “Only in Chaturanga” removed and per-view scroll memory; compact centred Options modal, Engine Panel toggle hiding the eval bar, coach bubble fixes (dark text, attached tail, locked box, avatar steppers), shaded Staunton Merida pieces, figurine move bar, single-box coach bubbles, and crisp 18px move-bar / 16px captured-piece Merida silhouettes.
 - **v28.1 — design system, homepage, Game Review, stability** — one consistent Forest design system; smaller hero and dense opening cards; an “Only in Chaturanga” section surfacing alien coaches, Stockfish Best move + Game Review, live Lichess puzzles, openings/courses, famous games and PGN export. Game Review with per-move ?? / ? / ! / !! marks, eval, coach bubble, and Show / Best / Retry / Next. Stability: castling, en passant, promotion, checkmate/stalemate, exact undo, PGN import/export, and resume of an unfinished game after reload.
@@ -24,7 +27,7 @@ A chess app that runs as a single-page web app — play against a bot, solve puz
 No build step — it is a static site:
 
 1. Open https://suryansh9016-bot.github.io/chaturanga/ , or open `index.html` locally.
-2. The repo also ships `manifest.json` and `sw.js` (service worker, currently v28-12).
+2. The repo also ships `manifest.json` and `sw.js` (service worker, currently v28-15).
 
 ## Android app
 
@@ -32,4 +35,4 @@ The Android app is a separate repo, `chaturanga-apk` — a minimal WebView wrapp
 
 ## Status
 
-Actively developed: 51 commits between 15 Nov–30 Nov 2026, from v8 to v28, plus the v28.12 deploy on 1 Dec 2026. No open issues as of 28 Nov 2026.
+Actively developed: 51 commits between 15 Nov–30 Nov 2026, from v8 to v28, plus the v28.12 deploy on 1 Dec 2026 and the v28.15 deploy the same day. No open issues as of 28 Nov 2026.
