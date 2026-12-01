@@ -3,10 +3,11 @@
 A chess app that runs as a single-page web app — play against a bot, solve puzzles, and replay legendary matches, with a coach that explains your moves.
 
 **Live site:** https://suryansh9016-bot.github.io/chaturanga/
-**Latest version:** v28.17 — 1 Dec 2026, “Deploy v28.17: Moss default coach, Merida verified default, board overflow fix, Game Review overhaul, Coach Move Delay, sw v28-17”, building on v28.15 “Deploy v28.15: bot 5s think, tiles + icon splash, Stockfish Review graph, Green/Bubble/board-scroll defaults, sw v28-15” (commit `55a29d7a`)
+**Latest version:** v28.19 — 1 Dec 2026, “Deploy v28.19: Firebase login + cloud sync, centred auto-height modals, sw v28-19”, building on v28.17 “Deploy v28.17: Moss default coach, Merida verified default, board overflow fix, Game Review overhaul, Coach Move Delay, sw v28-17” (commit `ab9a6023`)
 
 ## What it does
 
+- **v28.19 — centred auto-height modals** — the “Welcome to Chaturanga” onboarding window no longer stretches to full viewport height (100dvh + space-between left a giant empty gap and pushed Next behind the bottom nav). Onboarding, Options and Login are now centred auto-height modals on a fixed dimmed overlay (z-index 9999, max-width 400px, max-height 85dvh, tight 12px/20px gaps), so Skip and Next are always visible and clickable on PC and phone. Login keeps every field and button from v28.18, now inside the modal card. Full-screen flows (Settings, Setup, Game Review) are unchanged. Also ships v28.18: **Firebase Email/Password login + cloud sync** — Log In / Sign Up screen (Settings → Account, plus an optional “Sign in to save progress” on onboarding; Guest mode still allowed), minimalist dark UI, Forgot Password, and a Settings Account card with a Cloud Synced ✓ badge and Log Out. Ratings, saved games, puzzle progress and settings sync to Firestore under `users/{uid}`; first sign-up uploads the device’s existing local progress, localStorage stays as the offline cache, and sync fires (debounced) on game finish, puzzle solve or setting change. Firebase loads lazily and guarded — offline or CDN unreachable just means Guest, never a crash.
 - **v28.17 — Game Review overhaul + Coach Move Delay + Moss default coach** — the saved-games section on Home is now labelled **Game Review** (was “Challenges”). Game Review is rebuilt as a one-screen (100dvh) layout in OG order: top bar, coach area, flush edge-to-edge board, move bar, then Show / Best / Retry / green Next footer — the duplicate commentary card, duplicate move pills and broken white boxes are gone, and the regular Options / New game / Hint / Undo bar is hidden while reviewing. The top coach bubble now actively reviews: on every Next / < / > / move-bar tap it shows the move’s classification badge + eval + Explainer-aware explanation, and the “Good move move” typo is fixed at source. Accuracy % and Quick Review / Deep Analysis / Learn From Mistakes now live in a collapsible Stats sheet. The Puzzle/Opening board overflow is fixed (a bleed trick was being clipped by `.game-box { overflow: hidden }`, slicing the h-file — the container is now locked to the same 100% / 1:1 / zero-margin rules as Play mode). New **Coach Move Delay** setting (Settings → Coach and the bot Options sheet): 0.5s / 1s / 2s / 3s / 5s chips, 2s default, replacing the fixed 5s bot wait from v28.13. Merida pieces verified as the default set for fresh profiles. Also ships v28.16: **Moss the Sprout** is now the default coach (saved Grandmaster picks flip to Moss once; every other coach pick is untouched and all 12 coaches stay pickable).
 - **v28.15 — defaults: Green theme, Bubble coach, board-scroll** — the screenshot theme (warm charcoal `#262421` / `#302E2B`, OG green `#81B64C`) confirmed as the factory default Green theme, with a one-time migration moving saved blue/dark themes to Green (deliberate Miami/Jungle/Space picks untouched). Bubble coach mode is now the default for Green (fresh users get the white single bubble; an explicit Text-box pick is still respected). “Scroll the page from the board” is now ON by default, with a touch guard so dragging one of your own pieces still moves the piece while dragging elsewhere on the board scrolls the page.
 - **v28.14 — Review graph uses real Stockfish evals** — the Game Review eval graph now reads real per-ply Stockfish evals stored as moves are played (zero extra engine work for live games), filling missing plies with depth-10 searches when Review opens; the heuristic remains only as a fallback. Also fixed negative evals losing their minus sign in graph titles.
@@ -21,14 +22,14 @@ A chess app that runs as a single-page web app — play against a bot, solve puz
 - **Matches** — replay legendary matches with per-move coach notes, including Carlsen matches (v22) and Fischer vs Tal (v17). Export PGN everywhere (v23).
 - **Puzzle packs** — themed packs such as Fork with Rook / Fork with Bishop, Deadman Redemption, and Discover Attack.
 - **Themes, boards & sounds** — multiple themes (including Jungle, Marine, Space / Space 2), board picker, per-theme sounds (Lichess, Chess.com, Grasses, Nature), move effects, coach size/position sliders, and Focus mode.
-- **Your data stays on your device** — saved games, puzzles, likes and settings are stored locally; a backup file is the way to keep them safe or move them to another phone.
+- **Your data** — saved games, puzzles, likes and settings are stored locally on the device; sign in (Settings → Account) and they also sync to your cloud account, so they survive a reinstall or a new phone.
 
 ## Run it
 
 No build step — it is a static site:
 
 1. Open https://suryansh9016-bot.github.io/chaturanga/ , or open `index.html` locally.
-2. The repo also ships `manifest.json` and `sw.js` (service worker, currently v28-17).
+2. The repo also ships `manifest.json` and `sw.js` (service worker, currently v28-19).
 
 ## Android app
 
@@ -36,4 +37,4 @@ The Android app is a separate repo, `chaturanga-apk` — a minimal WebView wrapp
 
 ## Status
 
-Actively developed: 51 commits between 15 Nov–30 Nov 2026, from v8 to v28, plus the v28.12, v28.15 and v28.17 deploys on 1 Dec 2026. No open issues as of 28 Nov 2026.
+Actively developed: 51 commits between 15 Nov–30 Nov 2026, from v8 to v28, plus the v28.12, v28.15, v28.17 and v28.19 deploys on 1 Dec 2026. No open issues as of 28 Nov 2026.
