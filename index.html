@@ -5007,6 +5007,9 @@ body.coach-box[data-view] .bot-coach .bubble-scroll,body.coach-box[data-view] .p
 body.coach-box[data-view] .bot-coach .ch-entry,body.coach-box[data-view] .pz-coach .ch-entry{position:static!important;background:transparent!important;color:#262421!important;border:none!important;border-top:none!important;border-radius:0!important;padding:0!important;margin:0!important;box-shadow:none!important}
 body.coach-box[data-view] .bot-coach .ch-entry::before,body.coach-box[data-view] .pz-coach .ch-entry::before{display:none!important}
 body.coach-box[data-view] .bot-coach .bubble.fb-ok .ch-entry:last-child,body.coach-box[data-view] .pz-coach .bubble.fb-ok .ch-entry:last-child,body.coach-box[data-view] .bot-coach .bubble.fb-bad .ch-entry:last-child,body.coach-box[data-view] .pz-coach .bubble.fb-bad .ch-entry:last-child,body.coach-box[data-view] .bot-coach .bubble.fb-hint .ch-entry:last-child,body.coach-box[data-view] .pz-coach .bubble.fb-hint .ch-entry:last-child{background:transparent!important}
+body.coach-bubbles[data-view] .bot-coach .bubble-scroll,body.coach-bubbles[data-view] .pz-coach .bubble-scroll{padding-left:10px!important}
+body.coach-bubbles[data-view] .bot-coach .ch-entry,body.coach-bubbles[data-view] .pz-coach .ch-entry{width:fit-content!important;max-width:100%!important}
+@media(max-width:1023px){body[data-view] .bot-coach,body[data-view] .pz-coach{position:sticky!important;top:0!important;z-index:40!important;background:var(--bg)!important}body[data-view] .mascot.coach-mascot{overflow:visible!important}body[data-view] .coach-mascot .ghost-zorp,body[data-view] .coach-mascot .ghost-mono,body[data-view] .coach-mascot .ghost-nova,body[data-view] .coach-mascot .ghost-trio,body[data-view] .coach-mascot .moss-svg,body[data-view] .coach-mascot .octo-svg{width:64px!important;height:56px!important}}
 /* v28.11-2 move-bar figurines: 18px Merida silhouettes, full text height */
 #botMoveList .v28-mv .fig,#pzMoveList .v28-mv .fig{width:18px!important;height:18px!important;color:#FFFFFF!important;display:inline-block!important;vertical-align:-3px!important;margin-right:3px!important}
 /* v28.11-3 captured strip: 16px Merida silhouettes; 2px between piece types,
@@ -9271,7 +9274,7 @@ function renderSquares(){
       var p = state.b[idx];
       if (p && p[1]==="K" && inCheck(state, p[0]) && state.turn===p[0]) cls += anyLegal(state, p[0]) ? " checkSq" : " mateSq";
       var inner = "";
-      if (ci===7) inner += '<span class="coord rank-c">'+rank+'</span>';
+      if (ci===0) inner += '<span class="coord rank-c">'+rank+'</span>';
       if (ri===7) inner += '<span class="coord file-c">'+"abcdefgh"[file]+'</span>';
       if (selected!==null){
         for (var i=0;i<legalSel.length;i++){
@@ -14161,7 +14164,7 @@ function renderBotSquares(){
       var p = botState.b[idx];
       if (p && p[1] === "K" && inCheck(botState, p[0]) && botState.turn === p[0]) cls += anyLegal(botState, p[0]) ? " checkSq" : " mateSq";
       var inner = "";
-      if (fi === 7) inner += '<span class="coord rank-c">' + rank + '</span>';
+      if (fi === 0) inner += '<span class="coord rank-c">' + rank + '</span>';
       if (ri === 7) inner += '<span class="coord file-c">' + "abcdefgh"[file] + '</span>';
       if (botSelected !== null){
         for (var i = 0; i < botLegalSel.length; i++){
