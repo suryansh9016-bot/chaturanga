@@ -5046,6 +5046,70 @@ body.coach-box[data-view] .bot-coach .bubble.fb-ok .ch-entry:last-child,body.coa
 .splash-icon{width:120px;height:120px;border-radius:28px;background:#ffffff;display:flex;align-items:center;justify-content:center;box-shadow:0 16px 40px rgba(0,0,0,.45)}
 .splash-icon img{width:104px;height:104px;object-fit:contain;display:block}
 </style>
+<style id="v28u1">
+/* ============ v28.17 ============ */
+/* FIX 1 — Puzzle/Opening board: the +28px bleed trick (slot widened,
+   pulled -14px) assumed the slot could spill into the scroll-area's
+   side padding, but .game-box{overflow:hidden} clips the slot at the
+   game-box's own edges — so the board lost ~14px on the right and the
+   h-file was sliced off. The Play board never clipped: its slot has
+   no overflow:hidden ancestor. Lock Puzzles/Openings to the Play
+   container: 100% wide, 1/1, zero bleed, zero margin/padding. */
+@media (max-width:1023px){
+  body[data-view="play"] .game-box .board-slot{width:100% !important;max-width:100% !important;margin-left:0 !important;margin-right:0 !important}
+}
+body[data-view="play"] .game-box .board-slot .board{width:100% !important;max-width:100vw !important;aspect-ratio:1/1 !important;margin:0 !important;padding:0 !important;box-sizing:border-box !important}
+/* FIX 4 — Game Review one-screen layout. body.rv-mode is set on review
+   enter and removed on exit. The panel becomes display:contents so its
+   children join the bot-wrap flex column in the exact order:
+   top bar / coach area / board / move bar / review footer. */
+body.rv-mode[data-view="bot"] .scroll-area{overflow:hidden !important}
+body.rv-mode[data-view="bot"] .bot-wrap{display:flex !important;flex-direction:column !important;flex:1 1 auto !important;height:100% !important;min-height:0 !important;max-width:480px !important}
+@media (min-width:1024px){ body.rv-mode[data-view="bot"] .bot-wrap{max-width:640px !important} }
+body.rv-mode #botReviewPanel:not([hidden]){display:contents !important}
+body.rv-mode .rv-top{order:-2;flex:none}
+body.rv-mode .bot-coach{order:-1;flex:none}
+body.rv-mode .bot-board-slot{order:0;flex:none;width:min(100%,calc(100dvh - 320px)) !important;max-width:100% !important;margin:0 auto !important}
+body.rv-mode .bot-moves{order:1;flex:none}
+body.rv-mode .rv-actions{order:2;flex:none;margin-top:auto;display:grid;grid-template-columns:1fr 1fr 1fr 1.4fr;gap:8px;padding:10px 0 calc(10px + env(safe-area-inset-bottom))}
+body.rv-mode .screen-top1,body.rv-mode .bot-topbar,body.rv-mode .player-bar,body.rv-mode .eng-panel,body.rv-mode .bot-matrow,body.rv-mode .bot-turn,body.rv-mode .bot-controls,body.rv-mode .bot-reviewbar{display:none !important}
+/* FIX 4 — review top bar buttons */
+.rv-top .rv-back,.rv-top .rv-stats,.rv-top .rv-gear,.rv-top .rv-exit{flex:none;min-height:36px;padding:0 10px;border-radius:9px;border:1px solid rgba(255,255,255,.12);background:#302E2B;color:#fff;font-size:13px;font-weight:700;cursor:pointer}
+.rv-top .rv-back{font-size:20px;line-height:1;padding:0 12px}
+.rv-top .rv-title{flex:1;min-width:0;text-align:center}
+.rv-top .rv-stats[aria-pressed="true"]{background:#81B64C;border-color:#81B64C}
+/* FIX 3 — the review entry inside the top coach bubble: badge + move + eval + text */
+.rv-top-entry .rv-head{display:flex;align-items:center;gap:6px;margin-bottom:4px;flex-wrap:wrap}
+.rv-top-entry .rv-badge{font-size:12px;font-weight:800;padding:2px 8px;border-radius:20px;color:#fff;background:#8A8D91;white-space:nowrap}
+.rv-top-entry .rv-badge.brilliant{background:#1BA0F2}
+.rv-top-entry .rv-badge.great,.rv-top-entry .rv-badge.good{background:#81B64C}
+.rv-top-entry .rv-badge.inaccuracy{background:#F0A92E}
+.rv-top-entry .rv-badge.mistake{background:#F08A1D}
+.rv-top-entry .rv-badge.blunder{background:#E14B4B}
+.rv-top-entry .rv-san{font-size:14px;font-weight:800;color:#262421}
+.rv-top-entry .rv-eval{font-size:13px;font-weight:800;color:#262421;font-variant-numeric:tabular-nums;margin-left:auto}
+.rv-top-entry .rv-body{color:#262421}
+/* FIX 4 — Stats sheet: Accuracy + Quick/Deep/Learn + eval graph, out of the flow */
+.rv-stats-panel{position:fixed;inset:0;z-index:70;display:flex;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.55)}
+.rv-stats-panel[hidden]{display:none}
+.rv-stats-card{width:min(480px,100%);max-height:72dvh;overflow-y:auto;background:#302E2B;border-radius:16px 16px 0 0;padding:14px 16px calc(16px + env(safe-area-inset-bottom))}
+.rv-stats-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.rv-stats-head b{font-size:16px;color:#fff}
+.rv-stats-head button{flex:none;min-width:36px;min-height:36px;border-radius:9px;border:1px solid rgba(255,255,255,.12);background:#262421;color:#fff;font-size:14px;font-weight:700;cursor:pointer}
+/* FIX 4 — review footer: flat tactile green Next, uniform 52px buttons */
+.rv-actions button{min-height:52px;border-radius:10px;font-size:14px;font-weight:700}
+#rvNext{background:#81B64C !important;border-bottom:4px solid #5E8A33 !important;color:#fff !important;box-shadow:none !important}
+/* FIX 5 — Coach Move Delay chips (Settings) */
+.set-delay-chips{display:flex;gap:8px;flex-wrap:wrap;padding:10px 0 4px}
+.set-delay-chips button{flex:1 1 0;min-width:52px;min-height:44px;border-radius:10px;border:1px solid rgba(255,255,255,.14);background:#302E2B;color:#fff;font-size:14px;font-weight:700;cursor:pointer;padding:0 6px}
+.set-delay-chips button[aria-pressed="true"]{background:#81B64C;border-color:#81B64C}
+/* FIX 5 — Coach Move Delay chips (bot Options sheet) */
+#botOptionsOverlay .opt-list .opt-delay{display:flex !important;flex-direction:column !important;align-items:stretch !important;gap:8px !important;padding:12px 20px !important;border-bottom:1px solid rgba(255,255,255,.06) !important;min-height:0 !important;height:auto !important}
+#botOptionsOverlay .opt-list .opt-delay .opt-delay-lbl{font-size:14.5px !important;font-weight:600 !important;color:#fff !important;text-align:left !important}
+#botOptionsOverlay .opt-list .opt-delay-chips{display:flex !important;gap:6px !important}
+#botOptionsOverlay .opt-list .opt-delay-chips button{flex:1 !important;min-height:40px !important;height:40px !important;padding:0 4px !important;border-radius:8px !important;border:1px solid rgba(255,255,255,.14) !important;background:#302E2B !important;color:#fff !important;font-size:13px !important;font-weight:700 !important;justify-content:center !important;box-shadow:none !important}
+#botOptionsOverlay .opt-list .opt-delay-chips button[aria-pressed="true"]{background:#81B64C !important;border-color:#81B64C !important}
+</style>
 </head>
 <body data-view="home">
   <div id="splashOverlay" aria-hidden="true">
@@ -5098,7 +5162,7 @@ body.coach-box[data-view] .bot-coach .bubble.fb-ok .ch-entry:last-child,body.coa
         <div class="v28-rate"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z"/></svg><b>&mdash;</b><span>Blitz</span></div>
       </div>
       <div class="v28-chal">
-        <div class="v28-sec-head"><h3>Challenges</h3><span class="v28-count" id="v28ChalCount"></span></div>
+        <div class="v28-sec-head"><h3>Game Review</h3><span class="v28-count" id="v28ChalCount"></span></div>
         <div id="v28ChalList"></div>
       </div>
     </div>
@@ -5320,12 +5384,15 @@ body.coach-box[data-view] .bot-coach .bubble.fb-ok .ch-entry:last-child,body.coa
       <div class="bot-moves"><button class="bot-nav-arrow" id="botMvBack" type="button" aria-label="One move back" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 5.5-6.5 6.5 6.5 6.5"/></svg></button><span id="botMoveList">No moves yet</span><button class="bot-nav-arrow" id="botMvFwd" type="button" aria-label="One move forward" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.5 5.5 6.5 6.5-6.5 6.5"/></svg></button></div>
       <div class="bot-reviewbar" id="botReviewBar" hidden><span class="rvb-chip" id="botReviewChip">Reviewing</span><button class="rvb-btn" id="botReviewLive" type="button">▶ Live</button></div>
       <div class="bot-review" id="botReviewPanel" hidden>
-        <div class="rv-top"><span class="rv-title">Game Review</span><span class="rv-coach" id="rvCoach"></span><button class="rv-exit" id="rvExit" type="button">Exit review</button></div>
-        <div class="rv-bubble"><span class="rv-mark" id="rvMark">?</span><div class="rv-bubble-tx"><b id="rvMove">-</b><span class="rv-eval" id="rvEval"></span><p id="rvText"></p></div></div>
-        <div class="rv-marks" id="rvMarksBar" aria-label="Move quality"></div>
-        <div class="v28-rvsum" id="rvSummary" hidden></div>
-        <div class="v28-rvmode" id="rvModeRow" role="group" aria-label="Analysis mode"><button id="rvModeQuick" type="button" aria-pressed="true">Quick Review</button><button id="rvModeDeep" type="button" aria-pressed="false">Deep Analysis</button><button id="rvModeLearn" type="button" aria-pressed="false">Learn From Mistakes</button></div>
-        <div class="v28-rvgraph" id="rvGraph" aria-label="Evaluation graph"></div>
+        <div class="rv-top"><button class="rv-back" id="rvBack" type="button" aria-label="Back to game">&#8249;</button><span class="rv-title">Game Review</span><button class="rv-stats" id="rvStatsBtn" type="button" aria-pressed="false">Stats</button><button class="rv-gear" id="rvSettingsBtn" type="button" aria-label="Settings">&#9881;</button><button class="rv-exit" id="rvExit" type="button">Exit</button></div>
+        <div class="rv-stats-panel" id="rvStats" hidden>
+          <div class="rv-stats-card">
+            <div class="rv-stats-head"><b>Review stats</b><button id="rvStatsClose" type="button" aria-label="Close stats">&#10005;</button></div>
+            <div class="v28-rvsum" id="rvSummary" hidden></div>
+            <div class="v28-rvmode" id="rvModeRow" role="group" aria-label="Analysis mode"><button id="rvModeQuick" type="button" aria-pressed="true">Quick Review</button><button id="rvModeDeep" type="button" aria-pressed="false">Deep Analysis</button><button id="rvModeLearn" type="button" aria-pressed="false">Learn From Mistakes</button></div>
+            <div class="v28-rvgraph" id="rvGraph" aria-label="Evaluation graph"></div>
+          </div>
+        </div>
         <div class="rv-actions"><button id="rvShow" type="button">Show</button><button id="rvBest" type="button">Best</button><button id="rvRetry" type="button">Retry</button><button id="rvReveal" type="button" hidden>Show answer</button><button id="rvNext" type="button" class="rv-next">Next &rsaquo;</button></div>
       </div>
       <div class="bot-controls">
@@ -5364,6 +5431,7 @@ body.coach-box[data-view] .bot-coach .bubble.fb-ok .ch-entry:last-child,body.coa
         <button id="optSound" type="button">Sound: on</button>
         <button id="optAutoHint" type="button" aria-pressed="true">Auto hint · On</button>
         <button id="optEngine" type="button" aria-pressed="true">Engine panel · Shown</button>
+        <div class="opt-delay"><span class="opt-delay-lbl">Coach move delay</span><span class="opt-delay-chips" id="optDelayChips"><button type="button" data-coach-delay="500">0.5s</button><button type="button" data-coach-delay="1000">1s</button><button type="button" data-coach-delay="2000" aria-pressed="true">2s</button><button type="button" data-coach-delay="3000">3s</button><button type="button" data-coach-delay="5000">5s</button></span></div>
         <button id="optMarks" type="button" aria-pressed="true">Move signs · On</button>
         <button id="optArrows" type="button" aria-pressed="true">Best-move arrows · On</button>
         <button id="optFocusMode" type="button" aria-pressed="false">Focus mode · Off</button>
@@ -5806,6 +5874,15 @@ body.coach-box[data-view] .bot-coach .bubble.fb-ok .ch-entry:last-child,body.coa
           <button class="set-opt" type="button" data-explainer="dynamic" aria-pressed="false"><span class="main"><span class="nm">Dynamic</span><span class="sub">Stockfish plus a rule-based explainer: every move gets a classification and the real reason — what it wins, what it hangs, what it misses.</span></span><span class="set-check"></span></button>
           <button class="set-opt" type="button" data-explainer="human" aria-pressed="false"><span class="main"><span class="nm">Human-like</span><span class="sub">Dynamic, but spoken like a real coach beside you — conversational, varied, asks questions, explains why, not just what.</span></span><span class="set-check"></span></button>
           <div class="set-hint">Dynamic and Human-like never use generative AI — Stockfish judges the moves and a rule-based explainer turns the analysis into words, on this device. Saved on this device.</div>
+          <div class="set-subhead">Coach move delay</div>
+          <div class="set-delay-chips" id="coachDelayChips" role="group" aria-label="Coach move delay">
+            <button type="button" data-coach-delay="500">0.5s</button>
+            <button type="button" data-coach-delay="1000">1s</button>
+            <button type="button" data-coach-delay="2000" aria-pressed="true">2s</button>
+            <button type="button" data-coach-delay="3000">3s</button>
+            <button type="button" data-coach-delay="5000">5s</button>
+          </div>
+          <div class="set-hint">How long the coach waits before playing its move — 2s feels like a real person thinking. Saved on this device.</div>
           </div>
         </div>
     
@@ -7714,7 +7791,7 @@ var MOVE_SOUND_STYLES = [
   { id:"lichess",  name:"Lichess",   sub:"The real Lichess sounds — free and open." },
   { id:"silent",   name:"Silent",    sub:"No move sound at all." }
 ];
-var settings = { board:"green", sound:true, volume:"normal", moveVolume:70, pieces:"modern", character:"grandmaster", moveSound:"chesscom", soundStyle:"chesscom", moveSoundAll:null, soundStyleWins:true, themeSounds:{}, boardFx:{}, playMode:"coach", sfLevel:"hard", botSide:"w", botElo:1000, timeControl:"10", userRating:1200, sfOn:true, autoHint:true, showEngine:true, showMarks:true, showArrows:true, pieceSpeed:"normal", moveFx:"theme", boardStyle:"theme", boardTexture:"keep", coachStyle:"auto", explainer:"classic", controlsStyle:"auto", piecesV2:true, piecesV3:true, piecesV4:true, piecesV289:true, soundV5:true, grassV6:true, soundV7:true, soundV8:true, miamiV28:true, forestV28:true, ogV283:true, boardScrollV2815:true, themeDefaultV2815:true, helmet:false, coachSize:100, coachShiftX:0, coachShiftY:0, boardScroll:true, coachFreeSize:false, focusMode:false };
+var settings = { board:"green", sound:true, volume:"normal", moveVolume:70, pieces:"modern", character:"moss", moveSound:"chesscom", soundStyle:"chesscom", moveSoundAll:null, soundStyleWins:true, themeSounds:{}, boardFx:{}, playMode:"coach", sfLevel:"hard", botSide:"w", botElo:1000, timeControl:"10", userRating:1200, sfOn:true, autoHint:true, showEngine:true, showMarks:true, showArrows:true, pieceSpeed:"normal", moveFx:"theme", boardStyle:"theme", boardTexture:"keep", coachStyle:"auto", explainer:"classic", coachDelayMs:2000, controlsStyle:"auto", piecesV2:true, piecesV3:true, piecesV4:true, piecesV289:true, soundV5:true, grassV6:true, soundV7:true, soundV8:true, miamiV28:true, forestV28:true, ogV283:true, boardScrollV2815:true, themeDefaultV2815:true, coachDefaultV2816:true, helmet:false, coachSize:100, coachShiftX:0, coachShiftY:0, boardScroll:true, coachFreeSize:false, focusMode:false };
 try {
   var savedSettings = JSON.parse(localStorage.getItem("chessrank-settings") || "null");
   if (savedSettings){
@@ -7725,6 +7802,19 @@ try {
     else if (settings.volume === "quiet") settings.moveVolume = 25;   // the old Quiet choice becomes a low slider value
     if (PIECE_DIRS[savedSettings.pieces]) settings.pieces = savedSettings.pieces;
     if (coachById(savedSettings.character)) settings.character = savedSettings.character;
+    // One-time fix (Dec 2026, v28.16): Moss the Sprout is the
+    // default coach now (Suryansh's "nature alien" — no coach is
+    // literally called that; Moss is the only nature character).
+    // Anyone still saved on The Grandmaster moves to Moss once
+    // (coachDefaultV2816 is saved with the settings). Note: a
+    // saved "grandmaster" cannot be told apart from "never
+    // touched" — the saved value is just the id — so a deliberate
+    // Grandmaster pick flips once too; picking Grandmaster again
+    // afterwards sticks, because the flag is already saved. Any
+    // other coach pick is never touched.
+    if (savedSettings.coachDefaultV2816 !== true && settings.character === "grandmaster"){
+      settings.character = "moss";
+    }
 
     for (var msi = 0; msi < MOVE_SOUND_STYLES.length; msi++) if (MOVE_SOUND_STYLES[msi].id === savedSettings.moveSound) settings.moveSound = savedSettings.moveSound;
     if (["theme","chesscom","lichess"].indexOf(savedSettings.soundStyle) >= 0) settings.soundStyle = savedSettings.soundStyle;
@@ -7883,6 +7973,7 @@ try {
     if (savedSettings.boardStyle === "theme" || savedSettings.boardStyle === "nebula" || savedSettings.boardStyle === "deepblue" || savedSettings.boardStyle === "spaceclassic" || savedSettings.boardStyle === "space2planet" || BOARD_THEMES[savedSettings.boardStyle]) settings.boardStyle = savedSettings.boardStyle;
     if (["auto","bubbles","box"].indexOf(savedSettings.coachStyle) >= 0) settings.coachStyle = savedSettings.coachStyle;
     if (["classic","dynamic","human"].indexOf(savedSettings.explainer) >= 0) settings.explainer = savedSettings.explainer;
+    if (typeof savedSettings.coachDelayMs === "number" && [500,1000,2000,3000,5000].indexOf(savedSettings.coachDelayMs) >= 0) settings.coachDelayMs = savedSettings.coachDelayMs;
     if (["auto","compact","full"].indexOf(savedSettings.controlsStyle) >= 0) settings.controlsStyle = savedSettings.controlsStyle;
   }
 } catch(e){}
@@ -8241,6 +8332,7 @@ function renderSettingsUI(){
   var fsc = $("foldSoundCur"); if (fsc) fsc.textContent = soundOn ? "On" : "Off";
   var fcc = $("foldCoachCur"); if (fcc) fcc.textContent = currentCoach().name + " · Elo " + currentCoach().elo;
   try { syncExplainerUI(); } catch(e){}
+  try { syncCoachDelayUI(); } catch(e){}
   var fec = $("foldEngineCur"); if (fec) fec.textContent = settings.sfOn ? "Stockfish on" : "Stockfish off";
   var fpc = $("foldPiecesCur"); if (fpc) fpc.textContent = settings.pieces === "modern" ? "Merida" : settings.pieces === "simple" ? "Classic outline" : settings.pieces === "jungle" ? "Jungle creatures" : settings.pieces === "space" ? "Space cuties" : "Normal";
   var fhc = $("foldHelmetCur"); if (fhc) fhc.textContent = settings.helmet ? "On" : "Off";
@@ -9312,6 +9404,13 @@ function verdictFromRes(res){
   if (res.cls === "good") return "Good";
   return "Bad";   // inaccuracy / mistake / blunder all read as one plain word: Bad
 }
+/* v28.17: judge words already end in "move" ("Good move", "Best move") —
+   appending " move" again printed the word twice. verdictHead adds it
+   only when it is not already there. */
+function verdictHead(w){
+  w = String(w || "Good");
+  return /move\s*$/i.test(w) ? w : w + " move";
+}
 function quickVerdict(before, mv){
   try {
     var h = heuristicJudge(before, mv);
@@ -9545,7 +9644,7 @@ function shortMoveLine(prefix, before, mv, verdict, engReplyUci){
   } else {
     var fact = "";
     try { fact = moveFact(before, mv); } catch(e){}
-    body = (verdict ? verdict + " move" : "Move") + (fact ? " — " + fact : "") + ".";
+    body = (verdict ? verdictHead(verdict) : "Move") + (fact ? " — " + fact : "") + ".";
     if (verdict){
       var plan = "";
       try { plan = movePlan(before, mv, isYou); } catch(e){}
@@ -9753,7 +9852,7 @@ function topFact(f, clsObj){
 function explainDynamic(f, clsObj, ctx){
   var tf = topFact(f, clsObj);
   var word = clsObj.word;
-  var head = word === "Missed win" ? "Missed win" : word + " move";
+  var head = word === "Missed win" ? "Missed win" : verdictHead(word);
   var out = head + " — " + tf.text;
   if (ctx === "review"){
     if (f.bestUci && f.bestUci !== f.playedUci && f.bestSan && tf.key !== "bestAlt" && tf.key !== "missedWin")
@@ -9999,11 +10098,13 @@ function deepRefreshEngine(ply){
     sfEvalFen(stateToFEN(before)).then(function(r){
       if (tok !== deepToken || reviewMode !== "deep" || !reviewActive || reviewPly !== ply) return;
       if (!r) return;
-      var tx = $("rvText"); if (!tx) return;
       var cpW = before.turn === "w" ? r.cp : -r.cp;
       var bestSan = null;
       try { if (r.best){ var bm = uciMove(before, r.best); if (bm) bestSan = sanFor(before, bm); } } catch(e){}
-      tx.textContent = tx.textContent + " Stockfish: " + evalSentence(cpW) + (bestSan ? " Best: " + bestSan + "." : "");
+      /* v28.17: the Stockfish line now appends to the top review bubble
+         (rvText is gone — the review card was deleted in the cleanup). */
+      rvDeepLine = { ply: ply, text: " Stockfish: " + evalSentence(cpW) + (bestSan ? " Best: " + bestSan + "." : "") };
+      updateReviewTopBubble(reviewPly, botMarks[reviewPly - 1] || null, reviewMoveLabel(reviewPly), reviewLineText(reviewPly));
     });
   } catch(e){}
 }
@@ -12439,7 +12540,7 @@ function armBotBusyGuard(){
       botBusy = false;
       if (!botOver) botSetTurn("Your move.");
     }
-  }, BOT_REPLY_DELAY_MS + 4000);
+  }, coachMoveDelayMs() + 4000);
 }
 /* The owed-reply rescue — the hole the browse-mode fix never covered.
    Every other safety net (the busy guard above, the watchdog below,
@@ -12467,7 +12568,7 @@ function ensureBotReplyIfOwed(){
   setTimeout(function(){
     if (seq !== botSeq) return;
     try { playBotReply(); } catch(e){ botBusy = false; }
-  }, BOT_REPLY_DELAY_MS);
+  }, coachMoveDelayMs());
 }
 
 /* ================= global unlock guard =================
@@ -13480,13 +13581,20 @@ var botDrag = null;
 var botPointerId = null;
 var botSeq = 0;              // bumped on every new bot game — a stale reply timer must never land on a fresh board
 /* v28.13: the bot waited 0s and replied instantly, which felt robotic.
-   It now waits BOT_REPLY_DELAY_MS before every move in a bot game —
-   one constant, easy to change. Applies to bot replies only: puzzle
+   It now waits coachMoveDelayMs() before every move in a bot game —
+   one setting (Settings > Coach > Coach move delay, default 2s). Applies to bot replies only: puzzle
    opponent replies (500ms) and the user's own moves are untouched.
    The timer is seq-guarded everywhere, so resign / new game /
    browsing cancels a pending reply; "Bot is thinking…" already
    shows while waiting. */
-var BOT_REPLY_DELAY_MS = 5000;
+/* v28.17: the fixed 5s wait is now a setting — Settings > Coach >
+   Coach move delay (0.5/1/2/3/5s, default 2s). The delay comes from
+   coachMoveDelayMs(); the safety nets (busy guard, watchdog, seq
+   cancellation on resign / new game / browsing) all scale with it. */
+function coachMoveDelayMs(){
+  var d = settings && settings.coachDelayMs;
+  return (d === 500 || d === 1000 || d === 2000 || d === 3000 || d === 5000) ? d : 2000;
+}
 var botFlipped = false;      // Play board orientation: true = seen from Black's side (Black's pieces at the bottom). Set at every game start from the side pick — play Black and the board turns around — and the Flip board button turns it by hand at any time.
 function clearBotDragVisual(){
   if (botDrag){
@@ -13978,7 +14086,7 @@ function reviewTextFor(ply){
   }
   var mk = botMarks[ply - 1];
   if (!mk) return "No review for this move yet.";
-  var s = (mk.word || "Good") + " move";
+  var s = verdictHead(mk.word || "Good");
   if (mk.bestSan) s += " \u2014 best was " + mk.bestSan + ".";
   else if (mk.isBest) s += " \u2014 the best move.";
   if (mk.replySan) s += " Now the opponent can play " + mk.replySan + ".";
@@ -14021,7 +14129,7 @@ function reviewEnsureSfEvals(){
         botSfEvals[ply] = sn.state.turn === "w" ? r.cp : -r.cp;
         if (reviewActive){
           try { renderReviewGraph(); } catch(e){}
-          try { var ev = $("rvEval"); if (ev) ev.textContent = reviewEvalText(reviewPly); } catch(e){}
+          try { if (reviewActive) updateReviewTopBubble(reviewPly, botMarks[reviewPly - 1] || null, reviewMoveLabel(reviewPly), reviewLineText(reviewPly)); } catch(e){}
         }
       }
       p = ply + 1; next();
@@ -14029,44 +14137,93 @@ function reviewEnsureSfEvals(){
   }
   next();
 }
-function renderReviewMarks(){
-  var bar = $("rvMarksBar"); if (!bar) return;
-  var out = [];
-  for (var i = 0; i < botSans.length; i++){
-    var mk = botMarks[i];
-    var label = (i % 2 === 0 ? (Math.floor(i / 2) + 1) + ". " : "") + botSans[i] + (mk && mk.glyph ? mk.glyph : "");
-    out.push('<button type="button" class="rv-mk' + (mk ? " " + mk.cls : "") + ((i + 1) === reviewPly ? " rv-cur" : "") + '" data-ply="' + (i + 1) + '">' + escHtml(label) + "</button>");
+/* v28.17 FIX 3 — the top coach bubble follows the reviewed move. One
+   dedicated entry lives in the bot bubble scroll while review is open;
+   it is updated in place on every step (no new entry per move, so the
+   2-bubble cap never hides it) and removed when review ends. Saved
+   games were loaded quietly, so they carry no per-ply coach log — the
+   old bubble stayed stuck on "Saved game vs …" because
+   showBubbleForPly could only highlight an entry that existed. */
+var rvTopNote = "";
+var rvDeepLine = { ply: 0, text: "" };
+function reviewMoveLabel(ply){
+  var n = botSans.length;
+  var san = (ply >= 1 && ply <= n) ? botSans[ply - 1] : "\u2014";
+  var num = ply >= 1 ? (Math.floor((ply - 1) / 2) + 1) + (ply % 2 === 1 ? ". " : "\u2026 ") : "";
+  return num + san;
+}
+function reviewLineText(ply){
+  if (reviewMode === "deep") return deepAnalysisText(ply);
+  if (reviewMode === "learn") return learnActive ? learnPromptText : "No mistakes, blunders or inaccuracies in this game yet — nothing to learn from here. Play a few more moves, then come back.";
+  if (settings.explainer && settings.explainer !== "classic") return reviewExplainerText(ply);
+  return reviewTextFor(ply);
+}
+function reviewEvalShort(ply){
+  var cp = reviewEvalCp(ply);
+  if (cp == null) return "";
+  if (Math.abs(cp) >= 900) return cp > 0 ? "#" : "-#";
+  var v = cp / 100;
+  return (v > 0 ? "+" : "") + v.toFixed(1);
+}
+function reviewBadgeLabel(mk){
+  var w = (mk && mk.word) || "Good";
+  if (w === "Best move") return "Best";
+  if (w === "Good move") return "Good";
+  return w;
+}
+function reviewTopEntryEl(){
+  var sc = coachScrollEl("bot");
+  if (!sc) return null;
+  var el = $("rvTopEntry");
+  if (el && el.parentNode === sc) return el;
+  el = document.createElement("div");
+  el.className = "ch-entry rv-entry rv-top-entry";
+  el.id = "rvTopEntry";
+  el.innerHTML = '<div class="rv-head"><span class="rv-badge"></span><span class="rv-san"></span><span class="rv-eval"></span></div><p class="ch-text rv-body"></p>';
+  sc.appendChild(el);
+  return el;
+}
+function updateReviewTopBubble(ply, mk, moveLabel, text){
+  var el = reviewTopEntryEl();
+  if (!el) return;
+  var glyph = (mk && mk.glyph) || "\u00b7";
+  var cls = (mk && mk.cls) || "good";
+  var badge = el.querySelector(".rv-badge");
+  if (badge){ badge.textContent = glyph + " " + reviewBadgeLabel(mk); badge.className = "rv-badge " + cls; }
+  var sanEl = el.querySelector(".rv-san");
+  if (sanEl) sanEl.textContent = moveLabel;
+  var evEl = el.querySelector(".rv-eval");
+  if (evEl) evEl.textContent = reviewEvalShort(ply);
+  var body = el.querySelector(".rv-body");
+  if (body) body.textContent = (text || "") + (rvDeepLine.ply === ply && rvDeepLine.text ? rvDeepLine.text : "") + (rvTopNote ? " " + rvTopNote : "");
+  var sc = coachScrollEl("bot");
+  if (sc){
+    var entries = sc.querySelectorAll(".ch-entry");
+    for (var i = 0; i < entries.length; i++) entries[i].classList.remove("v28-viewed");
+    el.classList.add("v28-viewed");
+    el.style.display = "";
+    setCurrentCoachEntry("bot", el);
+    try { sc.scrollTop = Math.max(0, el.offsetTop - 4); } catch(e){}
+    capCoachEntries("bot");
   }
-  bar.innerHTML = out.join("") || '<span class="rv-mk-none">No moves yet</span>';
-  Array.prototype.forEach.call(bar.querySelectorAll(".rv-mk"), function(b){
-    b.addEventListener("click", function(){ reviewGoTo(+b.getAttribute("data-ply")); });
-  });
+}
+function removeReviewTopEntry(){
+  var el = $("rvTopEntry");
+  if (el) el.remove();
+  rvTopNote = "";
+  rvDeepLine = { ply: 0, text: "" };
 }
 function updateReviewPanel(){
   var p = $("botReviewPanel"); if (!p) return;
   p.hidden = !reviewActive;
   var n = botSans.length, ply = reviewPly;
   var mk = (ply >= 1 && ply <= n) ? botMarks[ply - 1] : null;
-  var san = (ply >= 1 && ply <= n) ? botSans[ply - 1] : "\u2014";
-  var num = ply >= 1 ? (Math.floor((ply - 1) / 2) + 1) + (ply % 2 === 1 ? ". " : "\u2026 ") : "";
-  var mv = $("rvMove");
-  if (mv) mv.textContent = num + san + (mk && mk.glyph ? " " + mk.glyph : "");
-  var markEl = $("rvMark");
-  if (markEl){ markEl.textContent = (mk && mk.glyph) ? mk.glyph : "\u00b7"; markEl.className = "rv-mark " + (mk ? mk.cls : ""); }
-  var ev = $("rvEval");
-  if (ev) ev.textContent = reviewEvalText(ply);
-  var tx = $("rvText");
-  if (tx){
-    if (reviewMode === "deep") tx.textContent = deepAnalysisText(ply);
-    else if (reviewMode === "learn") tx.textContent = learnActive ? learnPromptText : "No mistakes, blunders or inaccuracies in this game yet — nothing to learn from here. Play a few more moves, then come back.";
-    else if (settings.explainer && settings.explainer !== "classic") tx.textContent = reviewExplainerText(ply);
-    else tx.textContent = reviewTextFor(ply);
-  }
-  var coach = $("rvCoach");
-  if (coach){ try { coach.textContent = currentCoach().name; } catch(e){} }
+  /* v28.17 FIX 3: the top coach bubble IS the review line — classification
+     badge + move + eval + the Explainer-aware explanation, updated on
+     every step. The duplicate commentary card / marks bar are gone. */
+  updateReviewTopBubble(ply, mk, reviewMoveLabel(ply), reviewLineText(ply));
   var nx = $("rvNext");
   if (nx) nx.textContent = ply >= n ? "Done \u2713" : "Next \u203a";
-  renderReviewMarks();
   try { renderReviewSummary(); } catch(e){}
   try { renderReviewGraph(); } catch(e){}
   try { syncReviewModeUI(); } catch(e){}
@@ -14074,6 +14231,7 @@ function updateReviewPanel(){
 }
 function reviewGoTo(ply){
   if (!botSans.length) return;
+  rvTopNote = "";
   if (ply < 1) ply = 1;
   if (ply > botSans.length) ply = botSans.length;
   reviewPly = ply;
@@ -14088,6 +14246,8 @@ function enterBotReview(){
   try { reviewEnsureMarks(); } catch(e){}
   try { reviewEnsureSfEvals(); } catch(e){}
   reviewActive = true;
+  document.body.classList.add("rv-mode");
+  rvTopNote = ""; rvDeepLine = { ply: 0, text: "" };
   reviewMode = "quick"; learnActive = false;
   /* Start on the first shaky move, like Chess.com — else move 1. */
   var start = 1;
@@ -14101,11 +14261,26 @@ function enterBotReview(){
 }
 function exitBotReview(){
   reviewActive = false; reviewPly = 0; learnActive = false;
+  document.body.classList.remove("rv-mode");
+  removeReviewTopEntry();
+  var st = $("rvStats"); if (st) st.hidden = true;
+  var sb = $("rvStatsBtn"); if (sb) sb.setAttribute("aria-pressed", "false");
   var p = $("botReviewPanel"); if (p) p.hidden = true;
   try { clearBestArrow("bot"); } catch(e){}
   try { botExitBrowse(); } catch(e){}
 }
 $("rvExit").addEventListener("click", function(){ exitBotReview(); });
+$("rvBack").addEventListener("click", function(){ exitBotReview(); });
+$("rvSettingsBtn").addEventListener("click", function(){ try { showView("settings"); } catch(e){} });
+$("rvStatsBtn").addEventListener("click", function(){
+  var st = $("rvStats"); if (!st) return;
+  st.hidden = !st.hidden;
+  var b = $("rvStatsBtn"); if (b) b.setAttribute("aria-pressed", st.hidden ? "false" : "true");
+});
+$("rvStatsClose").addEventListener("click", function(){
+  var st = $("rvStats"); if (st) st.hidden = true;
+  var b = $("rvStatsBtn"); if (b) b.setAttribute("aria-pressed", "false");
+});
 $("rvShow").addEventListener("click", function(){ if (reviewActive) reviewGoTo(reviewPly); });
 $("rvBest").addEventListener("click", function(){
   if (!reviewActive || reviewPly < 1) return;
@@ -14122,10 +14297,9 @@ $("rvBest").addEventListener("click", function(){
       try { drawBestArrow("bot", bm.from, bm.to); } catch(e){}
     }
   }
-  var t = $("rvText");
-  if (t) t.textContent = bestSan ? ("Best was " + bestSan + " \u2014 the arrow on the board shows it. Tap Show to see the move that was played.") : "No better move found here.";
-  var mv = $("rvMove");
-  if (mv && bestSan) mv.textContent = mv.textContent + "  \u00b7  Best: " + bestSan;
+  /* v28.17: the best-move note lands in the top review bubble. */
+  rvTopNote = bestSan ? ("Best was " + bestSan + " \u2014 the arrow on the board shows it. Tap Show to see the move that was played.") : "No better move found here.";
+  updateReviewTopBubble(reviewPly, botMarks[reviewPly - 1] || null, reviewMoveLabel(reviewPly), reviewLineText(reviewPly));
 });
 $("rvRetry").addEventListener("click", function(){
   if (!reviewActive || reviewPly < 1) return;
@@ -14388,7 +14562,7 @@ function attemptBotUserMove(from, to, promoChoice){
   setTimeout(function(){
     if (seqB !== botSeq) return;
     try { playBotReply(); } catch(e){ botBusy = false; if (!botOver) botSetTurn("Your move."); }
-  }, BOT_REPLY_DELAY_MS);
+  }, coachMoveDelayMs());
   try { botSay(uPart); } catch(e){}
   try { heroReact(uVerdict === "Bad" ? "sad" : "happy"); } catch(e){}
   try { judgeBotMove(before, mv, botState, botSans.length - 1, "you"); } catch(e){}
@@ -14430,7 +14604,7 @@ function startBotGame(){
   if (!botFreeMode() && botHumanColor() === "b"){
     botBusy = true; armBotBusyGuard();
     var seqB2 = botSeq;
-    setTimeout(function(){ if (seqB2 === botSeq) playBotReply(); }, BOT_REPLY_DELAY_MS);
+    setTimeout(function(){ if (seqB2 === botSeq) playBotReply(); }, coachMoveDelayMs());
   }
 }
 function ensureBotGame(){
@@ -14956,7 +15130,7 @@ function botBranch(){
     setTimeout(function(){
       if (seqB !== botSeq) return;
       try { playBotReply(); } catch(e){ botBusy = false; if (!botOver) botSetTurn("Your move."); }
-    }, BOT_REPLY_DELAY_MS);
+    }, coachMoveDelayMs());
   }
   try { runEnginePanel("bot"); } catch(e){}
   return true;
@@ -14974,14 +15148,15 @@ function botExitBrowse(){
   /* A reply cancelled by stepping back is owed again at live. */
   try { ensureBotReplyIfOwed(); } catch(e){}
 }
-$("botMvBack").addEventListener("click", function(){ botGoTo(botBrowse >= 0 ? botBrowse - 1 : botSans.length - 1); });
+$("botMvBack").addEventListener("click", function(){ if (reviewActive) reviewGoTo(reviewPly - 1); else botGoTo(botBrowse >= 0 ? botBrowse - 1 : botSans.length - 1); });
 $("botMvFwd").addEventListener("click", function(){
+  if (reviewActive){ reviewGoTo(reviewPly + 1); return; }
   if (botBrowse >= 0){ botGoTo(botBrowse + 1); return; }
   var ml = $("botMoveList");
   if (ml) ml.scrollBy({ left: Math.max(60, Math.round(ml.clientWidth * 0.8)), behavior: "smooth" });
 });
 $("botMoveList").addEventListener("scroll", function(){ botNavUI(); });
-$("botMoveList").addEventListener("click", function(e){ var t = e.target && e.target.closest ? e.target.closest(".v28-mv") : null; if (t) botGoTo(+t.getAttribute("data-ply")); });
+$("botMoveList").addEventListener("click", function(e){ var t = e.target && e.target.closest ? e.target.closest(".v28-mv") : null; if (t){ if (reviewActive) reviewGoTo(+t.getAttribute("data-ply")); else botGoTo(+t.getAttribute("data-ply")); } });
 
 $("botReviewLive").addEventListener("click", function(){ botExitBrowse(); });
 /* ================= coach history — inside the bubble =================
@@ -15622,7 +15797,7 @@ function resumeLiveGame(){
     botBusy = true; armBotBusyGuard();
     botSetTurn("Bot is thinking\u2026");
     var seqB = botSeq;
-    setTimeout(function(){ if (seqB === botSeq) playBotReply(); }, BOT_REPLY_DELAY_MS);
+    setTimeout(function(){ if (seqB === botSeq) playBotReply(); }, coachMoveDelayMs());
   } else botSetTurn(botFreeMode() ? (botState.turn === "w" ? "White to move." : "Black to move.") : "Your move.");
   saveLiveGame();
   return true;
@@ -15651,7 +15826,7 @@ function openSavedGame(rec){
       botBusy = true; armBotBusyGuard();
       botSetTurn("Bot is thinking…");
       var seqB = botSeq;
-      setTimeout(function(){ if (seqB === botSeq) playBotReply(); }, BOT_REPLY_DELAY_MS);
+      setTimeout(function(){ if (seqB === botSeq) playBotReply(); }, coachMoveDelayMs());
     } else botSetTurn(botFreeMode() ? (botState.turn === "w" ? "White to move." : "Black to move.") : "Your move.");
   }
   /* v28 E3: a finished saved game opens straight into Game Review. */
@@ -17330,6 +17505,22 @@ setHomeTab("puzzles");  // the Puzzles tab is the default tab, and it shows the 
     settings.explainer = b.getAttribute("data-explainer") || "classic";
     saveSettings();
     syncExplainerUI();
+  });
+  /* v28.17 FIX 5: Coach move delay picks (Settings + bot Options) */
+  function syncCoachDelayUI(){
+    var d = coachMoveDelayMs();
+    Array.prototype.forEach.call(document.querySelectorAll("[data-coach-delay]"), function(b){
+      b.setAttribute("aria-pressed", (+b.getAttribute("data-coach-delay")) === d ? "true" : "false");
+    });
+  }
+  document.addEventListener("click", function(e){
+    var b = e.target && e.target.closest ? e.target.closest("[data-coach-delay]") : null;
+    if (!b) return;
+    var d = +b.getAttribute("data-coach-delay");
+    if ([500,1000,2000,3000,5000].indexOf(d) < 0) return;
+    settings.coachDelayMs = d;
+    saveSettings();
+    syncCoachDelayUI();
   });
   /* Settings Bot-Elo slider — same saved pick as the Play setup ruler */
   function syncSetEloUI(){
