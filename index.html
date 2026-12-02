@@ -7480,6 +7480,13 @@ function renderPackEffects(){
      force-plays/pauses on the spot (it ignores the music switch, so
      he can hear the track even with music off); leaving Settings
      hands control back to the normal rules.
+   - v28.38: starts are INSTANT. The audio is preloaded — created
+     and load()ed at the first sync (boot, via applySettings), so the
+     mp3 is decoded in the background while the splash shows — and
+     starting sets the volume to the target at once instead of the
+     1.5s fade-in. Stops still fade out over 1.5s. Before v28.38 the
+     element was only created on the first tap and then faded in, so
+     the song took seconds to be heard on the starting of the theme.
    State lives in themeTrackIsPlaying (not audio.paused — jsdom and
    some WebViews report paused unreliably while a play() promise is
    still pending). getThemeTrackState() is the test hook. */
@@ -7519,6 +7526,7 @@ function ensureThemeTrackAudio(){
     a.preload = "auto";
     a.volume = 0;
     a.src = tr.audio;
+    try { a.load(); } catch(e){}   // v28.38: decode now, in the background — so play() is instant later
     themeTrackAudio = a;
   } catch(e){ themeTrackAudio = null; }
   return themeTrackAudio;
@@ -7560,8 +7568,18 @@ function themeTrackFadeTo(target, done){
     }
   }, stepMs);
 }
+function themeTrackStartNow(a, target){
+  // v28.38: start INSTANTLY — no fade-in. play() starts the already
+  // decoded audio and the volume is at the target from the first
+  // audible sample. (Stops still fade out over 1.5s via themeTrackFadeTo.)
+  if (themeTrackFadeTimer){ clearInterval(themeTrackFadeTimer); themeTrackFadeTimer = null; }
+  themeTrackPlayNow(a);
+  try { a.volume = target; } catch(e){}
+  try { syncTrackPreviewUI(); } catch(e){}
+}
 function syncThemeTrack(viewName){
   if (settings.board !== themeTrackLastBoard){ themeTrackLastBoard = settings.board; themeTrackUserPaused = false; }
+  ensureThemeTrackAudio();   // v28.38: preload — create + decode now, even before the first tap
   var want = trackShouldPlay(viewName);
   themeTrackWanted = want;
   if (!want){
@@ -7571,7 +7589,7 @@ function syncThemeTrack(viewName){
   var a = ensureThemeTrackAudio();
   if (!a) return;
   var tr = activePackTrack();
-  if (tr && a.src !== tr.audio){ try { a.src = tr.audio; } catch(e){} }
+  if (tr && a.src !== tr.audio){ try { a.src = tr.audio; } catch(e){} try { a.load(); } catch(e){} }
   var target = trackTargetVolume();
   if (themeTrackIsPlaying){
     // Already playing — a volume-slider move applies at once, no fade.
@@ -7579,7 +7597,7 @@ function syncThemeTrack(viewName){
     try { a.volume = target; } catch(e){}
     return;
   }
-  themeTrackFadeTo(target);
+  themeTrackStartNow(a, target);   // v28.38: instant start, was themeTrackFadeTo(target) (1.5s ramp)
 }
 function getThemeTrackState(){
   return {
@@ -7672,7 +7690,7 @@ function toggleTrackPreview(){
   themeTrackUserPaused = false;
   var a = ensureThemeTrackAudio();
   if (!a){ themeTrackPreview = false; return; }
-  themeTrackFadeTo(trackTargetVolume(), syncTrackPreviewUI);
+  themeTrackStartNow(a, trackTargetVolume());   // v28.38: preview plays instantly, was a 1.5s fade-in
   syncTrackPreviewUI();
 }
 function syncTrackPreviewUI(){

@@ -3,9 +3,11 @@
 A chess app that runs as a single-page web app — play against a bot, solve puzzles, and replay legendary matches, with a coach that explains your moves.
 
 **Live site:** https://suryansh9016-bot.github.io/chaturanga/
-**Latest version:** v28.37 — 2 Dec 2026, Green Wind's official track "Leaves of Chaturanga", Tracks settings, solid tab bar, boards cut to Theme/Default/Bamboo (see below)
+**Latest version:** v28.38 — 2 Dec 2026, Green Wind's track now starts instantly on theme start (see below)
 
 ## What it does
+
+- **v28.38 — Green Wind's track now starts instantly on theme start** — the track audio is preloaded: the single Audio element is created and `load()`ed at the first sync (boot, via `applySettings`, while the splash shows), so the embedded mp3 is decoded in the background before any tap; starting then sets the volume to the target at once (`themeTrackStartNow`) instead of the 1.5 s fade-in, so the song is heard at full volume the moment the theme starts (or the first tap lands). Stops still fade out over ~1.5 s when a puzzle or a game starts (unless "Play music even in game" is on). Before v28.38 the element was only created on the first tap and then faded in, so the song took seconds to be heard.
 
 - **v28.37 — Green Wind's official track, Tracks settings, solid tab bar, boards cut** — **official track:** Suryansh's song "Leaves of Chaturanga" (his mp3, compressed 4.2 MB/192 kbps → 96 kbps, ~2.1 MB, embedded as a base64 data URI in the Green Wind pack) is the theme's music — looped, 50% volume by default, starts on the first tap (browsers block autoplay before a gesture), fades out over ~1.5 s and stops when a puzzle or a game starts, fades back in on leaving — unless Settings "Play music even in game" is on. **Per-theme sub-settings:** tapping a theme row in Settings → Theme expands its panel; Green Wind shows its track row (play/pause preview + state) and the wind-leaves on/off toggle (default ON); Default/Bamboo show "No extra settings for this theme." **Tracks section in Settings** (after Sound): theme music on/off (default ON), track volume slider 0–100 (default 50), "Play music even in game" (default OFF) — all persist + cloud-sync. **Tab bar now solid** in all themes via `--nav-bg` / `--nav-bg-deep` tokens — Green Wind `#2A4E35`/`#1B2D1C` (deep sampled from his screenshot's Android strip), Default `#161513`/`#0F0E0D`, Bamboo `#E6D5AC`/`#D9C294`; theme-color meta + pack manifest use the deeper tone, so the bottom tab bar matches the navigation bar, a touch lighter. **Boards cut:** the Board picker keeps only Theme / Default (green) / Bamboo (Dr Wolf) — Nebula, Deep Blue Nebula, Space Classic, Space 2 Planets and the Green Wind board as a standalone pick are removed (96 lines of dead board CSS gone too); a saved removed pick migrates once to "Theme board" (`slimV2837`, local + cloud); Green Wind theme still shows its own board (`#E9EACE`/`#73975E`) with boardStyle "theme". File note: index.html is now ~5.1 MB because the track audio is embedded in it (cached by the service worker after the first load).
 
@@ -43,7 +45,7 @@ A chess app that runs as a single-page web app — play against a bot, solve puz
 No build step — it is a static site:
 
 1. Open https://suryansh9016-bot.github.io/chaturanga/ , or open `index.html` locally.
-2. The repo also ships `manifest.json` and `sw.js` (service worker, currently v28-37).
+2. The repo also ships `manifest.json` and `sw.js` (service worker, currently v28-38).
 
 ## Android app
 
@@ -51,4 +53,4 @@ The Android app is a separate repo, `chaturanga-apk` — a minimal WebView wrapp
 
 ## Status
 
-Actively developed: 51 commits between 15 Nov–30 Nov 2026, from v8 to v28, plus the v28.12, v28.15, v28.17, v28.19, v28.22, v28.26 and v28.27 deploys on 1 Dec 2026 and the v28.32, v28.36 and v28.37 deploys on 2 Dec 2026. No open issues as of 28 Nov 2026.
+Actively developed: 51 commits between 15 Nov–30 Nov 2026, from v8 to v28, plus the v28.12, v28.15, v28.17, v28.19, v28.22, v28.26 and v28.27 deploys on 1 Dec 2026 and the v28.32, v28.36, v28.37 and v28.38 deploys on 2 Dec 2026. No open issues as of 28 Nov 2026.
