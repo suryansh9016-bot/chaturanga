@@ -1,7 +1,7 @@
 /* Chaturanga service worker: cache the site's own files so the installed
    app opens fast and works offline. Only same-origin files listed below are
    cached; Lichess/Stockfish requests always go to the network. */
-var CACHE = 'chaturanga-v28-38';
+var CACHE = 'chaturanga-v28-39';
 var FILES = [
   "index.html",
   "manifest.json",
@@ -133,7 +133,13 @@ var FILES = [
   "assets/sounds/nature-start.mp3",
   "assets/sounds/nature-end.mp3",
   "assets/sounds/nature-success.mp3",
-  "assets/sounds/nature-promote.mp3"
+  "assets/sounds/nature-promote.mp3",
+  /* v28.39: Green Wind's official track — streams progressively on
+     first open (page no longer carries the 2.8 MB blob), precached
+     here so repeat opens play instantly from cache. Install runs in
+     the background and a single failed entry is skipped, so this
+     never blocks the page load. */
+  "audio/leaves-of-chaturanga.mp3"
 ];
 self.addEventListener('install', function (e) {
   /* v28.4: add files one by one — a single missing file used to fail
