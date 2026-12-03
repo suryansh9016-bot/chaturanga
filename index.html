@@ -903,7 +903,7 @@
   body.theme-bamboo{
     color-scheme:light;
     --bg:#eadfc4; --surface:#f3ead2; --surface2:#e9dcba; --ink:#4c3520; --ink-soft:#83663f;
-    --line:#d6c198; --line-strong:#bfa678; --accent:#96622a; --accent-strong:#7d4f1c; --accent-soft:#ead9ae; --accent-deep:#6B4E2A;--nav-bg:#E6D5AC;--nav-bg-deep:#D9C294;
+    --line:#d6c198; --line-strong:#bfa678; --accent:#96622a; --accent-strong:#7d4f1c; --accent-soft:#ead9ae; --accent-deep:#6B4E2A; --on-accent:#FFFFFF; --tile-light:#F5F2EE; --tile-dark:#262421;--nav-bg:#E6D5AC;--nav-bg-deep:#D9C294;
     --gold:#a87b24; --gold-soft:#ead9ae; --red:#b03a26; --red-soft:#f2dbc8;
     --hl-last:rgba(198,206,94,.55); --hl-sel:rgba(198,206,94,.6); --hl-hint:rgba(240,214,110,.55);
     --shadow:0 8px 22px rgba(101,74,38,.30);
@@ -2133,7 +2133,7 @@
   .pz-movesbar .pz-nav-arrow:active{opacity:1}
   .pz-movesbar #btnMvPlay{display:none}
   body.viewer .pz-movesbar #btnMvPlay{display:inline-flex}
-  /* Play setup sheet ("How do you want to play?"): the Keep current
+  /* Play setup sheet: the Keep current
      game / Start game row used to run under the phone's navigation
      bar and get cut off. The sheet now pads its bottom by the
      safe-area inset, so the buttons always sit fully above the
@@ -2167,7 +2167,7 @@
   /* ===== One board everywhere: the Play board IS the puzzle board =====
      The bigger puzzle board, pinned as one shared final rule for both
      screens — the full width of the same 480px column — so every Play
-     mode (Coach bot, Stockfish bot, Two people, Analysis) gets the
+     mode (Coach, Stockfish, Online, 2 Players, Analysis) gets the
      exact puzzle board size and the two can never drift apart. */
   body[data-view="play"] .game-box .board-slot .board,
   body[data-view="play"].reviewing .game-box .board-slot .board,
@@ -2336,23 +2336,18 @@
   body.ctl-compact .bot-newbtn,
   body.ctl-compact .bot-controls .bot-btnrow ~ .bot-btnrow{display:none !important}
   body.ctl-compact #botEngPanel{display:none !important}
-  
-  body.ctl-full #botOptionsBtn{display:none}
-  body.ctl-full .bot-controls .play-toggles{display:flex !important}
-  body.ctl-full .bot-newbtn{display:block !important}
-  body.ctl-full .bot-controls .bot-btnrow ~ .bot-btnrow{display:flex !important}
 </style>
 <style id="puzzle-compact-like">
   /* ===== Puzzle screen: Compact buttons + the Like (love) button =====
-     The Compact buttons pick (Settings > Screen layout) used to
-     restyle only the Play screen — on the puzzle screen nothing
-     changed, so Compact felt broken there. Now the puzzle screen
-     gets the same treatment as Play: one row only — Options,
-     Hint, Like, Retry — and everything else (Solution, Flip,
-     Save, the Auto hint / Engine switches, Prev / Next and the
-     start / end jump row) moves under the Options button, which
-     opens the puzzle Options sheet. Full buttons keeps the whole
-     set, exactly as before. The Like button is an outline heart
+     Compact buttons are the only look now (v28.40 — the Screen
+     layout section is gone). They used to restyle only the Play
+     screen — on the puzzle screen nothing changed, so Compact felt
+     broken there. Now the puzzle screen gets the same treatment as
+     Play: one row only — Options, Hint, Like, Retry — and everything
+     else (Solution, Flip, Save, the Auto hint / Engine switches,
+     Prev / Next and the start / end jump row) moves under the
+     Options button, which opens the puzzle Options sheet. The Like
+     button is an outline heart
      that fills red while the puzzle in front of you is one of
      your liked puzzles (Save tab > Liked puzzles). */
   #pzOptionsBtn{display:none}
@@ -2381,7 +2376,6 @@
   body.ctl-compact.pz-done .pn-row{display:flex !important}
   body.ctl-compact.viewer .pn-row{display:flex !important}
   body.ctl-compact .mv-nav{display:none !important}
-  body.ctl-full #pzOptionsBtn{display:none}
   #btnLike.liked{border-color:#e5484d}
   #btnLike.liked span{color:#e5484d}
   #btnLike.liked svg path{fill:#e5484d;stroke:#e5484d}
@@ -3037,16 +3031,15 @@
      the edge of the screen, down close to (or over) the board, or
      up far away from it. Pure offset — the layout never moves. */
   .mascot.coach-mascot{transform:translate(var(--coach-shift-x,0px),var(--coach-shift-y,0px))}
-  /* --- Board hold lock (Settings > Screen layout) ---
-     Default since v28.15 (board-scroll ON): a touch that starts on
-     an empty square scrolls the page (touch-action: pan-y), while a
-     touch that starts on one of your own movable pieces still moves
-     the piece — the touchstart guard in the input section cancels
-     the scroll for that gesture, so the piece-drag wins there and
-     the page scroll wins everywhere else. With the setting off (no
-     .board-scroll-on on body) the old lock returns: holding or
-     dragging on the board only moves pieces, and the page and the
-     move list never scroll from the board. */
+  /* --- Board hold lock (v28.40: the board ALWAYS scrolls now) ---
+     A touch that starts on an empty square scrolls the page
+     (touch-action: pan-y), while a touch that starts on one of your
+     own movable pieces still moves the piece — the touchstart guard
+     in the input section cancels the scroll for that gesture, so
+     the piece-drag wins there and the page scroll wins everywhere
+     else. body always carries .board-scroll-on, so the lock rules
+     below (body:not(.board-scroll-on)) never engage — they stay as
+     a safety net only. */
   body:not(.board-scroll-on) .board,body:not(.board-scroll-on) .board *,body:not(.board-scroll-on) .board-slot,body:not(.board-scroll-on) .bot-board-slot{touch-action:none !important}
   body.board-scroll-on .board{touch-action:pan-y}
 </style>
@@ -3069,7 +3062,7 @@
   body.coach-free-size .mascot.coach-mascot{zoom:1;position:relative;z-index:8;transform:translate(var(--coach-shift-x,0px),var(--coach-shift-y,0px)) scale(var(--coach-zoom,1));transform-origin:50% 100%}
 </style>
 <style>
-  /* ===== Focus mode (Settings > Screen layout > Focus mode) =====
+  /* ===== Focus mode (switch lives in the Play / Puzzle Options sheets) =====
      When the switch is on and the phone is turned sideways on a
      puzzle (data-view="play") or a game (data-view="bot"), the JS
      adds body.focus-live: the board fills the screen and stays
@@ -3504,7 +3497,7 @@ body{background:var(--bg)}
 .ps-opt-ic{width:20px;height:20px;flex:none}
 .ps-opt .ps-chev{margin-left:auto;transition:transform .15s}
 .ps-opt[aria-expanded="true"] .ps-chev{transform:rotate(180deg)}
-.ps-tiles{display:flex;gap:8px;flex:none}
+.ps-tiles:not([hidden]){display:flex;gap:8px;flex:none}   /* v28.41: :not([hidden]) — an author display:flex overrides the hidden attribute's display:none, so without this the tiles would show in Two people / Analysis where renderPlayModeUI hides them */
 .ps-tile{width:48px;height:48px;flex:none;border-radius:12px;background:var(--surface2);border:1px solid var(--line-strong);color:var(--ink);font-size:24px;font-weight:800;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
 .ps-tile[aria-pressed="true"]{border:2px solid var(--accent);background:var(--accent-soft)}
 .ps-play{width:100%;height:54px;min-height:54px;margin-top:12px;border-radius:12px;background:var(--accent);border:1px solid var(--accent);border-bottom:3px solid var(--accent-deep);color:#fff;font-size:19px;font-weight:800;cursor:pointer}
@@ -3520,7 +3513,7 @@ body{background:var(--bg)}
    with the main nav hidden during a match. Everything else is in Options. */
 /* --- A. warm charcoal tokens (warmer pair, one system) --- */
 :root{--bg:#262421;--surface:#302E2B;--surface2:#3a3835;--ink:#f5f2ee;--ink-soft:#b8b3ad;--line:#3d3a37;--line-strong:#4a4744;--accent:#81B64C;--accent-strong:#8abe53;--accent-soft:#2c3a24;--board-light:#eeeed2;--board-dark:#769656}
-body.theme-green{--bg:#262421;--surface:#302E2B;--surface2:#3a3835;--line:#3d3a37;--line-strong:#4a4744;--accent:#81B64C;--accent-strong:#8abe53;--accent-deep:#5E8A33;--accent-soft:#2c3a24;--board-light:#eeeed2;--board-dark:#769656;--nav-bg:#161513;--nav-bg-deep:#0F0E0D}
+body.theme-green{--bg:#262421;--surface:#302E2B;--surface2:#3a3835;--line:#3d3a37;--line-strong:#4a4744;--accent:#81B64C;--accent-strong:#8abe53;--accent-deep:#5E8A33;--accent-soft:#2c3a24;--on-accent:#FFFFFF;--tile-light:#F5F2EE;--tile-dark:#262421;--board-light:#eeeed2;--board-dark:#769656;--nav-bg:#161513;--nav-bg-deep:#0F0E0D}
 body{background:var(--bg)}
 /* --- B. borderless cards, generous padding, one tactile green CTA --- */
 .hero-card{border:none;padding:16px}
@@ -3591,7 +3584,7 @@ body[data-view="play"]:not(.viewer):not(.pz-done) .game-box .pn-row{display:none
    charcoal #262421 / #302E2B / hover #3D3B38, one tactile green #81B64C
    with #5E8A33 bottom border. No webfont load — Montserrat/Inter stacks
    fall back to system fonts so load speed is untouched. */
-:root{--bg:#262421;--surface:#302E2B;--surface2:#3D3B38;--ink:#f5f2ee;--ink-soft:#b8b3ad;--line:#3d3a37;--line-strong:#4a4744;--accent:#81B64C;--accent-strong:#8abe53;--accent-deep:#5E8A33;--accent-soft:#2c3a24;--board-light:#eeeed2;--board-dark:#769656;--nav-bg:#161513;--nav-bg-deep:#0F0E0D}
+:root{--bg:#262421;--surface:#302E2B;--surface2:#3D3B38;--ink:#f5f2ee;--ink-soft:#b8b3ad;--line:#3d3a37;--line-strong:#4a4744;--accent:#81B64C;--accent-strong:#8abe53;--accent-deep:#5E8A33;--accent-soft:#2c3a24;--on-accent:#FFFFFF;--tile-light:#F5F2EE;--tile-dark:#262421;--board-light:#eeeed2;--board-dark:#769656;--nav-bg:#161513;--nav-bg-deep:#0F0E0D}
 body{background:var(--bg)}
 /* --- (d) typography --- */
 body{font-family:"Inter","Roboto",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.4}
@@ -4318,7 +4311,16 @@ body[data-view] .mascot.coach-mascot .coach-avatar-badge img{display:block!impor
     /* 1. COACH ROW — static, transparent, flex-end, gap 10, padding 6/12/4.
        Beats the v28ab1 sticky rule (same specificity, later) and the v28m1
        96px lock + v28ab1c 84px min-height. */
-    body[data-view] .bot-coach,body[data-view] .pz-coach{position:static!important;top:auto!important;z-index:auto!important;background:transparent!important;background-image:none!important;box-shadow:none!important;border:none!important;display:flex!important;align-items:flex-end!important;gap:10px!important;padding:6px 12px 4px!important;margin:0!important;height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;flex:none!important}
+    /* v28.41: the coach row CONTAINS the alien now — overflow:hidden
+       (he can never paint over the player bar / board again) and a
+       min-height that fits his painted size (88px box x --coach-zoom)
+       plus the row padding, so at the default size/shift he sits fully
+       in his row, feet on its bottom edge. The shift clamp in
+       applyCoachPos() keeps him inside for any slider value; the bubble
+       centres itself (align-self:center, v28.41 block) instead of
+       bottom-anchoring with him. Padding 12/12/10 gives the shift a
+       real ±10px of room inside the row. */
+    body[data-view] .bot-coach,body[data-view] .pz-coach{position:static!important;top:auto!important;z-index:auto!important;background:transparent!important;background-image:none!important;box-shadow:none!important;border:none!important;display:flex!important;align-items:flex-end!important;gap:10px!important;padding:12px 12px 10px!important;margin:0!important;height:auto!important;min-height:calc(88px * var(--coach-zoom,1) + 22px)!important;max-height:none!important;overflow:hidden!important;flex:none!important}
     /* Alien — 88px box (same as v28.25), artwork scale EXACTLY 1.0: the
        pre-existing per-coach img scale(1.34) is killed here, so the alien
        renders 88px and never pokes above or below the bubble. The zoom
@@ -4439,21 +4441,11 @@ body[data-view] .mascot.coach-mascot .coach-avatar-badge img{display:block!impor
 </style>
 <style id="v28ag1">
 /* ============ v28.29: 10 fixes (preview only) ============ */
-/* --- 1. Side tiles say which side they are (OG-style): light tile + dark
-   king for White, dark tile + light king for Black, mid tile + ? for Random.
-   The tile's own colours are theme-independent (like OG's) so they read in
-   Green AND Bamboo. Active = green border only; the tile keeps its light/
-   dark bg so the choice stays visible when selected. --- */
-#psSideTiles .ps-tile[data-bot-side="w"]{background:#F5F2EE!important;border:1px solid #C9BFA9!important;color:#262421!important}
-#psSideTiles .ps-tile[data-bot-side="w"] svg{color:#262421!important}
-#psSideTiles .ps-tile[data-bot-side="b"]{background:#262421!important;border:1px solid #4A4844!important;color:#F5F2EE!important}
-#psSideTiles .ps-tile[data-bot-side="b"] svg{color:#F5F2EE!important}
-#psSideTiles .ps-tile[data-bot-side="r"]{background:#6E6A63!important;border:1px solid #4A4844!important;color:#FFFFFF!important}
-#psSideTiles .ps-tile[data-bot-side="r"] .ps-tile-q{color:#FFFFFF!important}
-#psSideTiles .ps-tile[aria-pressed="true"]{border:2px solid var(--accent)!important;box-shadow:0 0 0 1px var(--accent)!important}
-#psSideTiles .ps-tile[data-bot-side="w"][aria-pressed="true"]{background:#F5F2EE!important}
-#psSideTiles .ps-tile[data-bot-side="b"][aria-pressed="true"]{background:#262421!important}
-#psSideTiles .ps-tile[data-bot-side="r"][aria-pressed="true"]{background:#6E6A63!important}
+/* --- 1. Side tiles (v28.41: the hard-coded #F5F2EE/#262421/#6E6A63
+   !important block that lived here is gone — the tiles are token-driven
+   now (var(--tile-light)/var(--tile-dark)/var(--accent)) in the v28.41
+   block at the end of the stylesheet, so future theme packs inherit
+   them. Selected = solid accent fill, white text. --- */
 /* --- 2. Game Review on Home gets a proper card boundary; saved-game rows
    inside it stay distinct (slightly different bg + border). --- */
 .v28-chal{background:var(--surface)!important;border:1px solid var(--line-strong)!important;border-radius:14px!important;padding:14px!important;box-shadow:0 3px 8px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.07)!important}
@@ -4585,6 +4577,164 @@ body.theme-bamboo .v28-caps .cap-cnt{color:var(--ink)!important}
   .theme-sub-row .sub{font-size:12px;color:var(--ink-soft);display:block;margin-top:1px}
   .theme-sub-row .track-preview-btn{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line-strong);background:var(--surface2);color:var(--accent-strong);font-size:18px;line-height:1}
   .theme-sub-row .track-state{flex:none;font-size:12.5px;font-weight:700;color:var(--accent-strong);min-width:52px;text-align:right}
+</style>
+<style id="v28-41">
+  /* ================= v28.41 =================
+     1. Coach row contains the alien (with the v28ad1 row rule edited
+        above: overflow:hidden + min-height for his painted size).
+        The mascot bottom-anchors; the bubble centres itself beside him
+        instead of bottom-anchoring with him.
+     2. Play setup sheet + save dialog are fully opaque (solid
+        var(--bg) on overlay and sheet — the game behind cannot show
+        through in any theme, including Green Wind's translucent
+        surface). The note box is a few lines tall, not the screen.
+     3. Side tiles were labelled pawn chips under YOUR SIDE, token-driven;
+        every selected option in the setup sheet is a solid accent fill.
+        (v28.43 supersedes the pawn chips: king tiles back in Row 1.)
+     4. Tracks gets a "Track starts" picker (see the trackDelay setting).
+     No hard-coded hex in any rule below — every colour is a token, so a
+     future theme pack inherits the whole set. */
+  body[data-view="bot"] .bot-coach .mascot,body[data-view="play"] .pz-coach .mascot{align-self:flex-end!important}
+  body[data-view="bot"] .bot-coach .bubble,body[data-view="play"] .pz-coach .bubble{align-self:center!important}
+  .play-setup-overlay,.note-overlay{background:var(--bg)}
+  .play-setup-sheet,.note-sheet{background:var(--bg)}
+  #noteText{flex:none;height:112px;min-height:88px;max-height:160px}
+  .play-setup-sheet .bot-sf-toggle[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+  .track-delay-row{display:flex;gap:6px}
+  .track-delay-row button{flex:1;min-width:0;background:var(--surface2);border:1px solid var(--line-strong);color:var(--ink);border-radius:10px;min-height:38px;font-weight:700;font-size:12px;line-height:1.25;padding:6px 4px;text-align:center}
+  .track-delay-row button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+</style>
+<style id="v28-42">
+  /* v28.42 — Online (Lichess): token-driven only, so every theme (Default / Bamboo / Green Wind) and every future pack inherits it. */
+  .lz-input{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line-strong);background:var(--surface2);color:var(--ink);font:inherit}
+  .lz-input:focus{outline:2px solid var(--accent);outline-offset:1px}
+  .lz-input:disabled{opacity:.45}
+  .lz-btn{padding:10px 14px;border-radius:10px;border:1px solid var(--accent);background:var(--accent);color:var(--on-accent);font:inherit;font-weight:700;cursor:pointer}
+  .lz-btn:disabled{opacity:.45;cursor:default}
+  .lz-btn-ghost{padding:8px 12px;border-radius:10px;border:1px solid var(--line-strong);background:transparent;color:var(--ink);font:inherit;cursor:pointer;margin-top:8px}
+  .lz-btn-ghost:disabled{opacity:.45;cursor:default}
+  .lz-connected{font-size:15px;color:var(--ink)}
+  .lz-status{margin-top:8px;font-size:13px;color:var(--ink-soft);min-height:16px}
+  .lz-status:empty{display:none}
+  .lz-note{font-size:13px;color:var(--ink-soft);margin-top:8px}
+  .lz-chal-row{display:flex;gap:8px}
+  .lz-chal-row .lz-input{flex:1}
+  .lz-drawbar{display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--line-strong);border-radius:10px;background:var(--surface2);color:var(--ink);font-size:14px;margin:8px 0}
+  .lz-drawbar[hidden]{display:none}
+  .lz-drawbar span{flex:1}
+  .lz-drawbar .lz-btn,.lz-drawbar .lz-btn-ghost{margin-top:0;padding:6px 12px}
+  .lz-drawbar .lz-btn-ghost{border-color:var(--line-strong)}
+  .lz-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .lz-chips button{padding:7px 10px;border-radius:999px;border:1px solid var(--line-strong);background:var(--surface2);color:var(--ink);font:inherit;font-size:13px;cursor:pointer}
+  .lz-chips button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:700}
+  .lz-chips button:disabled{opacity:.45;cursor:default}
+  .lz-find-row{display:flex;gap:8px;margin-top:10px}
+  .lz-find-row .lz-btn{flex:1}
+  .lz-find-row .lz-btn-ghost{margin-top:0}
+  body.lichess-locked #botEvalBar{display:none!important}
+</style>
+<style id="v28-43">
+  /* ================= v28.43 =================
+     Setup sheet back to OG's clean 2-row bar (v28.42 was cluttered:
+     filler paragraphs, Online orphaned on a third row, TIME CONTROL
+     pills sliced behind the Options bar). No header, no filler text.
+     Row 1 = Options + 3 king side tiles; Row 2 = Play / Find game.
+     The drawer is a compact scrollable panel above Row 1.
+     Settings: Lichess is a collapsed fold under ONLINE.
+     Tile faces are the exact piece colours #EEEED2 / #302E2B (like the
+     board squares — fixed in every theme); the "?" keeps a dark
+     #262421 fallback. Every other colour is a token, so Bamboo /
+     Green Wind / future packs inherit the bar. */
+  #playSetupOverlay .ps-drawer{max-height:45dvh;padding-bottom:12px}
+  #playSetupOverlay .ps-opt{border-radius:10px}
+  .ps-mode-pills{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+  .ps-mode-pills::-webkit-scrollbar{display:none}
+  .ps-mode-pills button{flex:none;height:36px;padding:0 14px;border-radius:8px;background:var(--surface2);border:1px solid var(--line-strong);color:var(--ink);font-weight:700;font-size:14px;white-space:nowrap;cursor:pointer}
+  .ps-mode-pills button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+  .ps-tc-row:not([hidden]){display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}   /* v28.45: :not([hidden]) — an author display:flex overrides the hidden attribute's display:none, so without this the general row showed above the Lichess chips in Online mode where renderPlayModeUI hides it (same class of bug as v28.41 ps-tiles) */
+  .ps-tc-row::-webkit-scrollbar{display:none}
+  .ps-tc-row button{flex:none;height:36px;padding:0 14px;border-radius:8px;background:var(--surface2);border:1px solid var(--line-strong);color:var(--ink);font-weight:700;font-size:14px;white-space:nowrap;cursor:pointer}
+  .ps-tc-row button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+  .lz-chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+  .lz-chips::-webkit-scrollbar{display:none}
+  .lz-connect-link{display:block;width:100%;padding:8px 0 4px;background:none;border:none;color:var(--accent);font-size:13px;font-weight:700;text-align:left;cursor:pointer}
+  /* Row 1 king tiles: the faces ARE the pieces — White light, Black
+     dark, Random split. Active = a 2px accent border only; the face
+     never turns green (v28.41's solid fill is superseded). */
+  #psSideTiles .ps-tile{border-radius:10px}
+  #psSideTiles .ps-tile svg.ps-tile-fig{width:30px;height:30px}
+  #psSideTiles .ps-tile[data-bot-side="r"] .ps-tile-q{font-size:24px;font-weight:800;line-height:1;color:#262421}   /* v28.43 fix: scoped to Random — the "?" only lives there, and the unscoped selector tripped the v28.36 stylesheet scan (#262421 outside a [data-bot-side rule) */
+  #psSideTiles .ps-tile[data-bot-side="w"]{background:#EEEED2}
+  #psSideTiles .ps-tile[data-bot-side="r"]{background:linear-gradient(90deg,#EEEED2 50%,#302E2B 50%)}
+  #psSideTiles .ps-tile[data-bot-side="r"] .ps-tile-q{background:linear-gradient(90deg,#302E2B 50%,#EEEED2 50%);-webkit-background-clip:text;background-clip:text}
+  @supports (-webkit-background-clip:text){#psSideTiles .ps-tile[data-bot-side="r"] .ps-tile-q{color:transparent}}
+  #psSideTiles .ps-tile[data-bot-side="b"]{background:#302E2B}
+  #psSideTiles .ps-tile[data-bot-side="w"][aria-pressed="true"]{border:2px solid var(--accent);background:#EEEED2}
+  #psSideTiles .ps-tile[data-bot-side="r"][aria-pressed="true"]{border:2px solid var(--accent);background:linear-gradient(90deg,#EEEED2 50%,#302E2B 50%)}
+  #psSideTiles .ps-tile[data-bot-side="b"][aria-pressed="true"]{border:2px solid var(--accent);background:#302E2B}
+  #playSetupOverlay .ps-play{height:52px;min-height:52px;margin-top:10px;border-radius:10px;border-bottom:4px solid var(--accent-deep)}
+  /* v28.43 fix 2: the tab bar (z 495) paints over the sheet (z 340), and
+     the overlay's bottom padding is forced to 0 — so a collapsed sheet's
+     Play row sat behind the tab bar. Lift ONLY the collapsed sheet above
+     the tab bar by its 66px clearance; the margin vanishes with
+     ps-collapsed when the drawer opens and the sheet goes full-height. */
+  #playSetupOverlay .play-setup-sheet.ps-collapsed{margin-bottom:calc(66px + env(safe-area-inset-bottom, 0px))}
+</style>
+
+<style id="v28-44">
+/* ===== v28.44 — Settings opens at its clean top; setup sheet wraps its
+   content; Keep gap tightened; mode pill "Online"; OG-style shading on the
+   green Play button and active pills; Merida KING side tiles ===== */
+/* (1) The open sheet wraps its content instead of filling the viewport.
+   The v28.43 full-height rule left a large void below Play; height:auto
+   ends the sheet just below the bar, and the same 66px tab-bar clearance
+   as the collapsed bar lifts it. */
+#playSetupOverlay .play-setup-sheet:not(.ps-collapsed){height:auto;max-height:92dvh;border-radius:16px 16px 0 0;margin-bottom:calc(66px + env(safe-area-inset-bottom, 0px))}
+/* (2) Keep-current-game region: tighten the vertical gaps so the username
+   row sits close under Keep. The status line only adds a small gap when
+   it shows text; the chips sit a little closer under their labels. */
+#playSetupOverlay .lz-status{margin-top:2px;min-height:0}
+#playSetupOverlay .lz-chips{margin-top:6px}
+#playSetupOverlay.ps-drawer{padding-bottom:8px}
+/* (4) OG-style tactile shading on the green Play button and the active
+   pills: a gentle gradient (lighter top to accent) plus a darker bottom
+   edge, all token-driven so every theme inherits it. Play keeps its 4px
+   accent-deep bottom border from v28.43. */
+#playSetupOverlay .ps-play{background-image:linear-gradient(180deg,var(--accent-strong),var(--accent))}
+#playSetupOverlay .ps-mode-pills button[aria-pressed="true"]{background-image:linear-gradient(180deg,var(--accent-strong),var(--accent));box-shadow:inset 0 -2px 0 var(--accent-deep)}
+#playSetupOverlay .ps-tc-row button[aria-pressed="true"]{background-image:linear-gradient(180deg,var(--accent-strong),var(--accent));box-shadow:inset 0 -2px 0 var(--accent-deep)}
+#playSetupOverlay .lz-chips button[aria-pressed="true"]{background-image:linear-gradient(180deg,var(--accent-strong),var(--accent));box-shadow:inset 0 -2px 0 var(--accent-deep)}
+</style>
+<style id="v28-46">
+/* v28.46 — Settings sections are separate cards again: the Appearance
+   .set-group was never closed (its </div> was missing), so Gameplay /
+   Assistance / Customization / App — headers and all — were nested inside
+   it and the whole Settings read as one giant card. The missing </div> is
+   restored above; this block applies the per-section card + header spec,
+   token-driven so Default / Bamboo / Green Wind all inherit it. */
+/* 1) Each section its own disconnected card: surface bg, 12px radius,
+   hidden overflow, soft shadow. (Border stays none — line 3616.) */
+.set-group{background:var(--surface);border-radius:12px;overflow:hidden;box-shadow:0 2px 6px rgba(0,0,0,0.25);margin-bottom:14px}
+/* 2) Section headers sit OUTSIDE the cards, on the page background:
+   12px / 700 / 0.06em, accent colour, 22px 0 8px 4px margins.
+   Specificity (0,3,1) beats line 1216's (0,2,1) accent-strong rule for
+   top-level headers only — nested .set-sec inside folds keep line 1818.
+   Bamboo keeps its brown header colour via line 4486 !important. */
+body[data-view="settings"] .js-settings > .set-sec{font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--accent);margin:22px 0 8px 4px}
+/* 3) Row dividers: subtle rgba(255,255,255,0.06) between rows inside the
+   same card only — fold heads get a top divider (all but the first),
+   .set-opt rows keep their bottom divider except the last row. */
+.set-group .set-fold + .set-fold .set-fold-head{border-top:1px solid rgba(255,255,255,0.06)}
+.set-group .set-opt{border-bottom:1px solid rgba(255,255,255,0.06)}
+.set-group .set-opt:last-child{border-bottom:none}
+/* Bamboo cards are warm cream, so dividers go dark instead of white. */
+body.theme-bamboo .set-group .set-fold + .set-fold .set-fold-head{border-top:1px solid rgba(59,47,35,0.14)}
+body.theme-bamboo .set-group .set-opt{border-bottom:1px solid rgba(59,47,35,0.14)}
+/* The last row stays borderless in Bamboo too — this (0,4,1) beats the
+   Bamboo divider rule (0,3,1) above, which would otherwise re-add it. */
+body.theme-bamboo .set-group .set-opt:last-child{border-bottom:none}
+/* 4) Settings scroll container keeps 16px left/right breathing room. */
+body[data-view="settings"] .scroll-area{padding:8px 16px 24px}
 </style>
 </head>
 <body data-view="home">
@@ -4840,6 +4990,7 @@ body.theme-bamboo .v28-caps .cap-cnt{color:var(--ink)!important}
         <span class="mat" id="botMatBot"></span>
         <span class="bot-clock" id="botClockBot" hidden>10:00</span>
       </div>
+      <div id="lichessDrawBar" class="lz-drawbar" hidden><span>Your opponent offered a draw.</span><button class="lz-btn" id="lichessDrawAccept" type="button">Accept</button><button class="lz-btn-ghost" id="lichessDrawDecline" type="button">Decline</button></div>
       <div class="bot-moves"><button class="bot-nav-arrow" id="botMvBack" type="button" aria-label="One move back" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 5.5-6.5 6.5 6.5 6.5"/></svg></button><span id="botMoveList">No moves yet</span><button class="bot-nav-arrow" id="botMvFwd" type="button" aria-label="One move forward" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.5 5.5 6.5 6.5-6.5 6.5"/></svg></button></div>
       <div class="bot-reviewbar" id="botReviewBar" hidden><span class="rvb-chip" id="botReviewChip">Reviewing</span><button class="rvb-btn" id="botReviewLive" type="button">▶ Live</button></div>
       <div class="bot-review" id="botReviewPanel" hidden>
@@ -4883,6 +5034,7 @@ body.theme-bamboo .v28-caps .cap-cnt{color:var(--ink)!important}
       <button type="button" class="v28m1-x" id="botOptionsX" aria-label="Close options"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="#9E9C98" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16"/></svg></button>
       <div class="opt-list">
         <button id="optNew" type="button">New game</button>
+        <button id="optLichessDraw" type="button" hidden>Offer draw</button>
         <button id="optSave" type="button">Save game</button>
         <button id="optPgn" type="button">Export PGN</button>
         <button id="optFlip" type="button">Flip board</button>
@@ -4929,16 +5081,16 @@ body.theme-bamboo .v28-caps .cap-cnt{color:var(--ink)!important}
     </div>
   </div>
 
-  <div class="play-setup-overlay" id="playSetupOverlay" hidden role="dialog" aria-modal="true" aria-labelledby="playSetupTitle">
+  <div class="play-setup-overlay" id="playSetupOverlay" hidden role="dialog" aria-modal="true" aria-label="Play setup">
     <div class="play-setup-sheet ps-dock ps-collapsed">
-      <h2 id="playSetupTitle" class="ps-title">How do you want to play?</h2>
       <div class="ps-drawer" id="psOptionsDrawer" hidden>
       <div class="bot-modes">
         <div class="ps-label">Mode</div>
-        <div class="seg-row" role="group" aria-label="Play mode">
-          <button type="button" data-play-mode="coach" aria-pressed="true">Coach bot</button>
-          <button type="button" data-play-mode="stockfish" aria-pressed="false">Stockfish bot</button>
-          <button type="button" data-play-mode="two" aria-pressed="false">Two people</button>
+        <div class="ps-mode-pills" role="group" aria-label="Play mode">
+          <button type="button" data-play-mode="coach" aria-pressed="true">Coach</button>
+          <button type="button" data-play-mode="stockfish" aria-pressed="false">Stockfish</button>
+          <button type="button" data-play-mode="online" aria-pressed="false">Online</button>
+          <button type="button" data-play-mode="two" aria-pressed="false">2 Players</button>
           <button type="button" data-play-mode="analysis" aria-pressed="false">Analysis</button>
         </div>
         <div class="seg-row" id="botLevelRow" role="group" aria-label="Stockfish strength" hidden>
@@ -4946,40 +5098,60 @@ body.theme-bamboo .v28-caps .cap-cnt{color:var(--ink)!important}
           <button type="button" data-sf-level="medium" aria-pressed="false">Medium</button>
           <button type="button" data-sf-level="hard" aria-pressed="true">Hard</button>
         </div>
-        <div class="ps-label">Your side</div>
-        <div class="seg-row" id="botSideRow" role="group" aria-label="Your side">
-          <button type="button" data-bot-side="w" aria-pressed="true">I play White</button>
-          <button type="button" data-bot-side="b" aria-pressed="false">I play Black</button>
-          <button type="button" data-bot-side="r" aria-pressed="false">Random</button>
-        </div>
-        <div class="ps-label">Bot strength</div>
+        <div class="ps-label" id="botEloLabel">Bot strength</div>
         <div class="elo-ruler" id="botEloRow" hidden>
           <div class="elo-ruler-head"><span>Bot Elo — slide to set the bot's strength</span><span class="elo-val" id="botEloVal"></span></div>
           <input type="range" id="botEloRange" min="800" max="3000" step="50" value="1000" aria-label="Coach Elo">
           <div class="elo-ruler-scale"><span>800 · gentle</span><span>3000 · strongest</span></div>
           <button class="elo-reset" id="botEloReset" type="button" hidden>Use the coach's own Elo instead</button>
         </div>
-        <div class="ps-label">Time control</div>
-        <div class="seg-row" id="botClockRow" role="group" aria-label="Time control">
+        <div class="ps-label" id="botClockLabel">Time control</div>
+        <div class="ps-tc-row" id="botClockRow" role="group" aria-label="Time control">
+          <button type="button" data-time-control="10+0" aria-pressed="true">10+0</button>
+          <button type="button" data-time-control="15+10" aria-pressed="false">15+10</button>
+          <button type="button" data-time-control="10+5" aria-pressed="false">10+5</button>
+          <button type="button" data-time-control="30+0" aria-pressed="false">30+0</button>
           <button type="button" data-time-control="none" aria-pressed="false">No clock</button>
-          <button type="button" data-time-control="5" aria-pressed="false">5 min</button>
-          <button type="button" data-time-control="10" aria-pressed="true">10 min</button>
-          <button type="button" data-time-control="15+10" aria-pressed="false">15 | 10</button>
         </div>
-        <div class="ps-label">Hints</div>
+        <div class="ps-label" id="botHintsLabel">Hints</div>
         <button class="bot-sf-toggle" id="botSfToggle" type="button" aria-pressed="true">Stockfish hints for this match: On</button>
         <div class="bot-mode-note" id="botModeNote"></div>
+        <div id="lichessPanel" hidden>
+          <button type="button" class="lz-connect-link" id="lichessNeedToken" hidden>Lichess not connected · Connect →</button>
+          <div class="ps-label" style="margin-top:6px">Time control</div>
+          <div class="lz-chips" role="group" aria-label="Time control">
+            <button type="button" data-lichess-tc="10+0">10+0</button>
+            <button type="button" data-lichess-tc="15+10">15+10</button>
+            <button type="button" data-lichess-tc="10+5">10+5</button>
+            <button type="button" data-lichess-tc="30+0">30+0</button>
+            <button type="button" data-lichess-tc="1+0">1+0</button>
+            <button type="button" data-lichess-tc="3+0">3+0</button>
+            <button type="button" data-lichess-tc="3+2">3+2</button>
+            <button type="button" data-lichess-tc="5+0">5+0</button>
+          </div>
+          <div class="ps-label" style="margin-top:6px">Rated or casual</div>
+          <div class="lz-chips" role="group" aria-label="Rated or casual">
+            <button type="button" data-lichess-rated="true">Rated</button>
+            <button type="button" data-lichess-rated="false">Casual</button>
+          </div>
+          <div class="ps-label" style="margin-top:6px">Challenge a player</div>
+          <div class="lz-chal-row">
+            <input class="lz-input" id="lichessChallengeUser" type="text" placeholder="Lichess username" autocomplete="off" autocapitalize="off" spellcheck="false">
+            <button class="lz-btn" id="lichessChallengeBtn" type="button">Challenge</button>
+          </div>
+          <div class="lz-status" id="lichessPanelStatus" aria-live="polite"></div>
+        </div>
       </div>
       <button class="ps-keep" id="playSetupResume" type="button" hidden style="width:100%;margin-bottom:10px"></button>
-        <button class="ps-keep" id="playSetupKeep" type="button" style="width:100%;margin-bottom:10px">Keep current game</button>
+        <button class="ps-keep" id="playSetupKeep" type="button" style="width:100%;margin-bottom:4px">Keep current game</button>
       </div>
       <div class="ps-bar">
         <div class="ps-row1">
           <button class="ps-opt" id="psOptionsBtn" type="button" aria-expanded="false" aria-controls="psOptionsDrawer"><svg class="ps-opt-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1.5" fill="currentColor"/><rect x="13" y="3" width="8" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="3" y="13" width="8" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="13" y="13" width="8" height="8" rx="1.5" fill="currentColor"/></svg><span>Options</span><span class="ps-chev" aria-hidden="true">&#9662;</span></button>
           <div class="ps-tiles" id="psSideTiles" role="group" aria-label="Your side">
-            <button type="button" class="ps-tile" data-bot-side="w" aria-pressed="true" aria-label="Play White"><svg class="ps-tile-fig" viewBox="0 0 50 50" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M25.821 12.022h-1.76v-3.25h-2.067c-.558 0-.838-.272-.838-.822v-.025c0-.542.28-.813.838-.813h2.066V5.004c0-.585.297-.872.89-.872.575 0 .871.287.871.872v2.108h2.134c.542 0 .813.27.813.813v.025c0 .55-.271.821-.813.821l-2.117.026zM11.03 37.744l-.813-4.64c-.017 0-.042-.033-.076-.101-.085-.119-.322-.271-.711-.457-.381-.195-.838-.517-1.346-.982a41.99 41.99 0 0 1-1.702-1.49 8.509 8.509 0 0 1-1.1-1.237C4.273 27.45 3.705 25.772 3.595 23.8c-.17-1.897.601-3.794 2.303-5.682 1.719-1.88 4.047-2.768 6.968-2.65 1.092.068 2.38.33 3.844.796.483.195.974.39 1.482.576l1.498.584c.263.136.5.271.695.398a4.38 4.38 0 0 1-.127-1.041c0-1.287.457-2.388 1.38-3.302.914-.906 2.023-1.372 3.31-1.389 1.287 0 2.388.466 3.302 1.38.906.915 1.363 2.015 1.363 3.285 0 .263-.034.61-.101 1.042.228-.144.457-.271.669-.373.762-.33 1.76-.72 3.005-1.16 1.423-.482 2.701-.753 3.844-.821 2.921-.136 5.241.753 6.943 2.65 1.668 1.888 2.447 3.785 2.328 5.681-.127 1.973-.703 3.65-1.71 5.038-.33.449-.703.863-1.118 1.253a40.5 40.5 0 0 1-1.66 1.473c-.541.466-1.007.796-1.388.982-.38.186-.6.347-.669.457a.294.294 0 0 1-.05.077c-.017.017-.026.034-.026.05l-.796 4.666 1.643 6.121c-.83.745-2.684 1.355-5.554 1.837-2.879.483-6.206.72-9.974.72-3.835 0-7.214-.254-10.118-.754-2.912-.508-4.741-1.143-5.486-1.896z"/></svg></button>
+            <button type="button" class="ps-tile" data-bot-side="w" aria-pressed="true" aria-label="Play White"><svg class="ps-tile-fig" viewBox="0 0 50 50" aria-hidden="true"><path fill-rule="evenodd" fill="#FFFFFF" stroke="#1f1a17" stroke-width="1.2" d="M25.821 12.022h-1.76v-3.25h-2.067c-.558 0-.838-.272-.838-.822v-.025c0-.542.28-.813.838-.813h2.066V5.004c0-.585.297-.872.89-.872.575 0 .871.287.871.872v2.108h2.134c.542 0 .813.27.813.813v.025c0 .55-.271.821-.813.821l-2.117.026zM11.03 37.744l-.813-4.64c-.017 0-.042-.033-.076-.101-.085-.119-.322-.271-.711-.457-.381-.195-.838-.517-1.346-.982a41.99 41.99 0 0 1-1.702-1.49 8.509 8.509 0 0 1-1.1-1.237C4.273 27.45 3.705 25.772 3.595 23.8c-.17-1.897.601-3.794 2.303-5.682 1.719-1.88 4.047-2.768 6.968-2.65 1.092.068 2.38.33 3.844.796.483.195.974.39 1.482.576l1.498.584c.263.136.5.271.695.398a4.38 4.38 0 0 1-.127-1.041c0-1.287.457-2.388 1.38-3.302.914-.906 2.023-1.372 3.31-1.389 1.287 0 2.388.466 3.302 1.38.906.915 1.363 2.015 1.363 3.285 0 .263-.034.61-.101 1.042.228-.144.457-.271.669-.373.762-.33 1.76-.72 3.005-1.16 1.423-.482 2.701-.753 3.844-.821 2.921-.136 5.241.753 6.943 2.65 1.668 1.888 2.447 3.785 2.328 5.681-.127 1.973-.703 3.65-1.71 5.038-.33.449-.703.863-1.118 1.253a40.5 40.5 0 0 1-1.66 1.473c-.541.466-1.007.796-1.388.982-.38.186-.6.347-.669.457a.294.294 0 0 1-.05.077c-.017.017-.026.034-.026.05l-.796 4.666 1.643 6.121c-.83.745-2.684 1.355-5.554 1.837-2.879.483-6.206.72-9.974.72-3.835 0-7.214-.254-10.118-.754-2.912-.508-4.741-1.143-5.486-1.896z"/></svg></button>
             <button type="button" class="ps-tile" data-bot-side="r" aria-pressed="false" aria-label="Random side"><span class="ps-tile-q">?</span></button>
-            <button type="button" class="ps-tile" data-bot-side="b" aria-pressed="false" aria-label="Play Black"><svg class="ps-tile-fig" viewBox="0 0 50 50" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M44.541 14.723c-.94 0-1.744-.33-2.404-.982s-.991-1.448-.991-2.396q0-1.3845.99-2.388c.66-.677 1.465-1.007 2.405-1.007.931 0 1.727.33 2.388 1.007.66.67.99 1.465.99 2.388 0 .948-.33 1.744-.99 2.396a3.28 3.28 0 0 1-2.388.982zm-4.31 29.219c-.812.71-2.633 1.304-5.46 1.786-2.828.474-6.088.72-9.771.72-3.75 0-7.053-.254-9.898-.745-2.844-.5-4.64-1.118-5.384-1.863l1.566-5.952-.694-3.895L8.405 30.2 6.297 14.774l1.21-.474 6.8 11.455.152-13.64 1.685-.296 5.182 13.716 2.776-14.757h1.72l2.776 14.706L33.73 11.82l1.71.296.153 13.64 6.824-11.48 1.16.541-2.058 15.359-2.21 3.793-.694 3.945zM14.535 11.988c-.948 0-1.752-.321-2.413-.973-.66-.652-.99-1.456-.99-2.396 0-.923.33-1.719.99-2.38s1.465-.99 2.413-.99c.923 0 1.719.33 2.38.99s.99 1.457.99 2.38c0 .94-.33 1.744-.99 2.396a3.266 3.266 0 0 1-2.38.973zM5.4 14.723c-.94 0-1.736-.33-2.388-.982s-.982-1.448-.982-2.396c0-.923.33-1.719.982-2.388C3.664 8.28 4.46 7.95 5.4 7.95c.948 0 1.744.33 2.413 1.007.66.67.99 1.465.99 2.388 0 .948-.33 1.744-.99 2.396a3.323 3.323 0 0 1-2.413.982zm19.55-3.97c-.94 0-1.745-.33-2.397-.991-.652-.66-.974-1.465-.974-2.405 0-.931.322-1.727.974-2.387s1.456-.99 2.396-.99c.923 0 1.727.33 2.396.99a3.23 3.23 0 0 1 1 2.387c0 .94-.33 1.744-1 2.405-.669.66-1.473.99-2.396.99zm10.413 1.235c-.94 0-1.736-.321-2.387-.973-.652-.652-.983-1.456-.983-2.396 0-.923.33-1.719.983-2.38s1.447-.99 2.387-.99c.948 0 1.753.33 2.413.99s.99 1.457.99 2.38c0 .94-.33 1.744-.99 2.396s-1.465.973-2.413.973z"/></svg></button>
+            <button type="button" class="ps-tile" data-bot-side="b" aria-pressed="false" aria-label="Play Black"><svg class="ps-tile-fig" viewBox="0 0 50 50" aria-hidden="true"><path fill-rule="evenodd" fill="#1f1a17" stroke="#F5F2EE" stroke-width="1.2" d="M25.821 12.022h-1.76v-3.25h-2.067c-.558 0-.838-.272-.838-.822v-.025c0-.542.28-.813.838-.813h2.066V5.004c0-.585.297-.872.89-.872.575 0 .871.287.871.872v2.108h2.134c.542 0 .813.27.813.813v.025c0 .55-.271.821-.813.821l-2.117.026zM11.03 37.744l-.813-4.64c-.017 0-.042-.033-.076-.101-.085-.119-.322-.271-.711-.457-.381-.195-.838-.517-1.346-.982a41.99 41.99 0 0 1-1.702-1.49 8.509 8.509 0 0 1-1.1-1.237C4.273 27.45 3.705 25.772 3.595 23.8c-.17-1.897.601-3.794 2.303-5.682 1.719-1.88 4.047-2.768 6.968-2.65 1.092.068 2.38.33 3.844.796.483.195.974.39 1.482.576l1.498.584c.263.136.5.271.695.398a4.38 4.38 0 0 1-.127-1.041c0-1.287.457-2.388 1.38-3.302.914-.906 2.023-1.372 3.31-1.389 1.287 0 2.388.466 3.302 1.38.906.915 1.363 2.015 1.363 3.285 0 .263-.034.61-.101 1.042.228-.144.457-.271.669-.373.762-.33 1.76-.72 3.005-1.16 1.423-.482 2.701-.753 3.844-.821 2.921-.136 5.241.753 6.943 2.65 1.668 1.888 2.447 3.785 2.328 5.681-.127 1.973-.703 3.65-1.71 5.038-.33.449-.703.863-1.118 1.253a40.5 40.5 0 0 1-1.66 1.473c-.541.466-1.007.796-1.388.982-.38.186-.6.347-.669.457a.294.294 0 0 1-.05.077c-.017.017-.026.034-.026.05l-.796 4.666 1.643 6.121c-.83.745-2.684 1.355-5.554 1.837-2.879.483-6.206.72-9.974.72-3.835 0-7.214-.254-10.118-.754-2.912-.508-4.741-1.143-5.486-1.896z"/></svg></button>
           </div>
         </div>
         <button class="ps-start ps-play" id="playSetupStart" type="button">Play</button>
@@ -5119,6 +5291,14 @@ body.theme-bamboo .v28-caps .cap-cnt{color:var(--ink)!important}
 
     <div id="acctCard"></div>
 
+    <div class="set-sec">Online</div>
+    <div class="set-fold" data-fold="lichess">
+      <button class="set-fold-head" type="button" data-fold-head aria-expanded="false"><span class="fh-nm">Lichess</span><span class="fh-cur" id="foldLichessCur">Not connected</span><span class="fh-chev" aria-hidden="true">›</span></button>
+      <div class="set-fold-body">
+        <div id="lichessCard"></div>
+      </div>
+    </div>
+
     <div class="set-card" style="margin-bottom:12px">
       <button class="set-opt" type="button" id="installBtn" style="border-bottom:none">
         <span class="main"><span class="nm">Add to Home Screen</span><span class="sub" id="installSub">Put Chaturanga on your home screen.</span></span>
@@ -5170,32 +5350,6 @@ body.theme-bamboo .v28-caps .cap-cnt{color:var(--ink)!important}
             <button class="vol-test" type="button" id="fxResetBtn">Reset</button>
           </div>
           <div class="set-hint">These sliders change only the chess boards, and only for the theme you are using now. Every theme keeps its own setting on this device until you change it.</div>
-        </div>
-          </div>
-        </div>
-
-    <div class="set-fold" data-fold="layout">
-          <button class="set-fold-head" type="button" data-fold-head aria-expanded="false"><span class="fh-nm">Screen layout</span><span class="fh-cur" id="foldLayoutCur"></span><span class="fh-chev" aria-hidden="true">›</span></button>
-          <div class="set-fold-body">
-        <div class="set-card">
-          <div class="set-subhead">Coach speech — bubbles or one text box, in any theme</div>
-          <div class="seg-row" role="group" aria-label="Coach speech style">
-            <button type="button" data-coach-style="auto" aria-pressed="true">Theme default</button>
-            <button type="button" data-coach-style="bubbles" aria-pressed="false">Bubbles</button>
-            <button type="button" data-coach-style="box" aria-pressed="false">Text box</button>
-          </div>
-          <div class="set-hint">Bubbles: every coach line is its own speech cloud, like the Marine theme. Text box: all the lines sit in one box, like the other themes. Theme default keeps what your theme already does — Marine, Space, Space 2, Jungle, Miami and Green use bubbles, the rest use the text box.</div>
-          <div class="set-subhead">Play &amp; puzzle buttons — compact row or the full set, in any theme</div>
-          <div class="seg-row" role="group" aria-label="Play and puzzle buttons style">
-            <button type="button" data-controls-style="auto" aria-pressed="true">Theme default</button>
-            <button type="button" data-controls-style="compact" aria-pressed="false">Compact</button>
-            <button type="button" data-controls-style="full" aria-pressed="false">Full</button>
-          </div>
-          <div class="set-hint">Compact: one row only — Options, Resign, Hint, Undo on the Play screen, and Options, Hint, Like, Retry on the puzzle screen — with everything else under Options, like the Marine, Space and Space 2 themes. Full: the Auto hint and Engine switches, the New game button and every button in two rows, like the other themes.</div>
-          <div class="set-subhead">Focus mode — board only, phone sideways</div>
-          <button class="set-opt" type="button" id="setFocusModeToggle" aria-pressed="false"><span class="main"><span class="nm">Focus mode</span><span class="sub">On: open a puzzle or a game, turn your phone sideways, and the board fills the screen and stays fixed — nothing else stays on screen except four small boxes down the right side: Hint, one move back, one move forward, and exit focus mode. Turn the phone upright again to leave it.</span></span><span class="set-check"></span></button>
-          <div class="set-subhead">Holding the board</div>
-          <button class="set-opt" type="button" id="setBoardScrollToggle" aria-pressed="false"><span class="main"><span class="nm">Scroll the page from the board</span><span class="sub">On: dragging from an empty square scrolls the page up and down like normal — dragging one of your pieces still moves the piece. Off: holding or dragging on the board only moves pieces; the page and the move list stay still.</span></span><span class="set-check"></span></button>
         </div>
           </div>
         </div>
@@ -5254,6 +5408,13 @@ body.theme-bamboo .v28-caps .cap-cnt{color:var(--ink)!important}
             <input type="range" id="trackVolRange" min="0" max="100" step="1" value="50" aria-label="Theme track volume, 0 to 100">
           </div>
           <button class="set-opt" type="button" id="trackInGameToggle" aria-pressed="false"><span class="main"><span class="nm">Play music even in game</span><span class="sub">Keep the track playing during puzzles and games.</span></span><span class="set-check"></span></button>
+          <div class="set-subhead">Track starts</div>
+          <div class="track-delay-row" id="trackDelayRow" role="group" aria-label="Track starts">
+            <button type="button" data-track-delay="0" aria-pressed="true">On opening</button>
+            <button type="button" data-track-delay="5" aria-pressed="false">After 5 sec</button>
+            <button type="button" data-track-delay="10" aria-pressed="false">After 10 sec</button>
+            <button type="button" data-track-delay="15" aria-pressed="false">After 15 sec</button>
+          </div>
           <div class="set-hint" style="padding-top:2px">When this is off, the track fades out and stops when you start a puzzle or a game, and fades back in when you leave. Only Green Wind has a track today, so the switches do nothing in Default or Bamboo.</div>
         </div>
           </div>
@@ -7321,7 +7482,7 @@ var PIECE_DIRS = { classic:"pieces", modern:"pieces-modern", simple:"pieces-simp
 var THEME_PACKS = [];
 var PIECE_SVG_MAPS = {};   // inline pack piece sets: setId -> { code: data-URI }
 var PIECE_SET_NAMES = { classic:"Normal", modern:"Merida", simple:"Classic outline", jungle:"Jungle creatures", space:"Space cuties" };
-var PACK_COLOR_DEFAULTS = { orange:"#ffb03a", gold:"#e0b95e", "gold-soft":"#38300f", red:"#ff8d7a", "red-soft":"#40231c", "accent-deep":"#5E8A33", "hl-last":"rgba(246,246,105,.42)", "hl-sel":"rgba(106,170,64,.5)", "hl-hint":"rgba(246,246,105,.55)", "nav-bg":"#161513", "nav-bg-deep":"#0F0E0D" };
+var PACK_COLOR_DEFAULTS = { orange:"#ffb03a", gold:"#e0b95e", "gold-soft":"#38300f", red:"#ff8d7a", "red-soft":"#40231c", "accent-deep":"#5E8A33", "hl-last":"rgba(246,246,105,.42)", "hl-sel":"rgba(106,170,64,.5)", "hl-hint":"rgba(246,246,105,.55)", "nav-bg":"#161513", "nav-bg-deep":"#0F0E0D", "on-accent":"#FFFFFF", "tile-light":"#F5F2EE", "tile-dark":"#262421" };
 var PACK_ID_RE = /^[a-z][a-z0-9-]*$/;
 var PACK_COLOR_RE = /^(#[0-9a-fA-F]{3}|#[0-9a-fA-F]{6}|#[0-9a-fA-F]{8}|rgba?\([^)]*\)|hsla?\([^)]*\))$/;
 var PACK_PIECE_CODES = ["wb","bb","kb","kw","nb","nw","pb","pw","qb","qw","rb","rw"];
@@ -7509,6 +7670,10 @@ var themeTrackWanted = false;
 var themeTrackPreview = false;
 var themeTrackUserPaused = false;   // the preview button paused the track: it stays paused until the
                                     // user presses play again, changes view/theme, or re-enables music
+var themeTrackBootDone = false;     // v28.41: the boot start has fired (or been skipped) — the
+var themeTrackBootTimer = null;     // trackDelay only ever delays the FIRST start after the app
+                                    // opens; later starts (leaving a game, theme/volume change)
+                                    // are instant, and the preview button ignores the delay.
 var themeTrackLastBoard = null;     // a theme change clears the pause hold (a new track starts fresh)
 function activePackTrack(){
   var p = packById(settings.board);
@@ -7595,6 +7760,9 @@ function syncThemeTrack(viewName){
   var want = trackShouldPlay(viewName);
   themeTrackWanted = want;
   if (!want){
+    // v28.41: the boot window is over — if the app opened straight into
+    // a game, or music is off, the delay must not apply later.
+    if (themeTrackBootTimer){ clearTimeout(themeTrackBootTimer); themeTrackBootTimer = null; themeTrackBootDone = true; }
     if (themeTrackIsPlaying) themeTrackFadeTo(0);
     return;
   }
@@ -7609,6 +7777,23 @@ function syncThemeTrack(viewName){
     try { a.volume = target; } catch(e){}
     return;
   }
+  // v28.41: the boot start waits trackDelay seconds (0 = on opening).
+  // Only the first start after the app opens; a pending timer holds
+  // later syncs too (a tap during the wait does not start it early).
+  // In a browser the first tap is still required — the timer fires, the
+  // play() is refused without a gesture, and the next tap retries at once
+  // (the boot window is already done by then). In the APK it just plays.
+  if (!themeTrackBootDone && (settings.trackDelay|0) > 0){
+    if (!themeTrackBootTimer){
+      var d = Math.max(0, Math.min(15, settings.trackDelay|0)) * 1000;
+      themeTrackBootTimer = setTimeout(function(){
+        themeTrackBootTimer = null; themeTrackBootDone = true;
+        try { syncThemeTrack(); } catch(e){}
+      }, d);
+    }
+    return;
+  }
+  themeTrackBootDone = true;
   themeTrackStartNow(a, target);   // v28.38: instant start, was themeTrackFadeTo(target) (1.5s ramp)
 }
 function getThemeTrackState(){
@@ -7700,6 +7885,10 @@ function toggleTrackPreview(){
   }
   themeTrackPreview = true;
   themeTrackUserPaused = false;
+  // v28.41: the preview button force-plays immediately — it ignores the
+  // boot delay, and the pending boot timer (if any) is done with.
+  if (themeTrackBootTimer){ clearTimeout(themeTrackBootTimer); themeTrackBootTimer = null; }
+  themeTrackBootDone = true;
   var a = ensureThemeTrackAudio();
   if (!a){ themeTrackPreview = false; return; }
   themeTrackStartNow(a, trackTargetVolume());   // v28.38: preview plays instantly, was a 1.5s fade-in
@@ -7816,7 +8005,7 @@ var GREENWIND_PACK_RESULT = registerThemePack({
   id: "green-wind",
   name: "Green Wind",
   author: "Suryansh",
-  colors: { bg:"#2A4E35", surface:"rgba(51,77,46,0.55)", surface2:"rgba(42,78,53,0.50)", ink:"#F5F2E8", "ink-soft":"#B9C9B4", line:"rgba(245,242,232,0.16)", "line-strong":"rgba(245,242,232,0.30)", accent:"#86BF47", "accent-strong":"#A8D97A", "accent-soft":"rgba(134,191,71,0.16)", "accent-deep":"#5E8A33", green:"#86BF47", "hl-last":"rgba(134,191,71,0.45)", "hl-sel":"rgba(134,191,71,0.50)", "hl-hint":"rgba(168,217,122,0.55)", "nav-bg":"#2A4E35", "nav-bg-deep":"#1B2D1C" },
+  colors: { bg:"#2A4E35", surface:"rgba(51,77,46,0.55)", surface2:"rgba(42,78,53,0.50)", ink:"#F5F2E8", "ink-soft":"#B9C9B4", line:"rgba(245,242,232,0.16)", "line-strong":"rgba(245,242,232,0.30)", accent:"#86BF47", "accent-strong":"#A8D97A", "accent-soft":"rgba(134,191,71,0.16)", "accent-deep":"#5E8A33", "on-accent":"#FFFFFF", "tile-light":"#F5F2EE", "tile-dark":"#262421", green:"#86BF47", "hl-last":"rgba(134,191,71,0.45)", "hl-sel":"rgba(134,191,71,0.50)", "hl-hint":"rgba(168,217,122,0.55)", "nav-bg":"#2A4E35", "nav-bg-deep":"#1B2D1C" },
   background: { type:"image", value:GREENWIND_BG },
   pieces: { id:"green-wind-pieces", name:"Green Wind", svgs:GREENWIND_PIECES },
   board: { light:"#E9EACE", dark:"#73975E" },
@@ -7861,7 +8050,709 @@ var MOVE_SOUND_STYLES = [
   { id:"lichess",  name:"Lichess",   sub:"The real Lichess sounds — free and open." },
   { id:"silent",   name:"Silent",    sub:"No move sound at all." }
 ];
-var settings = { board:"green", sound:true, volume:"normal", moveVolume:70, musicOn:true, trackVolume:50, musicInGame:false, leavesOn:true, slimV2837:true, pieces:"modern", character:"alien", moveSound:"chesscom", soundStyle:"chesscom", moveSoundAll:null, soundStyleWins:true, themeSounds:{}, boardFx:{}, playMode:"coach", sfLevel:"hard", botSide:"w", botElo:1000, timeControl:"10", userRating:1200, sfOn:true, autoHint:true, showEngine:false, showMarks:true, showArrows:true, pieceSpeed:"normal", moveFx:"theme", boardStyle:"theme", boardTexture:"keep", coachStyle:"auto", explainer:"classic", coachDelayMs:1000, controlsStyle:"auto", piecesV2:true, piecesV3:true, piecesV4:true, piecesV289:true, soundV5:true, grassV6:true, soundV7:true, soundV8:true, miamiV28:true, forestV28:true, ogV283:true, boardScrollV2815:true, themeDefaultV2815:true, coachDefaultV2816:true, alienDefaultV2820:true, engineDefaultV2820:true, coachDelayV2823:true, coachSizeDefaultV2827:true, ultraThemeV2829:true, slimV2832:true, helmet:false, coachSize:115, coachShiftX:0, coachShiftY:40, boardScroll:true, coachFreeSize:true, focusMode:false };
+/* ================= v28.42: Online (Lichess) =================
+   Live online multiplayer through the official Lichess Board API
+   (lichess.org/api, spec v2.0.183 — verified 2026-12-02):
+   - CORS works from GitHub Pages (Access-Control-Allow-Origin '*');
+     POST bodies are URLSearchParams (form-encoded) and only the
+     Authorization header is sent — never Content-Type: application/json.
+   - The token lives in localStorage under its own key ONLY — never in
+     the settings object, never cloud-synced, never logged, never
+     written into any file. The Lichess account (username + ratings) is
+     kept under a second local key, also outside settings.
+   - Seeks: POST /api/board/seek returns a HELD-OPEN stream — keep it
+     open to keep the seek alive; closing it cancels the seek. The
+     event stream (GET /api/stream/event) opens FIRST, then the seek,
+     or a fast match's gameStart is missed. Cancel = AbortController.
+   - Fair Play (mandatory — the Lichess account depends on it): from
+     gameStart until the game ends, Stockfish hints, best-move arrows,
+     the eval bar, Undo, live coach move analysis and opening lookup
+     are all off. The lock is enforced in runEnginePanel /
+     applyEngineVisibility / drawBestArrow / the Hint + Undo handlers /
+     enterBotReview, and the buttons are disabled while it is on.
+     Everything comes back only after the game ends, for post-game review. */
+var LICHESS_API = "https://lichess.org/api";
+var LICHESS_TOKEN_KEY = "chaturanga-lichess-token";
+var LICHESS_ACCOUNT_KEY = "chaturanga-lichess-account";
+var LICHESS_TOKEN_EXPIRY_KEY = "chaturanga-lichess-token-expiry";   // ms epoch — tokens live ~1 year and are never refreshed
+var LICHESS_OAUTH_CLIENT_ID = "chaturanga";   // unregistered public client — no registration, no client secret
+var LICHESS_OAUTH_REDIRECT_URI = "https://suryansh9016-bot.github.io/chaturanga/";   // must be byte-identical in the authorize request and the token exchange
+var LICHESS_OAUTH_VERIFIER_KEY = "chaturanga-lichess-oauth-verifier";   // sessionStorage only (per spec)
+var LICHESS_OAUTH_STATE_KEY = "chaturanga-lichess-oauth-state";
+var LICHESS_TCS = ["10+0","15+10","10+5","30+0","1+0","3+0","3+2","5+0"];
+var LICHESS_TERMINAL = ["aborted","mate","resign","stalemate","timeout","draw","outoftime","cheat","noStart","unknownFinish","insufficientMaterialClaim","variantEnd"];
+var lichessGame = null;      // active online game (or null)
+var lichessAccount = null;   // {id, username, perfs} — local only, never synced
+var lichessSeek = null;      // {abort} while a seek stream is open
+var lichessChallenge = null; // {abort, username} while a challenge is pending
+var lichessEventAbort = null, lichessGameAbort = null;
+var lichessLastAction = null; // {type:"seek"|"challenge", tc, rated, username} — for Rematch
+var lichessBootDone = false;
+var lichessStatusText = "";
+try { var _la = localStorage.getItem(LICHESS_ACCOUNT_KEY); if (_la) lichessAccount = JSON.parse(_la); } catch(e){ lichessAccount = null; }
+function lichessToken(){ try { return localStorage.getItem(LICHESS_TOKEN_KEY) || ""; } catch(e){ return ""; } }
+function lichessSaveToken(t){ try { localStorage.setItem(LICHESS_TOKEN_KEY, t); } catch(e){} }
+function lichessClearToken(){ try { localStorage.removeItem(LICHESS_TOKEN_KEY); } catch(e){} }
+function lichessSaveTokenExpiry(ms){ try { localStorage.setItem(LICHESS_TOKEN_EXPIRY_KEY, String(ms)); } catch(e){} }
+function lichessTokenExpiry(){ try { var v = parseInt(localStorage.getItem(LICHESS_TOKEN_EXPIRY_KEY) || "", 10); return isFinite(v) ? v : 0; } catch(e){ return 0; } }
+function lichessTokenExpired(){ var e = lichessTokenExpiry(); return e > 0 && Date.now() >= e; }
+function lichessApi(path, opts){
+  var token = lichessToken();
+  if (!token) return Promise.reject(new Error("Lichess token missing"));
+  opts = opts || {};
+  var o = { method: opts.method || "GET", headers: { "Authorization": "Bearer " + token } };
+  if (opts.body) o.body = opts.body;
+  if (opts.signal) o.signal = opts.signal;
+  try { return fetch(LICHESS_API + path, o); } catch(e){ return Promise.reject(e); }
+}
+function lichessApiPost(path, params, signal){
+  var body = new URLSearchParams();
+  if (params) Object.keys(params).forEach(function(k){ body.append(k, String(params[k])); });
+  var o = { method: "POST", body: body };
+  if (signal) o.signal = signal;
+  return lichessApi(path, o);
+}
+function lichessVerifyToken(token){
+  token = (token || "").trim();
+  if (!token) return Promise.reject(new Error("empty token"));
+  return fetch(LICHESS_API + "/account", { headers: { "Authorization": "Bearer " + token } }).then(function(r){
+    if (r.status === 401) throw new Error("bad token");
+    if (!r.ok) throw new Error("lichess " + r.status);
+    return r.json();
+  }).then(function(data){
+    if (!data || !data.username) throw new Error("bad account");
+    lichessSaveToken(token);
+    lichessAccount = { id: data.id, username: data.username, perfs: data.perfs || {} };
+    try { localStorage.setItem(LICHESS_ACCOUNT_KEY, JSON.stringify(lichessAccount)); } catch(e){}
+    return lichessAccount;
+  });
+}
+// --- v28.42 OAuth: in-app "Connect with Lichess" (PKCE, S256) — the primary sign-in; paste-a-token stays as fallback ---
+// Lichess supports OAuth 2.0 authorization-code + PKCE for unregistered public clients (official spec v2.0.183).
+function lichessB64Url(bytes){
+  var s = "";
+  for (var i = 0; i < bytes.length; i++) s += String.fromCharCode(bytes[i]);
+  return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+function lichessRandomVerifier(){
+  var a = new Uint8Array(32);
+  crypto.getRandomValues(a);
+  return lichessB64Url(a);   // 43 chars, base64url
+}
+function lichessRandomState(){
+  var a = new Uint8Array(16);
+  crypto.getRandomValues(a);
+  return lichessB64Url(a);
+}
+function lichessCodeChallenge(verifier){
+  var data = new TextEncoder().encode(verifier);
+  return crypto.subtle.digest("SHA-256", data).then(function(hash){
+    return lichessB64Url(new Uint8Array(hash));
+  });
+}
+function lichessOAuthUrl(challenge, state){
+  var p = new URLSearchParams();
+  p.set("response_type", "code");
+  p.set("client_id", LICHESS_OAUTH_CLIENT_ID);
+  p.set("redirect_uri", LICHESS_OAUTH_REDIRECT_URI);
+  p.set("scope", "board:play challenge:read challenge:write");
+  p.set("code_challenge_method", "S256");
+  p.set("code_challenge", challenge);
+  p.set("state", state);
+  return "https://lichess.org/oauth?" + p.toString();
+}
+function lichessStartOAuth(){
+  if (!window.crypto || !crypto.getRandomValues || !crypto.subtle || !crypto.subtle.digest || typeof TextEncoder === "undefined"){
+    lichessSetCardStatus("This browser can't do the secure sign-in — paste a token below instead.");
+    return Promise.resolve(false);
+  }
+  var verifier = lichessRandomVerifier();
+  var state = lichessRandomState();
+  return lichessCodeChallenge(verifier).then(function(challenge){
+    try {
+      sessionStorage.setItem(LICHESS_OAUTH_VERIFIER_KEY, verifier);
+      sessionStorage.setItem(LICHESS_OAUTH_STATE_KEY, state);
+    } catch(e){ lichessSetCardStatus("Couldn't start the sign-in — paste a token below instead."); return false; }
+    window.location.href = lichessOAuthUrl(challenge, state);   // same tab — the redirect back lands on this page
+    return true;
+  }).catch(function(){
+    lichessSetCardStatus("Couldn't start the sign-in — paste a token below instead.");
+    return false;
+  });
+}
+function lichessClearOAuthSession(){
+  try { sessionStorage.removeItem(LICHESS_OAUTH_VERIFIER_KEY); sessionStorage.removeItem(LICHESS_OAUTH_STATE_KEY); } catch(e){}
+}
+function lichessStripOAuthQuery(){
+  try {
+    var u = new URL(window.location.href);
+    u.searchParams.delete("code"); u.searchParams.delete("state"); u.searchParams.delete("error");
+    window.history.replaceState(null, "", u.pathname + u.search + u.hash);
+  } catch(e){}
+}
+function lichessHandleOAuthCallback(){
+  var q = null;
+  try { q = new URLSearchParams(window.location.search || ""); } catch(e){ return Promise.resolve(false); }
+  var code = q.get("code");
+  var state = q.get("state");
+  var err = q.get("error");
+  if (err){
+    // The user cancelled (access_denied) or Lichess refused — say so plainly, don't retry.
+    lichessClearOAuthSession();
+    lichessStripOAuthQuery();
+    lichessSetCardStatus(err === "access_denied" ? "Lichess sign-in was cancelled — try again, or paste a token below." : "Lichess sign-in didn't work — try again, or paste a token below.");
+    return Promise.resolve(false);
+  }
+  if (!code) return Promise.resolve(false);
+  var savedState = null, verifier = null;
+  try {
+    savedState = sessionStorage.getItem(LICHESS_OAUTH_STATE_KEY);
+    verifier = sessionStorage.getItem(LICHESS_OAUTH_VERIFIER_KEY);
+  } catch(e){}
+  if (!savedState || state !== savedState || !verifier){
+    // State mismatch (or a stale/foreign callback) — abort, never exchange the code.
+    lichessClearOAuthSession();
+    lichessStripOAuthQuery();
+    lichessSetCardStatus("That sign-in didn't match this device — try connecting again.");
+    return Promise.resolve(false);
+  }
+  lichessSetCardStatus("Finishing the Lichess sign-in…");
+  var body = new URLSearchParams();
+  body.append("grant_type", "authorization_code");
+  body.append("code", code);
+  body.append("code_verifier", verifier);
+  body.append("redirect_uri", LICHESS_OAUTH_REDIRECT_URI);
+  body.append("client_id", LICHESS_OAUTH_CLIENT_ID);
+  return fetch("https://lichess.org/api/token", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: body }).then(function(r){
+    if (!r.ok) throw new Error("token exchange " + r.status);
+    return r.json();
+  }).then(function(data){
+    if (!data || !data.access_token) throw new Error("no access token");
+    lichessSaveToken(data.access_token);
+    if (typeof data.expires_in === "number" && data.expires_in > 0) lichessSaveTokenExpiry(Date.now() + data.expires_in * 1000);
+    lichessClearOAuthSession();
+    lichessStripOAuthQuery();
+    return lichessVerifyToken(data.access_token).then(function(acc){
+      renderLichessCard();
+      lichessSetCardStatus("Connected as " + acc.username + ".");
+      try { renderLichessPanel(); } catch(e){}
+      return true;
+    });
+  }).catch(function(){
+    lichessClearOAuthSession();
+    lichessStripOAuthQuery();
+    lichessSetCardStatus("Couldn't finish the Lichess sign-in — try again, or paste a token below.");
+    return false;
+  });
+}
+function lichessHandleNdjsonLine(line, onLine){ try { var obj = JSON.parse(line); if (obj) onLine(obj); } catch(e){} }
+function lichessReadNdjson(resp, onLine){
+  if (resp.body && typeof resp.body.getReader === "function"){
+    var reader = resp.body.getReader();
+    var dec = new TextDecoder();
+    var buf = "";
+    function pump(){
+      return reader.read().then(function(r){
+        if (r.done){ if (buf.trim()) lichessHandleNdjsonLine(buf, onLine); return; }
+        buf += dec.decode(r.value, { stream: true });
+        var idx;
+        while ((idx = buf.indexOf("\n")) >= 0){ var line = buf.slice(0, idx); buf = buf.slice(idx + 1); if (line.trim()) lichessHandleNdjsonLine(line, onLine); }
+        return pump();
+      });
+    }
+    return pump().catch(function(e){ if (e && e.name === "AbortError") return; throw e; });
+  }
+  return resp.text().then(function(t){ t.split("\n").forEach(function(line){ if (line.trim()) lichessHandleNdjsonLine(line, onLine); }); });
+}
+function lichessLock(){ return !!(lichessGame && !lichessGame.over); }
+function applyFairPlayLock(){
+  var locked = lichessLock();
+  document.body.classList.toggle("lichess-locked", locked);
+  try { applyEngineVisibility(); } catch(e){}
+  if (locked){ try { clearBestArrow("bot"); } catch(e){} }
+  ["botHintBtn","botUndoBtn","tglAutoHint","tglEngine","optAutoHint","optEngine","optMarks","optArrows","botNewBtn","optNew","botMenuNew","botSfToggle"].forEach(function(id){ var el = $(id); if (el) el.disabled = locked; });
+  lichessSyncDrawUI();
+}
+function lichessParseTc(tc){ var p = String(tc || "10+0").split("+"); return { min: parseInt(p[0], 10) || 10, inc: parseInt(p[1], 10) || 0 }; }
+function lichessIsBlitzTc(tc){ return lichessParseTc(tc).min < 10; }
+function lichessSetStatus(t){ lichessStatusText = t || ""; var el = $("lichessPanelStatus"); if (el) el.textContent = lichessStatusText; }
+function lichessSetCardStatus(t){ var el = $("lichessCardStatus"); if (el) el.textContent = t || ""; }
+function renderLichessPanel(){
+  var panel = $("lichessPanel"); if (!panel) return;
+  var online = settings.playMode === "online";
+  panel.hidden = !online;
+  var st = $("lichessPanelStatus"); if (st) st.textContent = lichessStatusText;
+  if (!online) return;
+  var hasToken = !!lichessToken();
+  var seeking = !!(lichessSeek || lichessChallenge);
+  var need = $("lichessNeedToken"); if (need) need.hidden = hasToken;
+  Array.prototype.forEach.call(document.querySelectorAll("[data-lichess-tc]"), function(b){
+    b.setAttribute("aria-pressed", b.getAttribute("data-lichess-tc") === settings.lichessTc ? "true" : "false");
+    b.disabled = !hasToken || seeking;
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-lichess-rated]"), function(b){
+    b.setAttribute("aria-pressed", (b.getAttribute("data-lichess-rated") === "true") === !!settings.lichessRated ? "true" : "false");
+    b.disabled = !hasToken || seeking;
+  });
+  var cu = $("lichessChallengeUser"); if (cu) cu.disabled = !hasToken || seeking;
+  var cb = $("lichessChallengeBtn"); if (cb) cb.disabled = !hasToken || seeking;
+  var pb = $("playSetupStart");   // v28.43: Row 2 IS the Find/Cancel control now — the panel's own Find/Cancel buttons are gone, so the label must follow the seek state here (seek functions call this, not renderPlayModeUI)
+  if (pb && online) pb.textContent = seeking ? "Cancel search" : "Find game";
+}
+/* v28.43: the drawer's one-line "Lichess not connected · Connect →"
+   jumps straight to the Settings Lichess fold, expanded — the sheet
+   just hides (no game starts, nothing resumes). */
+function openLichessSettings(){
+  var o = $("playSetupOverlay");
+  setupSheetOpen = false;
+  if (o) o.hidden = true;
+  try { showView("settings"); } catch(e){}
+  var fold = document.querySelector('.set-fold[data-fold="lichess"]');
+  if (fold){
+    fold.classList.add("open");
+    var h = fold.querySelector("[data-fold-head]");
+    if (h) h.setAttribute("aria-expanded", "true");
+    try { fold.scrollIntoView({ block: "nearest" }); } catch(e){}
+  }
+}
+function lichessRatingsText(){
+  if (!lichessAccount || !lichessAccount.perfs) return "";
+  var p = lichessAccount.perfs;
+  function r(k){ return p[k] && typeof p[k].rating === "number" ? p[k].rating : null; }
+  var bits = [];
+  var rapid = r("rapid"), blitz = r("blitz"), classical = r("classical");
+  if (rapid != null) bits.push("Rapid " + rapid);
+  if (blitz != null) bits.push("Blitz " + blitz);
+  if (classical != null) bits.push("Classical " + classical);
+  return bits.join(" · ");
+}
+function renderLichessCard(){
+  var card = $("lichessCard"); if (!card) return;
+  var fc = $("foldLichessCur");   // v28.43: the Settings fold summary — short, like every other fold
+  if (fc){
+    if (lichessAccount){
+      var _p = lichessAccount.perfs || {};
+      var _rb = [];
+      if (_p.rapid && typeof _p.rapid.rating === "number") _rb.push("Rapid " + _p.rapid.rating);
+      if (_p.blitz && typeof _p.blitz.rating === "number") _rb.push("Blitz " + _p.blitz.rating);
+      fc.textContent = "Connected as " + lichessAccount.username + (_rb.length ? " · " + _rb.join(" · ") : "");
+    } else fc.textContent = "Not connected";
+  }
+  if (lichessAccount){
+    var ratings = lichessRatingsText();
+    card.innerHTML = '<div class="set-card" style="margin-bottom:12px;padding:12px 14px">'
+      + '<div class="lz-connected">Connected as <b>' + escHtml(lichessAccount.username) + '</b>' + (ratings ? ' · ' + escHtml(ratings) : '') + '</div>'
+      + '<button class="lz-btn-ghost" id="lichessDisconnectBtn" type="button">Disconnect</button>'
+      + '<div class="lz-status" id="lichessCardStatus"></div></div>';
+    var d = $("lichessDisconnectBtn");
+    if (d) d.addEventListener("click", function(){ lichessDisconnect(); });
+  } else {
+    card.innerHTML = '<div class="set-card" style="margin-bottom:12px;padding:12px 14px">'
+      + '<div style="display:flex;gap:8px"><button class="lz-btn" id="lichessOAuthBtn" type="button" style="flex:1">Connect with Lichess</button></div>'
+      + '<div class="set-hint" style="padding-top:10px">Or paste a token instead — <a href="https://lichess.org/account/oauth/token" target="_blank" rel="noopener">lichess.org/account/oauth/token</a> · board:play + challenge:read + challenge:write</div>'
+      + '<input class="lz-input" id="lichessTokenInput" type="password" placeholder="Paste your Lichess token" autocomplete="off" autocapitalize="off" spellcheck="false" style="margin-top:8px">'
+      + '<div style="display:flex;gap:8px;margin-top:8px"><button class="lz-btn" id="lichessConnectBtn" type="button" style="flex:1">Connect</button></div>'
+      + '<div class="lz-status" id="lichessCardStatus"></div></div>';
+    var o = $("lichessOAuthBtn");
+    if (o) o.addEventListener("click", function(){ lichessStartOAuth(); });
+    var c = $("lichessConnectBtn");
+    if (c) c.addEventListener("click", function(){
+      var inp = $("lichessTokenInput");
+      var tok = inp ? inp.value.trim() : "";
+      if (!tok){ lichessSetCardStatus("Paste your token first."); return; }
+      lichessSetCardStatus("Connecting…");
+      lichessVerifyToken(tok).then(function(acc){
+        renderLichessCard();
+        lichessSetCardStatus("Connected as " + acc.username + ".");
+        try { renderLichessPanel(); } catch(e){}
+      }).catch(function(err){
+        lichessSetCardStatus(err && err.message === "bad token" ? "That token didn't work — check it and try again." : "Couldn't reach Lichess — check your connection and try again.");
+      });
+    });
+  }
+}
+function lichessDisconnect(){
+  lichessStopSeek(); lichessStopChallenge(); lichessStopGameStream(); lichessStopEventStream();
+  if (lichessGame && !lichessGame.over){
+    lichessGame = null;
+    botOver = true;   // the local copy is frozen — the real game goes on on Lichess without the app
+    try { botSetTurn("Disconnected — this game is no longer live in the app."); } catch(e){}
+    try { botSay("Disconnected from Lichess — this game is no longer live in the app."); } catch(e){}
+  } else lichessGame = null;
+  // v28.42 OAuth: tell Lichess the token is dead, so it can't be used again (best effort — disconnect never waits for the network)
+  var _tok = lichessToken();
+  if (_tok){ try { fetch("https://lichess.org/api/token", { method: "DELETE", headers: { "Authorization": "Bearer " + _tok } }).catch(function(){}); } catch(e){} }
+  lichessClearToken(); lichessAccount = null;
+  try { localStorage.removeItem(LICHESS_ACCOUNT_KEY); localStorage.removeItem(LICHESS_TOKEN_EXPIRY_KEY); } catch(e){}
+  try { applyFairPlayLock(); } catch(e){}
+  renderLichessCard();
+  try { renderLichessPanel(); } catch(e){}
+}
+function lichessStopEventStream(){ if (lichessEventAbort){ var c = lichessEventAbort; lichessEventAbort = null; try { c.abort(); } catch(e){} } }
+function lichessStopGameStream(){ if (lichessGameAbort){ var c = lichessGameAbort; lichessGameAbort = null; try { c.abort(); } catch(e){} } }
+function lichessStopSeek(){ if (lichessSeek){ var s = lichessSeek; lichessSeek = null; try { s.abort.abort(); } catch(e){} } }
+function lichessStopChallenge(){ if (lichessChallenge){ var c = lichessChallenge; lichessChallenge = null; try { c.abort.abort(); } catch(e){} } }
+function lichessMaybeCloseEventStream(){
+  if (!lichessSeek && !lichessChallenge && !(lichessGame && !lichessGame.over)) lichessStopEventStream();
+}
+function lichessOpenEventStream(){
+  if (lichessEventAbort) return Promise.resolve(true);
+  var ctrl = new AbortController();
+  lichessEventAbort = ctrl;
+  return lichessApi("/stream/event", { signal: ctrl.signal }).then(function(resp){
+    if (!resp.ok){ lichessEventAbort = null; throw new Error("event stream " + resp.status); }
+    lichessReadNdjson(resp, lichessOnEventLine).then(function(){ if (lichessEventAbort === ctrl) lichessEventAbort = null; }).catch(function(e){ if (lichessEventAbort === ctrl) lichessEventAbort = null; if (e && e.name === "AbortError") return; });
+    return true;
+  }).catch(function(e){ lichessEventAbort = null; throw e; });
+}
+function lichessOnEventLine(obj){
+  if (!obj || !obj.type) return;
+  if (obj.type === "gameStart" && obj.game){ lichessOnGameStart(obj.game); }
+  else if (obj.type === "gameFinish" && obj.game && lichessGame && lichessGame.gameId === obj.game.gameId && !lichessGame.over){
+    var st = (lichessGame.lastStatus && LICHESS_TERMINAL.indexOf(lichessGame.lastStatus) >= 0) ? lichessGame.lastStatus : "unknownFinish";
+    lichessEndGame(st, lichessGame.lastWinner);
+  }
+  else if (obj.type === "challengeDeclined" && lichessChallenge){ lichessChallenge = null; lichessSetStatus("Challenge declined."); renderLichessPanel(); }
+  else if (obj.type === "challengeCanceled" && lichessChallenge){ lichessChallenge = null; lichessSetStatus("Challenge cancelled."); renderLichessPanel(); }
+  // An incoming "challenge" (someone challenging me) is ignored in v28.42 — only my own games are tracked.
+}
+function lichessStartSeek(){
+  if (!lichessToken()){ lichessSetStatus("Connect your Lichess account in Settings first."); renderLichessPanel(); return; }
+  if (lichessSeek || lichessChallenge) return;
+  if (lichessGame && !lichessGame.over) return;   // already in a game
+  if (lichessIsBlitzTc(settings.lichessTc)){ lichessSetStatus("Blitz can't be sought — challenge a player above, or pick a Rapid time to find a game."); renderLichessPanel(); return; }
+  var tc = lichessParseTc(settings.lichessTc);
+  lichessLastAction = { type: "seek", tc: settings.lichessTc, rated: !!settings.lichessRated };
+  lichessOpenEventStream().then(function(){
+    if (lichessGame && !lichessGame.over) return;   // a game started while the stream was opening — do not seek on top of it
+    var ctrl = new AbortController();
+    lichessSeek = { abort: ctrl, tc: settings.lichessTc, rated: !!settings.lichessRated };
+    lichessSetStatus("Searching for a " + settings.lichessTc + " " + (settings.lichessRated ? "rated" : "casual") + " game…");
+    renderLichessPanel();
+    var body = new URLSearchParams();
+    body.append("time", String(tc.min));
+    body.append("increment", String(tc.inc));
+    body.append("rated", settings.lichessRated ? "true" : "false");
+    body.append("variant", "standard");
+    return lichessApi("/board/seek", { method: "POST", body: body, signal: ctrl.signal }).then(function(resp){
+      if (!resp.ok) throw new Error("seek " + resp.status);
+      return lichessReadNdjson(resp, function(){});
+    });
+  }).then(function(){
+    if (lichessSeek){ lichessSeek = null; if (!lichessGame || lichessGame.over){ lichessSetStatus("No game found — the search ended. Try again."); } renderLichessPanel(); }
+  }).catch(function(e){
+    if (e && e.name === "AbortError") return;
+    if (lichessSeek) lichessSeek = null;
+    lichessSetStatus(String(e && e.message || "").indexOf("seek 400") >= 0 ? "Lichess refused that search — try a different time control." : "Couldn't reach Lichess — check your connection and try again.");
+    renderLichessPanel();
+  });
+}
+function lichessStartChallenge(username){
+  username = (username || "").trim();
+  if (!username){ lichessSetStatus("Type a Lichess username to challenge."); renderLichessPanel(); return; }
+  if (lichessAccount && username.toLowerCase() === String(lichessAccount.username).toLowerCase()){ lichessSetStatus("You can't challenge yourself."); renderLichessPanel(); return; }
+  if (!lichessToken()){ lichessSetStatus("Connect your Lichess account in Settings first."); renderLichessPanel(); return; }
+  if (lichessSeek || lichessChallenge) return;
+  if (lichessGame && !lichessGame.over) return;
+  var tc = lichessParseTc(settings.lichessTc);
+  lichessLastAction = { type: "challenge", tc: settings.lichessTc, rated: !!settings.lichessRated, username: username };
+  lichessOpenEventStream().then(function(){
+    if (lichessGame && !lichessGame.over) return;
+    var ctrl = new AbortController();
+    lichessChallenge = { abort: ctrl, username: username };
+    lichessSetStatus("Challenge sent to " + username + " — waiting for them to accept…");
+    renderLichessPanel();
+    return lichessApiPost("/challenge/" + encodeURIComponent(username), { "clock.limit": String(tc.min * 60), "clock.increment": String(tc.inc), rated: settings.lichessRated ? "true" : "false", variant: "standard", keepAliveStream: "true" }, ctrl.signal).then(function(resp){
+      if (!resp.ok) throw new Error("challenge " + resp.status);
+      return lichessReadNdjson(resp, function(){});
+    });
+  }).then(function(){
+    if (lichessChallenge){ lichessChallenge = null; if (!lichessGame || lichessGame.over){ lichessSetStatus("Challenge ended — no game started."); } renderLichessPanel(); }
+  }).catch(function(e){
+    if (e && e.name === "AbortError") return;
+    if (lichessChallenge) lichessChallenge = null;
+    lichessSetStatus(String(e && e.message || "").indexOf("challenge 404") >= 0 ? "No Lichess player called " + username + " — check the spelling." : "Couldn't send the challenge — check the username and your connection.");
+    renderLichessPanel();
+  });
+}
+function lichessCancelSearch(){
+  if (lichessSeek){ lichessStopSeek(); lichessSetStatus("Search cancelled."); }
+  if (lichessChallenge){ lichessStopChallenge(); lichessSetStatus("Challenge cancelled."); }
+  renderLichessPanel();
+}
+function lichessToggleSeekOrCancel(){
+  if (lichessSeek || lichessChallenge){ lichessCancelSearch(); return; }
+  lichessStartSeek();
+}
+function lichessRematch(){
+  var last = lichessLastAction;
+  if (!last){ openPlaySetup(); return; }
+  settings.lichessTc = last.tc; settings.lichessRated = !!last.rated; saveSettings();
+  if (last.type === "challenge" && last.username){ openPlaySetup(); lichessStartChallenge(last.username); return; }
+  openPlaySetup(); lichessStartSeek();
+}
+function lichessOnGameStart(g){
+  if (!g || !g.gameId) return;
+  lichessStopSeek(); lichessStopChallenge();
+  lichessGame = { gameId: g.gameId, fullId: g.fullId || g.gameId, myColor: g.color || "w", opponent: g.opponent || {}, speed: g.speed || "", rated: !!g.rated, variant: g.variant || "standard", over: false, clockW: 0, clockB: 0, clockInc: 0, clockReady: false, lastStatus: "started", lastWinner: null, drawOfferedByMe: false, drawOfferedByOpp: false, streamTries: 0, boardReady: false };
+  lichessSetStatus("");
+  renderLichessPanel();
+  lichessOpenGameStream(g.gameId);
+}
+function lichessOpenGameStream(gameId){
+  lichessStopGameStream();
+  var ctrl = new AbortController();
+  lichessGameAbort = ctrl;
+  lichessApi("/board/game/stream/" + encodeURIComponent(gameId), { signal: ctrl.signal }).then(function(resp){
+    if (!resp.ok) throw new Error("game stream " + resp.status);
+    return lichessReadNdjson(resp, lichessOnGameLine);
+  }).then(function(){
+    if (lichessGameAbort === ctrl) lichessGameAbort = null;
+    if (lichessGame && lichessGame.gameId === gameId && !lichessGame.over) lichessReconnectGameStream(gameId);
+  }).catch(function(e){
+    if (lichessGameAbort === ctrl) lichessGameAbort = null;
+    if (e && e.name === "AbortError") return;
+    if (lichessGame && lichessGame.gameId === gameId && !lichessGame.over) lichessReconnectGameStream(gameId);
+  });
+}
+function lichessReconnectGameStream(gameId){
+  if (!lichessGame || lichessGame.gameId !== gameId || lichessGame.over) return;
+  lichessGame.streamTries = (lichessGame.streamTries || 0) + 1;
+  if (lichessGame.streamTries > 5){ try { botSay("Connection to Lichess lost — the game continues on lichess.org."); } catch(e){} return; }
+  setTimeout(function(){ if (lichessGame && lichessGame.gameId === gameId && !lichessGame.over) lichessOpenGameStream(gameId); }, 2000);
+}
+function lichessOnGameLine(obj){
+  if (!obj || !obj.type) return;
+  if (obj.type === "gameFull") lichessApplyGameFull(obj);
+  else if (obj.type === "gameState") lichessApplyGameState(obj);
+  // chatLine and opponentGone carry nothing the board needs in v28.42.
+}
+function lichessApplyGameFull(full){
+  if (!lichessGame || lichessGame.gameId !== full.id){
+    lichessGame = { gameId: full.id, fullId: full.id, myColor: "w", opponent: {}, speed: full.speed || "", rated: !!full.rated, variant: full.variant || "standard", over: false, clockW: 0, clockB: 0, clockInc: 0, clockReady: false, lastStatus: "started", lastWinner: null, drawOfferedByMe: false, drawOfferedByOpp: false, streamTries: 0, boardReady: false };
+  }
+  var g = lichessGame;
+  g.speed = full.speed || g.speed; g.rated = !!full.rated; g.variant = full.variant || g.variant;
+  if (full.white && full.black && lichessAccount){
+    g.myColor = (full.white.id === lichessAccount.id) ? "w" : "b";
+  }
+  g.opponent = (g.myColor === "w") ? (full.black || {}) : (full.white || {});
+  if (full.clock){ g.clockW = full.clock.initial; g.clockB = full.clock.initial; g.clockInc = full.clock.increment || 0; g.clockReady = true; }
+  if (!g.boardReady) lichessSetupBoard(full);
+  if (full.state) lichessApplyGameState(full.state);
+}
+function lichessSetupBoard(full){
+  var g = lichessGame;
+  botSeq++; botBusy = false; botRetryActive = false;
+  hidePromoPicker(); clearBotDragVisual();
+  var fen = (full.initialFen && full.initialFen !== "startpos") ? full.initialFen : START_FEN;
+  botState = parseFEN(fen);
+  botFlipped = (g.myColor === "b");
+  botSnaps = [{ state: cloneState(botState), capW: [], capB: [], last: null }]; botBrowse = -1; botLive = null;
+  botStarted = true; botOver = false; botSelected = null; botLegalSel = []; botHintSq = []; botLastMove = null;
+  botSans = []; botHistory = []; botCaptured = { w: [], b: [] };
+  botMarks = []; botMarkToken++; botSfEvals = []; reviewSfToken++;
+  botUcis = []; botResult = "*"; botLoadedSaveId = null; botResultRated = false;
+  try { clearReviewLog("bot"); } catch(e){}
+  try { hideBotResult(); } catch(e){}
+  try { exitBotReview(); } catch(e){}
+  g.boardReady = true;
+  $("botResignLabel").textContent = "Resign";
+  renderBotSquares(); resetBotView(); renderBotInfo(); botNavUI();
+  botClockStart();
+  var opp = g.opponent || {};
+  var oppName = opp.name || "Opponent";
+  var oppRating = (typeof opp.rating === "number") ? " (" + opp.rating + ")" : "";
+  var speedTxt = g.speed ? " · " + g.speed : "";
+  botSay("Online game vs " + oppName + oppRating + speedTxt + (g.rated ? " · rated" : " · casual") + ". " + (g.myColor === "w" ? "You are White — your move." : "You are Black — White moves first."));
+  botSetTurn(g.myColor === "w" ? "Your move." : oppName + " to move.");
+  applyFairPlayLock();
+  setupSheetOpen = false;
+  var o = $("playSetupOverlay"); if (o) o.hidden = true;
+  showView("bot");
+  playSound("start");
+}
+function lichessApplyGameState(st){
+  if (!lichessGame || lichessGame.over || !botState) return;
+  var g = lichessGame;
+  var list = (st.moves || "").trim() ? st.moves.trim().split(/\s+/) : [];
+  for (var i = botUcis.length; i < list.length; i++){
+    var mv = null;
+    try { mv = uciMove(botState, list[i]); } catch(e){}
+    if (!mv) break;   // an unknown move must never corrupt the board — stop here
+    applyBotPly(mv, "lichess");
+  }
+  if (typeof st.wtime === "number"){ g.clockW = st.wtime; botClock.w = st.wtime; }
+  if (typeof st.btime === "number"){ g.clockB = st.btime; botClock.b = st.btime; }
+  botClock.last = Date.now();
+  botClock.running = (st.status === "started") && !botOver;
+  botClockRender();
+  renderBotInfo();
+  g.drawOfferedByOpp = (g.myColor === "w") ? !!st.bdraw : !!st.wdraw;
+  lichessSyncDrawUI();
+  if (!botOver){
+    if (botState.turn === g.myColor) botSetTurn("Your move.");
+    else botSetTurn(((g.opponent || {}).name || "Opponent") + " to move.");
+  }
+  g.lastStatus = st.status || g.lastStatus;
+  g.lastWinner = st.winner || null;
+  if (st.status && LICHESS_TERMINAL.indexOf(st.status) >= 0) lichessEndGame(st.status, st.winner || null);
+}
+function lichessEndGame(status, winner){
+  if (!lichessGame || lichessGame.over) return;
+  var g = lichessGame;
+  g.over = true;
+  botOver = true;
+  botClockStop();
+  var oppName = (g.opponent && g.opponent.name) || "Opponent";
+  var myW = (winner === "white" && g.myColor === "w") || (winner === "black" && g.myColor === "b");
+  var oppW = (winner === "white" && g.myColor === "b") || (winner === "black" && g.myColor === "w");
+  if (winner) botResult = winner === "white" ? "1-0" : "0-1";
+  else botResult = "1/2-1/2";
+  var title, sub;
+  if (status === "mate"){ title = myW ? "Checkmate — you won!" : oppW ? "Checkmate — you lost" : "Checkmate"; sub = myW ? "You checkmated " + oppName + "." : oppW ? oppName + " checkmated you." : ""; }
+  else if (status === "resign"){ title = myW ? "Your opponent resigned" : oppW ? "You resigned" : "Resignation"; sub = myW ? oppName + " resigned — you take the game." : oppW ? "You resigned — " + oppName + " takes the game." : ""; }
+  else if (status === "draw" || status === "stalemate"){ title = "Draw"; sub = status === "stalemate" ? "Stalemate — nobody can move." : "The game was drawn."; }
+  else if (status === "outoftime" || status === "timeout"){ title = myW ? "You won on time" : oppW ? "You lost on time" : "Time"; sub = myW ? oppName + " ran out of time." : oppW ? "You ran out of time." : ""; }
+  else if (status === "aborted"){ title = "Game aborted"; sub = "The game was aborted before it really started."; }
+  else { title = "Game over"; sub = "The game ended on Lichess."; }
+  $("botResignLabel").textContent = "New game";
+  botSay(title + (sub ? " " + sub : ""));
+  botSetTurn(title);
+  applyFairPlayLock();   // the lock lifts now (lichessGame.over) — post-game Review is allowed again
+  lichessStopGameStream();
+  lichessMaybeCloseEventStream();
+  lichessSyncDrawUI();
+  playSound("end");
+  buzz(40);
+  try { runEnginePanel("bot"); } catch(e){}
+  showBotResult(title, sub);
+}
+function lichessSendMove(uci){
+  if (!lichessGame || lichessGame.over) return;
+  var id = lichessGame.gameId;
+  botBusy = true;
+  var ctrl = new AbortController();
+  var timer = setTimeout(function(){ try { ctrl.abort(); } catch(e){} }, 10000);
+  lichessApi("/board/game/" + encodeURIComponent(id) + "/move/" + encodeURIComponent(uci), { method: "POST", signal: ctrl.signal }).then(function(r){
+    clearTimeout(timer);
+    botBusy = false;
+    if (!r.ok){ lichessRollbackLastMove(); try { botSay("That move didn't reach Lichess — try it again."); } catch(e){} return; }
+    if (lichessGame && !lichessGame.over) botSetTurn(((lichessGame.opponent || {}).name || "Opponent") + " to move.");
+  }).catch(function(){
+    clearTimeout(timer);
+    botBusy = false;
+    lichessRollbackLastMove();
+    try { botSay("That move didn't reach Lichess — try it again."); } catch(e){}
+  });
+}
+function lichessRollbackLastMove(){
+  if (!botHistory.length) return;
+  var entry = botHistory.pop();
+  botState = entry.state;
+  botCaptured = { w: entry.cw, b: entry.cb };
+  botSans = botSans.slice(0, entry.sansLen);
+  botMarks = botMarks.slice(0, entry.sansLen);
+  botSfEvals = botSfEvals.slice(0, entry.sansLen + 1);
+  botMarkToken++;
+  botUcis = botUcis.slice(0, entry.sansLen);
+  botSnaps = botSnaps.slice(0, entry.sansLen + 1); botBrowse = -1; botLive = null;
+  botLastMove = entry.lastMove;
+  renderBotSquares(); resetBotView(); renderBotInfo(); botNavUI();
+  botSetTurn("Your move.");
+}
+function lichessResign(){
+  if (!lichessGame || lichessGame.over) return;
+  var id = lichessGame.gameId;
+  // Before the first move Lichess wants an abort, not a resign.
+  var path = botSans.length === 0 ? "/board/game/" + encodeURIComponent(id) + "/abort" : "/board/game/" + encodeURIComponent(id) + "/resign";
+  lichessApiPost(path).then(function(r){
+    if (!r.ok) throw new Error("resign " + r.status);
+    botSetTurn("Resigning…");
+  }).catch(function(){ try { botSay("Couldn't resign — check your connection and try again."); } catch(e){} });
+}
+function lichessOfferDraw(){
+  if (!lichessGame || lichessGame.over) return;
+  lichessGame.drawOfferedByMe = true;
+  lichessSyncDrawUI();
+  lichessApiPost("/board/game/" + encodeURIComponent(lichessGame.gameId) + "/draw/yes").catch(function(){ if (lichessGame) lichessGame.drawOfferedByMe = false; lichessSyncDrawUI(); });
+}
+function lichessAnswerDraw(accept){
+  if (!lichessGame || lichessGame.over) return;
+  lichessGame.drawOfferedByOpp = false;
+  lichessSyncDrawUI();
+  lichessApiPost("/board/game/" + encodeURIComponent(lichessGame.gameId) + "/draw/" + (accept ? "yes" : "no")).catch(function(){});
+}
+function lichessSyncDrawUI(){
+  var bar = $("lichessDrawBar");
+  if (bar) bar.hidden = !(lichessGame && !lichessGame.over && lichessGame.drawOfferedByOpp);
+  var b = $("optLichessDraw");
+  if (b){
+    b.hidden = !(lichessGame && !lichessGame.over);
+    b.textContent = (lichessGame && lichessGame.drawOfferedByMe) ? "Draw offered — waiting…" : "Offer draw";
+  }
+}
+function lichessBoot(){
+  if (lichessBootDone) return;
+  lichessBootDone = true;
+  var token = lichessToken();
+  if (!token) return;
+  if (lichessTokenExpired()){
+    // v28.42 OAuth: tokens live ~1 year and are never refreshed — a past expiry means one tap reconnects
+    lichessClearToken(); lichessAccount = null;
+    try { localStorage.removeItem(LICHESS_ACCOUNT_KEY); localStorage.removeItem(LICHESS_TOKEN_EXPIRY_KEY); } catch(e){}
+    try { renderLichessCard(); lichessSetCardStatus("Your Lichess sign-in expired — connect again to keep playing online."); } catch(e){}
+    return;
+  }
+  lichessVerifyToken(token).then(function(){
+    return lichessApi("/account/playing").then(function(r){ if (!r.ok) throw new Error("playing " + r.status); return r.json(); });
+  }).then(function(data){
+    var games = (data && data.nowPlaying) || [];
+    if (!games.length) return;
+    var g = games[0];
+    lichessGame = { gameId: g.gameId, fullId: g.fullId || g.gameId, myColor: g.color || "w", opponent: g.opponent || {}, speed: g.speed || "", rated: !!g.rated, variant: "standard", over: false, clockW: 0, clockB: 0, clockInc: 0, clockReady: false, lastStatus: "started", lastWinner: null, drawOfferedByMe: false, drawOfferedByOpp: false, streamTries: 0, boardReady: false };
+    lichessOpenEventStream().catch(function(){});
+    lichessOpenGameStream(g.gameId);
+  }).catch(function(err){
+    if (err && err.message === "bad token"){
+      lichessClearToken(); lichessAccount = null;
+      try { localStorage.removeItem(LICHESS_ACCOUNT_KEY); localStorage.removeItem(LICHESS_TOKEN_EXPIRY_KEY); } catch(e){}
+      try { renderLichessCard(); lichessSetCardStatus("Lichess didn't accept that sign-in any more — connect again to keep playing online."); } catch(e){}
+    }
+  });
+}
+Array.prototype.forEach.call(document.querySelectorAll("[data-lichess-tc]"), function(b){
+  b.addEventListener("click", function(){
+    if (lichessSeek || lichessChallenge) return;
+    settings.lichessTc = b.getAttribute("data-lichess-tc") || "10+0";
+    saveSettings();
+    if (lichessIsBlitzTc(settings.lichessTc)) lichessSetStatus("Blitz can't be sought — challenge a player above, or pick a Rapid time to find a game.");
+    else if (lichessStatusText.indexOf("Blitz can't be sought") === 0) lichessSetStatus("");
+    renderLichessPanel();
+  });
+});
+Array.prototype.forEach.call(document.querySelectorAll("[data-lichess-rated]"), function(b){
+  b.addEventListener("click", function(){
+    if (lichessSeek || lichessChallenge) return;
+    settings.lichessRated = b.getAttribute("data-lichess-rated") === "true";
+    saveSettings();
+    renderLichessPanel();
+  });
+});
+(function(){
+  var cb = $("lichessChallengeBtn");
+  if (cb) cb.addEventListener("click", function(){ var inp = $("lichessChallengeUser"); lichessStartChallenge(inp ? inp.value : ""); });
+  var nt = $("lichessNeedToken");   // v28.43: the one-line "Lichess not connected · Connect →" link in the drawer
+  if (nt) nt.addEventListener("click", function(){ openLichessSettings(); });
+  var da = $("lichessDrawAccept");
+  if (da) da.addEventListener("click", function(){ lichessAnswerDraw(true); });
+  var dd = $("lichessDrawDecline");
+  if (dd) dd.addEventListener("click", function(){ lichessAnswerDraw(false); });
+  var od = $("optLichessDraw");
+  if (od) od.addEventListener("click", function(){ lichessOfferDraw(); });
+})();
+/* ================= end v28.42 ================= */
+var settings = { board:"green", sound:true, volume:"normal", moveVolume:70, musicOn:true, trackVolume:50, musicInGame:false, leavesOn:true, trackDelay:0, lichessTc:"10+0", lichessRated:true, slimV2837:true, pieces:"modern", character:"alien", moveSound:"chesscom", soundStyle:"chesscom", moveSoundAll:null, soundStyleWins:true, themeSounds:{}, boardFx:{}, playMode:"coach", sfLevel:"hard", botSide:"w", botElo:1000, timeControl:"10+0", userRating:1200, sfOn:true, autoHint:true, showEngine:false, showMarks:true, showArrows:true, pieceSpeed:"normal", moveFx:"theme", boardStyle:"theme", boardTexture:"keep", explainer:"classic", coachDelayMs:1000, piecesV2:true, piecesV3:true, piecesV4:true, piecesV289:true, soundV5:true, grassV6:true, soundV7:true, soundV8:true, miamiV28:true, forestV28:true, ogV283:true, themeDefaultV2815:true, coachDefaultV2816:true, alienDefaultV2820:true, engineDefaultV2820:true, coachDelayV2823:true, coachSizeDefaultV2827:true, ultraThemeV2829:true, slimV2832:true, helmet:false, coachSize:115, coachShiftX:0, coachShiftY:40, coachFreeSize:true, focusMode:false };
 try {
   var savedSettings = JSON.parse(localStorage.getItem("chessrank-settings") || "null");
   if (savedSettings){
@@ -7872,6 +8763,7 @@ try {
     if (typeof savedSettings.musicOn === "boolean") settings.musicOn = savedSettings.musicOn;   // v28.37: theme music on/off
     if (typeof savedSettings.trackVolume === "number" && isFinite(savedSettings.trackVolume)) settings.trackVolume = Math.max(0, Math.min(100, Math.round(savedSettings.trackVolume)));   // v28.37: track volume 0-100, default 50
     if (typeof savedSettings.musicInGame === "boolean") settings.musicInGame = savedSettings.musicInGame;   // v28.37: keep playing in puzzles/games
+    if (typeof savedSettings.trackDelay === "number" && isFinite(savedSettings.trackDelay)) settings.trackDelay = [0,5,10,15].indexOf(Math.round(savedSettings.trackDelay)) >= 0 ? Math.round(savedSettings.trackDelay) : 0;   // v28.41: track start delay in seconds (boot start only), default 0 = on opening
     if (typeof savedSettings.leavesOn === "boolean") settings.leavesOn = savedSettings.leavesOn;   // v28.37: wind leaves on/off
     else if (settings.volume === "quiet") settings.moveVolume = 25;   // the old Quiet choice becomes a low slider value
     if (PIECE_DIRS[savedSettings.pieces] || PIECE_SVG_MAPS[savedSettings.pieces]) settings.pieces = savedSettings.pieces;   // v28.33: inline pack sets too
@@ -8045,28 +8937,24 @@ try {
           settings.boardFx[fxk] = { b: Math.max(50, Math.min(150, Math.round(fxv.b))), c: Math.max(50, Math.min(150, Math.round(fxv.c))) };
       }
     }
-    if (["coach","stockfish","two","analysis"].indexOf(savedSettings.playMode) >= 0) settings.playMode = savedSettings.playMode;
+    if (["coach","stockfish","two","analysis","online"].indexOf(savedSettings.playMode) >= 0) settings.playMode = savedSettings.playMode;
+    // v28.42: online time control + rated choice (Lichess settings only — the token is local-only, never here)
+    if (LICHESS_TCS.indexOf(savedSettings.lichessTc) >= 0) settings.lichessTc = savedSettings.lichessTc;
+    if (typeof savedSettings.lichessRated === "boolean") settings.lichessRated = savedSettings.lichessRated;
     if (["easy","medium","hard"].indexOf(savedSettings.sfLevel) >= 0) settings.sfLevel = savedSettings.sfLevel;
     if (savedSettings.botSide === "b" || savedSettings.botSide === "r") settings.botSide = savedSettings.botSide;
     if (typeof savedSettings.botElo === "number" && isFinite(savedSettings.botElo)) settings.botElo = Math.max(800, Math.min(3000, Math.round(savedSettings.botElo)));
-    if (["none","5","10","15+10"].indexOf(savedSettings.timeControl) >= 0) settings.timeControl = savedSettings.timeControl;
+    if (["none","10+0","15+10","10+5","30+0"].indexOf(savedSettings.timeControl) >= 0) settings.timeControl = savedSettings.timeControl;
+    else if (savedSettings.timeControl === "10" || savedSettings.timeControl === "5") settings.timeControl = "10+0";   // v28.43: the old 5/10 min picks map to the new 10+0 pill (v28.42 was preview-only, so almost nobody has one)
     if (typeof savedSettings.userRating === "number" && isFinite(savedSettings.userRating)) settings.userRating = Math.max(400, Math.min(3000, Math.round(savedSettings.userRating)));
     if (typeof savedSettings.sfOn === "boolean") settings.sfOn = savedSettings.sfOn;
     if (typeof savedSettings.helmet === "boolean") settings.helmet = savedSettings.helmet;
     if (typeof savedSettings.coachSize === "number" && isFinite(savedSettings.coachSize)) settings.coachSize = Math.max(60, Math.min(160, Math.round(savedSettings.coachSize)));
     if (typeof savedSettings.coachShiftX === "number" && isFinite(savedSettings.coachShiftX)) settings.coachShiftX = Math.max(-90, Math.min(90, Math.round(savedSettings.coachShiftX)));
     if (typeof savedSettings.coachShiftY === "number" && isFinite(savedSettings.coachShiftY)) settings.coachShiftY = Math.max(-90, Math.min(130, Math.round(savedSettings.coachShiftY)));
-    if (typeof savedSettings.boardScroll === "boolean") settings.boardScroll = savedSettings.boardScroll;
-    // One-time fix (Dec 2026, v28.15): "Scroll the page from the
-    // board" is ON by default now. Anyone whose saved setting has
-    // it off moves to ON once (boardScrollV2815 is saved with the
-    // settings). Note: a saved "off" cannot be told apart from
-    // "never touched" — the saved value is just false — so saved-off
-    // profiles are flipped once; turning it off again afterwards
-    // sticks, because the flag is already saved.
-    if (savedSettings.boardScrollV2815 !== true && savedSettings.boardScroll !== true){
-      settings.boardScroll = true;
-    }
+    // v28.40: the board always scrolls the page now — the boardScroll
+    // setting and its v28.15 one-time fix are gone; a saved false is
+    // simply never read.
     if (typeof savedSettings.coachFreeSize === "boolean") settings.coachFreeSize = savedSettings.coachFreeSize;
     if (typeof savedSettings.focusMode === "boolean") settings.focusMode = savedSettings.focusMode;
     if (typeof savedSettings.autoHint === "boolean") settings.autoHint = savedSettings.autoHint;
@@ -8113,7 +9001,6 @@ try {
     if (savedSettings.slimV2837 !== true && ["nebula","deepblue","spaceclassic","space2planet","green-wind"].indexOf(settings.boardStyle) >= 0){
       settings.boardStyle = "theme";
     }
-    if (["auto","bubbles","box"].indexOf(savedSettings.coachStyle) >= 0) settings.coachStyle = savedSettings.coachStyle;
     if (["classic","dynamic","human"].indexOf(savedSettings.explainer) >= 0) settings.explainer = savedSettings.explainer;
     if (typeof savedSettings.coachDelayMs === "number" && [500,1000,2000,3000,5000].indexOf(savedSettings.coachDelayMs) >= 0) settings.coachDelayMs = savedSettings.coachDelayMs;
     // One-time fix (Dec 2026, v28.23): the Coach move delay default
@@ -8137,7 +9024,6 @@ try {
     if (savedSettings.coachSizeDefaultV2827 !== true && settings.coachSize === 100) settings.coachSize = 115;
     if (savedSettings.coachSizeDefaultV2827 !== true && settings.coachShiftY === 0) settings.coachShiftY = 40;
     if (savedSettings.coachSizeDefaultV2827 !== true && settings.coachFreeSize === false) settings.coachFreeSize = true;
-    if (["auto","compact","full"].indexOf(savedSettings.controlsStyle) >= 0) settings.controlsStyle = savedSettings.controlsStyle;
   }
 } catch(e){}
 // An older saved "space2" board pick was the flat Space 2 colours; the
@@ -8374,25 +9260,25 @@ document.addEventListener("error", function(ev){
     if (t.parentNode) t.parentNode.replaceChild(g, t);
   }
 }, true);
-/* Coach speech style and Play bottom style: v28.34 — the DEFAULT is
-   speech bubbles in EVERY theme (Default's white bubble + dark text),
-   not just on Default. An explicit pick in Settings → Screen layout
-   still forces either look in ANY theme. The body classes do the rest
-   (see the layout-toggles style block at the end of the head). */
+/* Coach speech style and Play bottom style: v28.40 — the Settings
+   → the old layout section is gone, so there is no pick any more:
+   coach speech is ALWAYS bubbles in every theme, and the Play /
+   puzzle buttons are ALWAYS the compact row. A saved coachStyle
+   "box", controlsStyle "full" or boardScroll false is simply never
+   read, so old profiles land on bubbles + Compact + board scroll
+   on. The body classes do the rest (see the layout-toggles style
+   block at the end of the head). */
 function effectiveCoachStyle(){
-  if (settings.coachStyle === "bubbles" || settings.coachStyle === "box") return settings.coachStyle;
   return "bubbles";
 }
 function effectiveControlsStyle(){
-  if (settings.controlsStyle === "compact" || settings.controlsStyle === "full") return settings.controlsStyle;
-  return "full";
+  return "compact";
 }
 function applyLayoutStyles(){
-  var cs = effectiveCoachStyle(), ct = effectiveControlsStyle();
-  document.body.classList.toggle("coach-bubbles", cs === "bubbles");
-  document.body.classList.toggle("coach-box", cs === "box");
-  document.body.classList.toggle("ctl-compact", ct === "compact");
-  document.body.classList.toggle("ctl-full", ct === "full");
+  document.body.classList.add("coach-bubbles");
+  document.body.classList.remove("coach-box");
+  document.body.classList.add("ctl-compact");
+  document.body.classList.remove("ctl-full");
 }
 function applyBoardTheme(){
   // v28.33: a saved pack id whose pack is gone (removed from the file)
@@ -8505,6 +9391,7 @@ function applyBoardTheme(){
 function renderSettingsUI(){
   try { renderThemePackRows(); } catch(e){}   // v28.33: pack rows are appended (once) before the pressed states are set
   try { renderThemeSubPanels(); } catch(e){}   // v28.37: per-theme sub-settings under each theme row
+  try { renderLichessCard(); } catch(e){}   // v28.42: Lichess Account card
   try { syncTrackUI(); } catch(e){}   // v28.37: Tracks section
   Array.prototype.forEach.call(document.querySelectorAll("[data-board-theme]"), function(b){
     b.setAttribute("aria-pressed", b.getAttribute("data-board-theme") === settings.board ? "true" : "false");
@@ -8517,7 +9404,6 @@ function renderSettingsUI(){
   syncVolumeUI();
   try { syncCoachSizeUI(); } catch(e){}
   try { syncCoachPosUI(); } catch(e){}
-  try { syncBoardScrollUI(); } catch(e){}
   try { syncCoachFreeSizeUI(); } catch(e){}
   var t = $("setSoundToggle");
   if (t) t.setAttribute("aria-pressed", soundOn ? "true" : "false");
@@ -10955,7 +11841,9 @@ function pieceDragStartsAt(kind, x, y){
   return !!pp && pp[0] === state.turn;
 }
 function guardBoardScrollTouch(kind, e){
-  if (!settings.boardScroll) return;   // scroll off: nothing to guard
+  // v28.40: the board always scrolls, so this guard always runs — a
+  // drag that starts on one of your own pieces cancels the scroll
+  // for that gesture, so the piece-drag wins.
   var t = (e.touches && e.touches[0]) || e;
   if (pieceDragStartsAt(kind, t.clientX, t.clientY)) e.preventDefault();
 }
@@ -11394,6 +12282,10 @@ function showView(name){
      game" is on; leaving the game fades it back in. A track preview
      started in Settings ends when the view changes. */
   try { if (typeof syncThemeTrack === "function"){ themeTrackPreview = false; themeTrackUserPaused = false; syncThemeTrack(name); } } catch(e){}
+  /* v28.41: the coach-row clamp needs the row on screen to measure it —
+     re-run it on every view change so opening the game / puzzle view
+     clamps the alien inside his row instead of leaving a stale shift. */
+  try { if (typeof applyCoachPos === "function") applyCoachPos(); } catch(e){}
   /* v28.1: Home / Puzzles / Learn / Watch / More — the old Save,
      Play and Stats destinations live under More, nothing is deleted. */
   /* The nav highlights the SECTION the user is in, not just the raw
@@ -11416,6 +12308,11 @@ function showView(name){
     try {
       if (viewScroll._cur) viewScroll[viewScroll._cur] = sa.scrollTop;
       if (viewScroll[name] == null) viewScroll[name] = 0;
+      /* v28.44: Settings always opens at its clean top (install card +
+         APPEARANCE + rows). A restored mid-page scrollTop could land the
+         APPEARANCE header on the scroll boundary where its text failed
+         to paint (22:45 screenshot); the other views keep their restore. */
+      if (name === "settings") viewScroll.settings = 0;
       sa.scrollTop = viewScroll[name];
       viewScroll._cur = name;
     } catch(e){}
@@ -12921,6 +13818,7 @@ function clearBestArrow(kind){
   for (var i = 0; i < old.length; i++) old[i].parentNode.removeChild(old[i]);
 }
 function drawBestArrow(kind, fromIdx, toIdx){
+  if (kind === "bot" && lichessLock()) return;   // v28.42: Fair Play — no best-move arrows during a live Lichess game
   var board = kind === "bot" ? botBoardEl : boardEl;
   if (!board || fromIdx == null || toIdx == null) return;
   clearBestArrow(kind);
@@ -12989,7 +13887,7 @@ var engToken = { bot: 0, pz: 0 };
    or re-styled the bar (engine updates via syncTopEvalBar) could leave
    the visible +0.15 bar on screen while the toggle said Hidden. */
 function applyEngineVisibility(){
-  var off = settings.showEngine === false;
+  var off = settings.showEngine === false || lichessLock();   // v28.42: Fair Play — no eval bar during a live Lichess game
   document.body.classList.toggle("engine-off", off);
   ["botEvalBar", "pzEvalBar"].forEach(function(id){
     var bar = $(id);
@@ -13026,6 +13924,7 @@ function syncTopEvalBar(kind, cpW){
 function runEnginePanel(kind){
   var st = kind === "bot" ? botState : state;
   if (!st) return;
+  if (kind === "bot" && lichessLock()) return;   // v28.42: Fair Play — no engine during a live Lichess game
   var my = ++engToken[kind];
   var hintsOn = kind === "bot" ? (settings.sfOn && (matchSfHints || settings.playMode === "analysis")) : settings.sfOn;
   if (kind === "bot") syncBotEngPanel();
@@ -13784,7 +14683,7 @@ function fbOnAuth(u){
   refreshAccountCard();
   if (u) fbDownloadProfile();
 }
-var CLOUD_SETTING_KEYS = ["board","sound","volume","moveVolume","pieces","character","moveSound","soundStyle","playMode","sfLevel","botSide","botElo","timeControl","userRating","sfOn","autoHint","showEngine","showMarks","showArrows","pieceSpeed","moveFx","boardStyle","boardTexture","coachStyle","explainer","coachDelayMs","controlsStyle","coachSize","coachShiftX","coachShiftY","boardScroll","coachFreeSize","focusMode","settingsUpdatedAt","slimV2832","musicOn","trackVolume","musicInGame","leavesOn","slimV2837"];
+var CLOUD_SETTING_KEYS = ["board","sound","volume","moveVolume","pieces","character","moveSound","soundStyle","playMode","sfLevel","botSide","botElo","timeControl","userRating","sfOn","autoHint","showEngine","showMarks","showArrows","pieceSpeed","moveFx","boardStyle","boardTexture","explainer","coachDelayMs","coachSize","coachShiftX","coachShiftY","coachFreeSize","focusMode","settingsUpdatedAt","slimV2832","musicOn","trackVolume","musicInGame","leavesOn","trackDelay","lichessTc","lichessRated","slimV2837"];
 function cloudSettingsSnapshot(){
   var out = {};
   CLOUD_SETTING_KEYS.forEach(function(k){ if (typeof settings[k] !== "undefined") out[k] = settings[k]; });
@@ -14377,9 +15276,23 @@ function renderBotInfo(){
      has taken, with the material lead, next to each player's name. The
      data (botCaptured) already existed; the board just never showed it. */
   var hc = botHumanColor(), oc = opp(hc);
+  /* v28.41: in Two people / Analysis the bars follow the BOARD — the
+     bottom bar is the colour at the bottom (botFlipped ? Black : White),
+     so after a two-player auto-flip (or a manual flip in Analysis) the
+     names and captured trays still match the board. In a bot game the
+     bars are role-based (You / coach), so they keep the human colour. */
+  var topC = botFreeMode() ? (botFlipped ? "w" : "b") : oc;
+  var bottomC = botFreeMode() ? (botFlipped ? "b" : "w") : hc;
   var tn = $("botTopName"), bn = $("botBotName");
-  if (tn) tn.textContent = botFreeMode() ? (oc === "w" ? "White" : "Black") : currentCoach().name;
-  if (bn) bn.textContent = botFreeMode() ? (hc === "w" ? "White" : "Black") : "You";
+  if (lichessGame){   // v28.42: the bars name the Lichess players — the opponent (with rating) on top, you at the bottom
+    var oppN = (lichessGame.opponent && lichessGame.opponent.name) || "Opponent";
+    var oppR = (lichessGame.opponent && typeof lichessGame.opponent.rating === "number") ? " · " + lichessGame.opponent.rating : "";
+    if (tn) tn.textContent = oppN + oppR;
+    if (bn) bn.textContent = "You" + (lichessAccount ? " · " + lichessAccount.username : "");
+  } else {
+    if (tn) tn.textContent = botFreeMode() ? (topC === "w" ? "White" : "Black") : currentCoach().name;
+    if (bn) bn.textContent = botFreeMode() ? (bottomC === "w" ? "White" : "Black") : "You";
+  }
   function capHtml(list, byColor){
     /* v28.11: group consecutive same-type pieces (see capsHtml). */
     var groups = [];
@@ -14400,13 +15313,13 @@ function renderBotInfo(){
     }).join("");
   }
   var ct = $("botCapTop"), cb = $("botCapBot");
-  if (ct) ct.innerHTML = capHtml(botCaptured[oc], oc);
-  if (cb) cb.innerHTML = capHtml(botCaptured[hc], hc);
+  if (ct) ct.innerHTML = capHtml(botCaptured[topC], topC);
+  if (cb) cb.innerHTML = capHtml(botCaptured[bottomC], bottomC);
   function capMat(color){
     return botCaptured[color].reduce(function(s, cd){ return s + VAL[cd[1]]; }, 0)
       - botCaptured[opp(color)].reduce(function(s, cd){ return s + VAL[cd[1]]; }, 0);
   }
-  var mt = capMat(oc), mb = capMat(hc);
+  var mt = capMat(topC), mb = capMat(bottomC);
   var mte = $("botMatTop"), mbe = $("botMatBot");
   if (mte) mte.textContent = mt > 0 ? "+" + mt : "";
   if (mbe) mbe.textContent = mb > 0 ? "+" + mb : "";
@@ -14419,6 +15332,7 @@ function renderBotInfo(){
   botClockRender();
 }
 function botGameEndCheck(){
+  if (lichessGame) return false;   // v28.42: Lichess is the arbiter — the game ends on its gameState, not here
   if (anyLegal(botState, botState.turn)) return false;
   botOver = true;
   botClockStop();   // v27: the clock stops when the game ends
@@ -14484,18 +15398,24 @@ function buzz(ms){
 /* ================= v27: clocks =================
    A game clock for bot games (coach / Stockfish only — not two-people
    or analysis, where both sides are you). The control is picked on the
-   Play setup sheet and saved in settings.timeControl: "none" | "5" |
-   "10" | "15+10" (15 min + 10s per move). The clock ticks for the side
+   Play setup sheet and saved in settings.timeControl: "none" | "10+0" |
+   "15+10" | "10+5" | "30+0" ("M+I" = M minutes + I seconds per move).
+   The clock ticks for the side
    to move, stops when the game ends, and a flag fall ends the game on
    time. */
 var botClock = { w: 0, b: 0, running: false, last: 0, timer: null };
-function botClockMs(){
-  if (settings.timeControl === "5") return 5 * 60 * 1000;
-  if (settings.timeControl === "15+10") return 15 * 60 * 1000;
-  return 10 * 60 * 1000;   // "10" and anything unknown: 10 minutes
+function botClockMs(){   // v28.43: general M+I parser — "10+0" is 10 minutes, "none" never reaches here
+  var p = String(settings.timeControl || "10+0").split("+");
+  var m = parseInt(p[0], 10);
+  return (isFinite(m) && m > 0 ? m : 10) * 60 * 1000;
 }
-function botClockInc(){ return settings.timeControl === "15+10" ? 10000 : 0; }
-function botClockOn(){ return settings.timeControl !== "none" && !botFreeMode(); }
+function botClockInc(){   // v28.43: the +I part, in seconds (0 when there is none)
+  var p = String(settings.timeControl || "10+0").split("+");
+  var i = parseInt(p[1], 10);
+  return isFinite(i) && i > 0 ? i * 1000 : 0;
+}
+function botClockOn(){ if (lichessGame) return lichessGame.clockReady;   // v28.42: an online game always has the Lichess clock
+  return settings.timeControl !== "none" && !botFreeMode(); }
 function botClockFmt(ms){
   ms = Math.max(0, Math.round(ms));
   var s = Math.floor(ms / 1000), m = Math.floor(s / 60);
@@ -14521,7 +15441,8 @@ function botClockRender(){
 }
 function botClockStart(){
   botClockStop();
-  botClock.w = botClockMs(); botClock.b = botClockMs();
+  botClock.w = (lichessGame && lichessGame.clockReady) ? lichessGame.clockW : botClockMs();
+  botClock.b = (lichessGame && lichessGame.clockReady) ? lichessGame.clockB : botClockMs();
   botClock.running = botClockOn();
   botClock.last = Date.now();
   botClockRender();
@@ -14534,6 +15455,7 @@ function botClockStart(){
     if (botClock[botState.turn] <= 0){
       botClock[botState.turn] = 0;
       botClockRender();
+      if (lichessGame){ return; }   // v28.42: in an online game the clock is the server's — never flag locally; Lichess ends the game
       botClockFlag(botState.turn);
       return;
     }
@@ -14546,6 +15468,7 @@ function botClockStop(){
   botClockRender();
 }
 function botClockAfterMove(moverColor){
+  if (lichessGame) return;   // v28.42: Lichess sends the real clocks — no local increment
   if (!botClock.running) return;
   var inc = botClockInc();
   if (inc) botClock[moverColor] += inc;
@@ -14575,6 +15498,7 @@ function botGameScore(){
   return null;
 }
 function botRatingChange(){
+  if (lichessGame) return null;   // v28.42: Lichess rates online games — no local rating change
   // Simple Elo (K=32) against the bot's Elo, from your Chaturanga
   // rating (starts at 1200, saved in settings.userRating).
   var score = botGameScore();
@@ -14785,6 +15709,7 @@ function reviewGoTo(ply){
 }
 function enterBotReview(){
   if (!botSans.length) return false;
+  if (lichessLock()) return false;   // v28.42: Fair Play — no live analysis of a Lichess game; Review opens after it ends
   hideBotResult();
   showView("bot");
   try { reviewEnsureMarks(); } catch(e){}
@@ -14906,6 +15831,7 @@ function applyBotPly(mv, actor){
   botSnaps[botSans.length] = { state: cloneState(botState), capW: botCaptured.w.slice(), capB: botCaptured.b.slice(), last: { from: mv.from, to: mv.to } };
   botNavUI();
   saveLiveGame();
+  try { syncTwoPlayerFlip(); } catch(e){}   // v28.41: Two people — turn the board for the side to move
   return { before: before, san: san, capCode: capCode, givesCheck: givesCheck };
 }
 /* ================= Play modes =================
@@ -14922,7 +15848,23 @@ function applyBotPly(mv, actor){
 var matchSfHints = true;   // the per-match switch on the Play screen (this match only, not saved)
 var botSideRolled = "w";   // when the side pick is Random, the side rolled for the current game
 function botFreeMode(){ return settings.playMode === "two" || settings.playMode === "analysis"; }
-function botHumanColor(){ if (settings.botSide === "r") return botSideRolled; return settings.botSide === "b" ? "b" : "w"; }
+function syncTwoPlayerFlip(){
+  /* v28.41: Two people mode only — after each move the board turns so
+     the side to move is at the bottom (White to move: White at the
+     bottom; Black to move: Black at the bottom). It reuses the manual
+     Flip button's mechanism (botFlipped + resetBotView +
+     renderBotSquares), so pieces, coordinates, the move list and the
+     player bars all follow the same state. Coach / Stockfish bot games
+     and Analysis never auto-flip — the Flip button is the only way
+     there. A finished game does not flip (the result is showing). */
+  if (settings.playMode !== "two" || !botState || botOver) return;
+  var want = botState.turn === "b";
+  if (want === botFlipped) return;
+  botFlipped = want;
+  resetBotView(); renderBotSquares(); renderBotInfo();
+}
+function botHumanColor(){ if (lichessGame) return lichessGame.myColor;   // v28.42: in an online game I am my Lichess colour
+  if (settings.botSide === "r") return botSideRolled; return settings.botSide === "b" ? "b" : "w"; }
 function botHumanTurn(){
   if (!botState) return false;
   if (botRetryActive) return true;   // a saved-error retry position: the player moves whichever side is to move
@@ -15055,6 +15997,7 @@ function botReply(){
   }
 }
 function attemptBotUserMove(from, to, promoChoice){
+  if (lichessGame && lichessGame.over) return;   // v28.42: a finished online game is a record — it can't be played on
   if (botBrowse >= 0) return;   // v28.6: reviewing — moves are ignored; only Live returns to live
   if (botBusy || botOver || !botState || !botHumanTurn()) return;
   botMarkToken++;
@@ -15076,6 +16019,11 @@ function attemptBotUserMove(from, to, promoChoice){
   var before = botState;
   var info = applyBotPly(mv, "you");
   if (botGameEndCheck()) return;
+  if (lichessGame && !lichessGame.over){   // v28.42: send the move to Lichess — no bot reply, no coach analysis
+    lichessSendMove(botUcis[botUcis.length - 1]);
+    botSetTurn(((lichessGame.opponent || {}).name || "Opponent") + " to move.");
+    return;
+  }
   if (botFreeMode() || botRetryActive){
     // Two People / Analysis / saved-error retry: no bot, no reply
     // timer — the other side is played by a person. The move is
@@ -15112,6 +16060,8 @@ function attemptBotUserMove(from, to, promoChoice){
   try { judgeBotMove(before, mv, botState, botSans.length - 1, "you"); } catch(e){}
 }
 function startBotGame(){
+  if (lichessLock()){ try { showView("bot"); } catch(e){} return; }   // v28.42: never start a bot game over a live Lichess game
+  if (settings.playMode === "online"){ openPlaySetup(); return; }   // v28.42: a new game in Online mode starts from the sheet (Find game / Challenge)
   try { renderPlayModeUI(); } catch(e){}
   botSideRolled = settings.botSide === "r" ? (Math.random() < 0.5 ? "w" : "b") : (settings.botSide === "b" ? "b" : "w");
   botFlipped = !botFreeMode() && botHumanColor() === "b";   // play Black -> the board turns around, your pieces at the bottom (the Flip board button can turn it back by hand)
@@ -15291,8 +16241,9 @@ function closePlaySetup(start){
   setupSheetOpen = false;
   var o = $("playSetupOverlay");
   if (o) o.hidden = true;
-  if (start){ startBotGame(); return; }
+  if (start){ if (settings.playMode === "online"){ lichessToggleSeekOrCancel(); return; } startBotGame(); return; }
   if (!botStarted){
+    if (settings.playMode === "online") return;   // v28.42: Online has no bot game to start — the sheet is where games start
     /* E4: "Keep current game" with no game in memory keeps the
        unfinished game that is stored, instead of silently
        discarding it for a fresh board. */
@@ -15328,9 +16279,17 @@ function renderPlayModeUI(){
     b.setAttribute("aria-pressed", b.getAttribute("data-time-control") === settings.timeControl ? "true" : "false");
   });
   var lr = $("botLevelRow"); if (lr) lr.hidden = true;   // Easy/Medium/Hard retired — both bots now play at the ruler Elo, for real
-  var sr = $("botSideRow"); if (sr) sr.hidden = botFreeMode();
-  var tr = $("psSideTiles"); if (tr) tr.hidden = botFreeMode();
+  var tr = $("psSideTiles"); if (tr) tr.hidden = botFreeMode();   // v28.43: the king tiles live in Row 1 now — they hide where there is no side to pick (Two people / Analysis); the "Your side" label is gone
+  var el = $("botEloLabel"); if (el) el.hidden = !(settings.playMode === "coach" || settings.playMode === "stockfish");   // v28.41: the "Bot strength" label hides with its ruler — in Two people / Analysis there is no bot, so the label must not dangle with nothing under it
   var er = $("botEloRow"); if (er) er.hidden = !(settings.playMode === "coach" || settings.playMode === "stockfish");
+  var online = settings.playMode === "online";   // v28.42: Online hides the bot rows — the Lichess panel (time, challenge, Find game) takes their place
+  if (tr) tr.hidden = tr.hidden || online;
+  var cl = $("botClockLabel"); if (cl) cl.hidden = online;
+  var cr = $("botClockRow"); if (cr) cr.hidden = online;
+  var hl = $("botHintsLabel"); if (hl) hl.hidden = online;
+  var sft = $("botSfToggle"); if (sft) sft.hidden = online;
+  var pb = $("playSetupStart"); if (pb) pb.textContent = online ? (lichessSeek || lichessChallenge ? "Cancel search" : "Find game") : "Play";
+  renderLichessPanel();
   try { syncBotEloRuler(); } catch(e){}
   var tg = $("botSfToggle");
   if (tg){
@@ -15369,7 +16328,7 @@ Array.prototype.forEach.call(document.querySelectorAll("[data-bot-side]"), funct
 });
 Array.prototype.forEach.call(document.querySelectorAll("[data-time-control]"), function(b){
   b.addEventListener("click", function(){
-    settings.timeControl = b.getAttribute("data-time-control") || "10";
+    settings.timeControl = b.getAttribute("data-time-control") || "10+0";
     saveSettings();
     renderPlayModeUI();
   });
@@ -15401,12 +16360,13 @@ $("botSfToggle").addEventListener("click", function(){
   if (!matchSfHints) clearBestArrow("bot");
   try { runEnginePanel("bot"); } catch(e){}
 });
-$("playSetupStart").addEventListener("click", function(){ closePlaySetup(true); });
+$("playSetupStart").addEventListener("click", function(){ if (settings.playMode === "online"){ lichessToggleSeekOrCancel(); return; } closePlaySetup(true); });
 var playSetupResumeEl = $("playSetupResume");
 if (playSetupResumeEl) playSetupResumeEl.addEventListener("click", function(){
   var o = $("playSetupOverlay");
   setupSheetOpen = false;
   if (o) o.hidden = true;
+  if (lichessGame && !lichessGame.over){ showView("bot"); return; }   // v28.42: the live online game is already on the board — just go to it
   resumeLiveGame();
 });
 $("playSetupKeep").addEventListener("click", function(){ closePlaySetup(false); });
@@ -15446,6 +16406,7 @@ if (setSfT) setSfT.addEventListener("click", function(){
 });
 renderPlayModeUI();
 $("botHintBtn").addEventListener("click", function(){
+  if (lichessLock()) return;   // v28.42: Fair Play — no hints during a live Lichess game
   if (!botState || botBusy || botOver || !botHumanTurn()) return;
   playSound("select");
   function showHint(mv){
@@ -15467,6 +16428,7 @@ $("botHintBtn").addEventListener("click", function(){
   }
 });
 $("botUndoBtn").addEventListener("click", function(){
+  if (lichessGame) return;   // v28.42: an online game never takes moves back — live (Fair Play) or finished (it is a record)
   if (botBusy || !botHistory.length) return;
   var entry = null;
   while (botHistory.length){
@@ -15490,6 +16452,7 @@ $("botUndoBtn").addEventListener("click", function(){
   pendingUserPart = "";
   $("botResignLabel").textContent = "Resign";
   renderBotSquares(); resetBotView(); renderBotInfo();
+  try { syncTwoPlayerFlip(); } catch(e){}   // v28.41: undo turns the board back for the side to move
   botSay("Taken back. Your move.");
   botSetTurn("Your move.");
   try { runEnginePanel("bot"); } catch(e){}
@@ -15520,6 +16483,7 @@ $("botResignKeep").addEventListener("click", function(){
 $("botResignConfirm").addEventListener("click", function(){
   var o = $("botResignOverlay");
   if (o) o.hidden = true;
+  if (lichessGame){ lichessResign(); return; }   // v28.42: resign (or abort before the first move) on Lichess; the result comes back on the stream
   botClockStop();
   botOver = true;
   botResult = botHumanColor() === "w" ? "0-1" : "1-0";
@@ -15531,7 +16495,7 @@ $("botResignConfirm").addEventListener("click", function(){
   try { updateSavedGameResult(); } catch(e){}
   showBotResult("You resigned", "The coach takes the game.");
 });
-$("botResultRematch").addEventListener("click", function(){ hideBotResult(); startBotGame(); });
+$("botResultRematch").addEventListener("click", function(){ hideBotResult(); if (lichessGame){ lichessRematch(); return; } startBotGame(); });
 $("botResultReview").addEventListener("click", function(){ hideBotResult(); enterBotReview(); });
 $("botResultSave").addEventListener("click", function(){ saveCurrentGame(); hideBotResult(); });
 /* Move arrows on the Play board (the small ‹ › beside the move list,
@@ -16360,6 +17324,7 @@ function applyBotPlyQuiet(mv){
 var LIVE_KEY = "chaturanga-live-game";
 function saveLiveGame(){
   try {
+    if (lichessGame){ localStorage.removeItem(LIVE_KEY); return; }   // v28.42: an online game lives on Lichess — never a local live-game record
     if (!botStarted || !botSans.length || botResult !== "*"){ localStorage.removeItem(LIVE_KEY); return; }
     localStorage.setItem(LIVE_KEY, JSON.stringify({ sans: botSans.slice(), ucis: botUcis.slice(), coachId: currentCoach().id, coachName: currentCoach().name, dateISO: new Date().toISOString() }));
   } catch(e){}
@@ -16374,6 +17339,11 @@ function readLiveGame(){
 function syncResumeBtn(){
   var b = $("playSetupResume");
   if (!b) return;
+  if (lichessGame && !lichessGame.over){   // v28.42: the live online game outranks a saved local game
+    b.hidden = false;
+    b.textContent = "Resume online game vs " + ((lichessGame.opponent && lichessGame.opponent.name) || "Opponent");
+    return;
+  }
   var g = readLiveGame();
   var current = botStarted && botSans.length && botResult === "*";
   if (g && !current){ b.hidden = false; b.textContent = "Resume last game \u2014 " + g.sans.length + " moves vs " + (g.coachName || "Coach"); }
@@ -17511,8 +18481,13 @@ function syncTrackUI(){
   if (mt) mt.setAttribute("aria-pressed", settings.musicOn ? "true" : "false");
   var ig = $("trackInGameToggle");
   if (ig) ig.setAttribute("aria-pressed", settings.musicInGame ? "true" : "false");
+  // v28.41: "Track starts" picker — On opening / 5 / 10 / 15 sec.
+  var dl = (typeof settings.trackDelay === "number" && isFinite(settings.trackDelay)) ? settings.trackDelay : 0;
+  Array.prototype.forEach.call(document.querySelectorAll("[data-track-delay]"), function(b){
+    b.setAttribute("aria-pressed", (parseInt(b.getAttribute("data-track-delay"), 10) || 0) === dl ? "true" : "false");
+  });
   var fc = $("foldTracksCur");
-  if (fc) fc.textContent = settings.musicOn ? ("On \u00b7 " + settings.trackVolume) : "Off";
+  if (fc) fc.textContent = settings.musicOn ? ("On \u00b7 " + settings.trackVolume + (dl > 0 ? " \u00b7 +" + dl + "s" : "")) : "Off";
   try { syncTrackPreviewUI(); } catch(e){}
 }
 (function bindTrackControls(){
@@ -17537,6 +18512,16 @@ function syncTrackUI(){
     saveSettings();
     syncTrackUI();
     try { syncThemeTrack(); } catch(e){}
+  });
+  // v28.41: "Track starts" — the delay applies to the next boot start
+  // only; changing it never restarts a playing track.
+  Array.prototype.forEach.call(document.querySelectorAll("[data-track-delay]"), function(b){
+    b.addEventListener("click", function(){
+      var v = parseInt(b.getAttribute("data-track-delay"), 10) || 0;
+      settings.trackDelay = [0,5,10,15].indexOf(v) >= 0 ? v : 0;
+      saveSettings();
+      syncTrackUI();
+    });
   });
 })();
 /* Coach & alien size slider (Settings > Coach): 60–160% scales every
@@ -17590,13 +18575,48 @@ function coachShiftClamp(){
   var y = typeof settings.coachShiftY === "number" && isFinite(settings.coachShiftY) ? settings.coachShiftY : 0;
   return { x: Math.max(-30, Math.min(30, x)), y: Math.max(-30, Math.min(40, y)) };
 }
+var coachPosApplied = { x: 0, y: 0 };   // v28.41: what applyCoachPos actually put on the
+                                        // --coach-shift-x/y variables after clamping (Settings shows this)
 function applyCoachPos(){
   var p = coachShiftClamp();
+  // v28.41: the coach row clips (overflow:hidden) and is only as tall as
+  // the painted alien + padding, so a shift that would push him out of
+  // his row — down over the board, up past its top, or off its side —
+  // is clamped to the row's real free space, measured live from the
+  // visible coach row. The mascot is painted with a transform, so his
+  // painted box is measured with the shift at 0 first; the room above /
+  // below / beside it is the clamp. When no coach row is on screen the
+  // saved values stand and the clamp re-runs when the view opens
+  // (showView calls applyCoachPos).
+  try {
+    var rows = document.querySelectorAll(".bot-coach, .pz-coach"), row = null;
+    for (var i = 0; i < rows.length; i++){
+      var rr0 = rows[i].getBoundingClientRect();
+      if (rr0.width > 0 && rr0.height > 0){ row = rows[i]; break; }
+    }
+    if (row){
+      var m = row.querySelector(".mascot");
+      if (m){
+        document.body.style.setProperty("--coach-shift-x", "0px");
+        document.body.style.setProperty("--coach-shift-y", "0px");
+        var rr = row.getBoundingClientRect(), mr = m.getBoundingClientRect();
+        if (rr.height > 0 && mr.height > 0){
+          var down = Math.max(0, rr.bottom - mr.bottom);
+          var up = Math.max(0, mr.top - rr.top);
+          var left = Math.max(0, mr.left - rr.left);
+          var right = Math.max(0, rr.right - mr.right);
+          p.y = Math.max(-up, Math.min(down, p.y));
+          p.x = Math.max(-left, Math.min(right, p.x));
+        }
+      }
+    }
+  } catch(e){}
   document.body.style.setProperty("--coach-shift-x", p.x + "px");
   document.body.style.setProperty("--coach-shift-y", p.y + "px");
+  coachPosApplied = p;
 }
 function syncCoachPosUI(){
-  var p = coachShiftClamp();
+  var p = coachPosApplied;   // v28.41: show the applied (clamped) shift, not the saved one
   var xr = $("coachShiftXRange"), xv = $("coachShiftXVal");
   var yr = $("coachShiftYRange"), yv = $("coachShiftYVal");
   if (xr && document.activeElement !== xr) xr.value = p.x;
@@ -17621,42 +18641,20 @@ function syncCoachPosUI(){
     saveSettings(); applyCoachPos(); syncCoachPosUI();
   });
 })();
-/* Board hold lock (Settings > Screen layout > Scroll the page from
-   the board): off (the default) means holding or dragging on a
-   board only moves pieces — the touch can never scroll the page or
-   shift the move list. The CSS in the branch-coachpos-boardlock
-   style block sets touch-action on the boards and their slots; the
-   non-passive touchmove guard below is the second lock, for any
-   overlay or wrapper inside the board area a theme may add. On
-   means the board scrolls the page like normal content again. */
-function syncBoardScrollUI(){
-  var t = $("setBoardScrollToggle");
-  if (t) t.setAttribute("aria-pressed", settings.boardScroll ? "true" : "false");
-}
+/* Board hold lock (v28.40): the Settings layout section is gone and the board ALWAYS scrolls the page now — dragging from
+   an empty square scrolls like normal content, dragging one of your
+   pieces still moves the piece. body always carries
+   board-scroll-on, so the touch-action lock in the
+   branch-coachpos-boardlock style block never engages; the
+   touchmove guard in guardBoardScrollTouch is the piece-drag guard
+   and it always runs now. */
 function applyBoardScroll(){
-  document.body.classList.toggle("board-scroll-on", !!settings.boardScroll);
-  syncBoardScrollUI();
+  document.body.classList.add("board-scroll-on");
 }
 (function bindBoardScroll(){
   applyBoardScroll();
-  var t = $("setBoardScrollToggle");
-  if (t) t.addEventListener("click", function(){
-    settings.boardScroll = !settings.boardScroll;
-    saveSettings();
-    applyBoardScroll();
-  });
-  function lockEl(elm){
-    if (!elm) return;
-    elm.addEventListener("touchmove", function(e){
-      if (!settings.boardScroll) e.preventDefault();
-    }, { passive: false });
-  }
-  lockEl(boardEl);
-  lockEl(botBoardEl);
-  if (boardEl && boardEl.parentElement) lockEl(boardEl.parentElement);
-  if (botBoardEl && botBoardEl.parentElement) lockEl(botBoardEl.parentElement);
 })();
-/* Focus mode (Settings > Screen layout > Focus mode): the switch
+/* Focus mode (v28.40): the Settings toggle is gone — the switch
    only arms it. Focus itself starts only when all three are true —
    the switch is on, the phone is sideways (landscape with a short
    screen, so a desktop or tablet lying flat never triggers it),
@@ -17669,11 +18667,9 @@ function applyBoardScroll(){
 var focusDismissed = false;
 function syncFocusModeUI(){
   var on = !!settings.focusMode;
-  var t = $("setFocusModeToggle");
-  if (t) t.setAttribute("aria-pressed", on ? "true" : "false");
-  /* The same switch also lives in the Play and Puzzle Options
-     sheets (that is where it was asked for) — keep all three in
-     step, with the On / Off state written on the sheet rows. */
+  /* The switch lives in the Play and Puzzle Options sheets (that is
+     where it was asked for) — keep both in step, with the On / Off
+     state written on the sheet rows. */
   ["optFocusMode", "optPzFocusMode"].forEach(function(id){
     var b = $(id);
     if (b){
@@ -17701,7 +18697,7 @@ function applyFocusMode(){
 }
 (function bindFocusMode(){
   applyFocusMode();
-  ["setFocusModeToggle", "optFocusMode", "optPzFocusMode"].forEach(function(id){
+  ["optFocusMode", "optPzFocusMode"].forEach(function(id){
     var t = $(id);
     if (t) t.addEventListener("click", toggleFocusMode);
   });
@@ -18104,37 +19100,6 @@ setHomeTab("puzzles");  // the Puzzles tab is the default tab, and it shows the 
     settings.pieceSpeed = b.getAttribute("data-piece-speed") || "normal";
     saveSettings(); applyPieceSpeed(); syncMoveUI();
   });
-  /* Screen layout picks: coach speech style + Play buttons style */
-  function syncLayoutUI(){
-    var cs = settings.coachStyle || "auto", ct = settings.controlsStyle || "auto";
-    Array.prototype.forEach.call(document.querySelectorAll("[data-coach-style]"), function(b){
-      b.setAttribute("aria-pressed", b.getAttribute("data-coach-style") === cs ? "true" : "false");
-    });
-    Array.prototype.forEach.call(document.querySelectorAll("[data-controls-style]"), function(b){
-      b.setAttribute("aria-pressed", b.getAttribute("data-controls-style") === ct ? "true" : "false");
-    });
-    var fl = el("foldLayoutCur");
-    if (fl) fl.textContent = (cs === "bubbles" ? "Bubbles" : cs === "box" ? "Text box" : "Theme speech") + " · " + (ct === "compact" ? "Compact buttons" : ct === "full" ? "Full buttons" : "Theme buttons");
-  }
-  document.addEventListener("click", function(e){
-    var t = e.target;
-    if (!t || !t.closest) return;
-    var b = t.closest("[data-coach-style]");
-    if (b){
-      settings.coachStyle = b.getAttribute("data-coach-style") || "auto";
-      saveSettings();
-      try { applyLayoutStyles(); } catch(e2){}
-      syncLayoutUI();
-      return;
-    }
-    var c = t.closest("[data-controls-style]");
-    if (c){
-      settings.controlsStyle = c.getAttribute("data-controls-style") || "auto";
-      saveSettings();
-      try { applyLayoutStyles(); } catch(e3){}
-      syncLayoutUI();
-    }
-  });
 
   /* Explainer picks (Settings > Coach): Classic / Dynamic / Human-like */
   function syncExplainerUI(){
@@ -18213,7 +19178,6 @@ setHomeTab("puzzles");  // the Puzzles tab is the default tab, and it shows the 
     if (ov && ov.parentNode !== document.body) document.body.appendChild(ov);
   });
   try { applyLayoutStyles(); } catch(e){}
-  syncLayoutUI();
 
   /* ================= board rescue: a board can never stay dead =================
      Two extra safety nets on top of the guards above, after a report
@@ -18316,6 +19280,10 @@ setHomeTab("puzzles");  // the Puzzles tab is the default tab, and it shows the 
      No load-listener shortcut: the minimum display IS the point. */
   var SPLASH_MIN_MS = 1500;
   setTimeout(hideSplash, SPLASH_MIN_MS);
+  // v28.42 OAuth: read a ?code= callback from a Lichess sign-in as soon as the page boots — before anything else can lose it (the SW must not eat the query string; the callback is stripped from the URL once exchanged)
+  try { lichessHandleOAuthCallback(); } catch(e){}
+  // v28.42: resume an ongoing Lichess game after a reload (token must be connected first)
+  setTimeout(lichessBoot, 2500);
   // Install nudge — first open only, and only as a real install prompt
   // (or the manual Add-to-Home-Screen tip where the browser gives none).
   var deferredInstall = null;
