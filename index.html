@@ -4764,6 +4764,68 @@ body.ps-open[data-view="bot"] .tabbar,body.ps-open[data-view="play"] .tabbar{dis
    anyway (the sheet covers them), so hide the row — it returns on close. */
 body.ps-open .bot-controls{display:none}
 </style>
+
+<style id="v28-48">
+/* ===== v28.48 — five phone-reported fixes. Token-driven (no hard-coded
+   hex) so Default / Bamboo / Green Wind inherit it.
+   (1) Setup sheet close button: one X, visible in both states. While
+   collapsed the sheet is overflow:visible, so the X floats just above
+   its top-right corner, clear of the king tiles; with the drawer open
+   it sits inside the sheet's top-right corner, clear of the Mode label.
+   (2) Opponents view: same show/hide pattern as the Save view. Rows
+   reuse the card tokens; the Challenge action uses the accent token. */
+#playSetupOverlay .play-setup-sheet{position:relative}
+#psSheetClose{position:absolute;right:10px;top:-18px;width:32px;height:32px;border-radius:50%;background:var(--surface);border:1px solid var(--line-strong);box-shadow:0 2px 8px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:5;padding:0;color:var(--ink-soft)}
+#psSheetClose svg{width:16px;height:16px}
+#playSetupOverlay .play-setup-sheet.ps-collapsed{overflow:visible}
+#playSetupOverlay.ps-drawer-open #psSheetClose{top:10px}
+.js-opp{display:none;max-width:860px;margin:0 auto}
+body[data-view="opp"] .js-opp{display:block}
+body[data-view="opp"] .js-home,body[data-view="opp"] .js-play,body[data-view="opp"] .js-pack,body[data-view="opp"] .js-open{display:none !important}
+.opp-row{display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--line-strong);border-radius:14px;padding:11px 13px;margin-bottom:8px}
+.opp-row .nm{font-size:15px;font-weight:800;line-height:1.2}
+.opp-row .sub{font-size:12px;color:var(--ink-soft);margin-top:2px}
+.opp-row .opp-main{flex:1;min-width:0;text-align:left;background:none;border:none;color:var(--ink);padding:0;display:block}
+.opp-chal{flex:none;background:var(--accent);color:var(--on-accent);border:none;border-radius:10px;font-weight:800;font-size:13px;padding:9px 12px;cursor:pointer}
+.opp-empty{font-size:13px;color:var(--ink-soft);padding:4px 2px 8px;line-height:1.5}
+.opp-status{font-size:13px;color:var(--ink-soft);margin:8px 2px 0;min-height:18px}
+</style>
+
+<style id="v28-49">
+/* ===== v28.49 — Game Review detail view; hidden owner unlock box ===== */
+/* Owner unlock: an unlabelled empty box at the bottom of the Lichess fold.
+   Deliberately plain — no label, no placeholder, no hint text anywhere. */
+.owner-unlock{display:flex;gap:8px;padding:0 14px 14px}
+.owner-unlock input{flex:1;min-width:0;background:transparent;border:1px solid var(--line);border-radius:8px;padding:8px 10px;color:var(--ink);font-size:14px;outline:none}
+.owner-unlock button{flex:none;width:38px;background:transparent;border:1px solid var(--line);border-radius:8px;color:var(--ink-soft);font-size:16px;line-height:1;cursor:pointer}
+/* v28.49 re-verification catch: the v28.48 setup X was half-clipped. v28.48
+   added `#playSetupOverlay .play-setup-sheet.ps-collapsed{overflow:visible}`
+   but the base sheet rule carries `overflow:hidden!important`, so the X
+   (top:-18px) was cut in half. This !important override, scoped to the
+   collapsed sheet only, lets the full 32px circle show; the drawer-open
+   sheet keeps overflow:hidden (ps-collapsed is removed when it opens). */
+#playSetupOverlay .play-setup-sheet.ps-collapsed{overflow:visible !important}
+</style>
+
+<style id="v28-50">
+/* ===== v28.50 — Blitz time controls for Coach + Stockfish ===== */
+/* Blitz needs no new CSS: the bot time-control row already scrolls
+   horizontally (.ps-tc-row) and the pills reuse its button styles, so the
+   four new presets (1+0 / 3+0 / 3+2 / 5+0) just slot in. The Blitz bot
+   think cap lives in JS (coachMoveDelayMs + sfBotSearchDepth/LimitMs). */
+</style>
+
+<style id="v28-51">
+/* ===== v28.51 — per-category ratings in the Stats view ===== */
+/* One row per category (Rapid / Blitz / Bullet): name, the real rating
+   (or —), then games played in that category and the last change.
+   Token-driven only — no hard-coded colours, so every theme inherits it. */
+.v28-rating-row{display:flex;align-items:baseline;gap:10px;padding:10px 4px;border-bottom:1px solid var(--line)}
+.v28-rating-row:last-child{border-bottom:none}
+.v28-rating-row .nm{flex:1;font-weight:700}
+.v28-rating-row b{font-size:18px}
+.v28-rating-row .meta{color:var(--ink-soft);font-size:13px}
+</style>
 </head>
 <body data-view="home">
   <div id="splashOverlay" aria-hidden="true">
@@ -4809,11 +4871,11 @@ body.ps-open .bot-controls{display:none}
       <div class="v28-sec-head"><h3>Ratings</h3><button class="v28-viewall" id="v28RatingsAll" type="button">View All ›</button></div>
       <div class="v28-ratings" aria-label="Your ratings">
         <div class="v28-rate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg><b id="v28Rapid">1200</b><span>Rapid</span></div>
-        <div class="v28-rate"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="7"/></svg><b>&mdash;</b><span>Bullet</span></div>
-        <div class="v28-rate"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z"/></svg><b>&mdash;</b><span>Blitz</span></div>
+        <div class="v28-rate"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="7"/></svg><b id="v28Bullet">&mdash;</b><span>Bullet</span></div>
+        <div class="v28-rate"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z"/></svg><b id="v28Blitz">&mdash;</b><span>Blitz</span></div>
       </div>
       <div class="v28-chal">
-        <div class="v28-sec-head"><h3>Game Review</h3><span class="v28-count" id="v28ChalCount"></span></div>
+        <div class="v28-sec-head"><h3>Game Review</h3><button class="v28-viewall" id="v28ChalMore" type="button">View more ›</button></div>
         <div id="v28ChalList"></div>
       </div>
     </div>
@@ -4849,6 +4911,8 @@ body.ps-open .bot-controls{display:none}
       <div class="stat"><span class="st-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 20v-6"/><path d="M11 20V6"/><path d="M17 20v-9"/><path d="M3 20h18"/></svg></span><b id="statStreak">0</b><span>Current Streak</span></div>
       <div class="stat"><span class="st-ic gold"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg></span><b id="statAcc">—</b><span>Best Accuracy</span></div>
     </div>
+    <div class="set-sec">Ratings</div>
+    <div id="statsRatings"></div>
     <div class="err-head"><h3>Blunders &amp; Mistakes</h3><span class="err-total" id="errTotal" hidden>0</span></div>
     <div id="errBox"></div>
     <div id="statsNotesWrap" hidden>
@@ -4871,6 +4935,31 @@ body.ps-open .bot-controls{display:none}
     <div id="likedPuzzles"></div>
     <div class="set-sec" id="matchesHead">Matches</div>
     <div id="matchesBox"></div>
+  </section>
+
+  <section class="js-opp" aria-labelledby="oppH">
+    <div class="set-head">
+      <button class="round-btn" id="oppBackBtn" type="button" aria-label="Back to home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button>
+      <h2 id="oppH">Game Review</h2>
+      <span style="width:42px;flex:none"></span>
+    </div>
+    <div class="stats-card home-stats" aria-label="Your session">
+      <div class="stat"><span class="st-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><b id="oppStatSolved">0</b><span>Puzzles Solved</span></div>
+      <div class="stat"><span class="st-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 20v-6"/><path d="M11 20V6"/><path d="M17 20v-9"/><path d="M3 20h18"/></svg></span><b id="oppStatStreak">0</b><span>Current Streak</span></div>
+      <div class="stat"><span class="st-ic gold"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg></span><b id="oppStatAcc">—</b><span>Best Accuracy</span></div>
+    </div>
+    <div class="set-sec">Blunders &amp; Mistakes</div>
+    <div id="oppErrBox"></div>
+    <div id="oppNotesWrap" hidden>
+      <div class="set-sec">Notes</div>
+      <div id="oppNotes"></div>
+    </div>
+    <div class="set-sec">Games</div>
+    <div id="oppGamesList"></div>
+    <div class="set-sec">Opponents</div>
+    <p class="opp-empty" id="oppEmpty" hidden>No past opponents yet — finish a game and save it, and the people you played will show up here.</p>
+    <div id="oppList"></div>
+    <div class="opp-status" id="oppStatus" aria-live="polite"></div>
   </section>
 
 
@@ -5111,6 +5200,7 @@ body.ps-open .bot-controls{display:none}
 
   <div class="play-setup-overlay" id="playSetupOverlay" hidden role="dialog" aria-modal="true" aria-label="Play setup">
     <div class="play-setup-sheet ps-dock ps-collapsed">
+      <button type="button" id="psSheetClose" aria-label="Close setup"><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16"/></svg></button>
       <div class="ps-drawer" id="psOptionsDrawer" hidden>
       <div class="bot-modes">
         <div class="ps-label">Mode</div>
@@ -5139,6 +5229,10 @@ body.ps-open .bot-controls{display:none}
           <button type="button" data-time-control="15+10" aria-pressed="false">15+10</button>
           <button type="button" data-time-control="10+5" aria-pressed="false">10+5</button>
           <button type="button" data-time-control="30+0" aria-pressed="false">30+0</button>
+          <button type="button" data-time-control="1+0" aria-pressed="false">1+0</button>
+          <button type="button" data-time-control="3+0" aria-pressed="false">3+0</button>
+          <button type="button" data-time-control="3+2" aria-pressed="false">3+2</button>
+          <button type="button" data-time-control="5+0" aria-pressed="false">5+0</button>
           <button type="button" data-time-control="none" aria-pressed="false">No clock</button>
         </div>
         <div class="ps-label" id="botHintsLabel">Hints</div>
@@ -5324,6 +5418,7 @@ body.ps-open .bot-controls{display:none}
       <button class="set-fold-head" type="button" data-fold-head aria-expanded="false"><span class="fh-nm">Lichess</span><span class="fh-cur" id="foldLichessCur">Not connected</span><span class="fh-chev" aria-hidden="true">›</span></button>
       <div class="set-fold-body">
         <div id="lichessCard"></div>
+        <div class="owner-unlock"><input type="text" id="ownerUnlockInput" autocomplete="off" autocapitalize="off" spellcheck="false"><button type="button" id="ownerUnlockBtn">✓</button></div>
       </div>
     </div>
 
@@ -5572,29 +5667,6 @@ body.ps-open .bot-controls{display:none}
         </div>
     </div>
 
-    <div class="set-sec">App</div>
-    <div class="set-group">
-    <div class="set-fold" data-fold="backup">
-          <button class="set-fold-head" type="button" data-fold-head aria-expanded="false"><span class="fh-nm">Backup</span><span class="fh-cur">Download or load</span><span class="fh-chev" aria-hidden="true">›</span></button>
-          <div class="set-fold-body">
-        <div class="set-card">
-          <button class="set-opt" type="button" id="backupDownloadBtn"><span class="main"><span class="nm">Download backup</span><span class="sub">Save one file with everything Chaturanga keeps on this device — settings, solved puzzles and pack progress, saved games, and your blunder &amp; mistake list.</span></span></button>
-          <button class="set-opt" type="button" id="backupLoadBtn" style="border-bottom:none"><span class="main"><span class="nm">Load backup</span><span class="sub">Pick a backup file you downloaded before. It replaces what is saved on this device now, and the page reloads with that data back in place.</span></span></button>
-          <input type="file" id="backupFileInput" accept=".json,application/json" hidden>
-          <div class="set-hint" id="backupStatus" style="padding:8px 0 0">Your data lives only on this device — a backup file is the way to keep it safe or move it to another phone.</div>
-        </div>
-          </div>
-        </div>
-
-    <div class="set-fold" data-fold="restart">
-          <button class="set-fold-head" type="button" data-fold-head aria-expanded="false"><span class="fh-nm">Restart</span><span class="fh-cur">Board stuck? Restart the app</span><span class="fh-chev" aria-hidden="true">›</span></button>
-          <div class="set-fold-body">
-        <div class="set-card">
-          <button class="set-opt" type="button" id="restartAppBtn" style="border-bottom:none"><span class="main"><span class="nm">Restart app</span><span class="sub">If the board ever freezes or stops answering — it can happen after opening lots of themes, puzzles and screens during one game — tap this. The app reloads fresh and the board works again. Nothing is erased: your progress, solved puzzles, saved games, stats and settings all stay exactly as they are.</span></span></button>
-        </div>
-          </div>
-        </div>
-    </div>
 
     <button class="auth-logout" id="acctLogoutBtn" type="button" hidden>Log Out</button>
 
@@ -8292,7 +8364,9 @@ function lichessReadNdjson(resp, onLine){
   }
   return resp.text().then(function(t){ t.split("\n").forEach(function(line){ if (line.trim()) lichessHandleNdjsonLine(line, onLine); }); });
 }
-function lichessLock(){ return !!(lichessGame && !lichessGame.over); }
+var ownerUnlock = false;   // v28.49: session-only owner unlock — set by the unlabelled box at the bottom of the Lichess settings fold. Never persisted, never synced, never logged. While set, the Fair Play UI lock opens (hints, coach, eval bar, arrows, Undo, mid-game Review) for testing the next features; the live-game integrity guards keep using lichessLiveGame() so no local bot move can ever land on a Lichess board.
+function lichessLiveGame(){ return !!(lichessGame && !lichessGame.over); }
+function lichessLock(){ return lichessLiveGame() && !ownerUnlock; }
 function applyFairPlayLock(){
   var locked = lichessLock();
   document.body.classList.toggle("lichess-locked", locked);
@@ -8522,7 +8596,7 @@ function lichessRematch(){
 function lichessOnGameStart(g){
   if (!g || !g.gameId) return;
   lichessStopSeek(); lichessStopChallenge();
-  lichessGame = { gameId: g.gameId, fullId: g.fullId || g.gameId, myColor: g.color || "w", opponent: g.opponent || {}, speed: g.speed || "", rated: !!g.rated, variant: g.variant || "standard", over: false, clockW: 0, clockB: 0, clockInc: 0, clockReady: false, lastStatus: "started", lastWinner: null, drawOfferedByMe: false, drawOfferedByOpp: false, streamTries: 0, boardReady: false };
+  lichessGame = { gameId: g.gameId, fullId: g.fullId || g.gameId, myColor: g.color || "w", opponent: g.opponent || {}, speed: g.speed || "", rated: !!g.rated, variant: g.variant || "standard", over: false, clockW: 0, clockB: 0, clockInc: 0, clockReady: false, lastStatus: "started", lastWinner: null, drawOfferedByMe: false, drawOfferedByOpp: false, myDrawSeen: false, drawOfferedAtPly: -1, tc: (typeof lichessLastAction !== "undefined" && lichessLastAction && lichessLastAction.tc) || settings.lichessTc || "", streamTries: 0, boardReady: false };
   lichessSetStatus("");
   renderLichessPanel();
   lichessOpenGameStream(g.gameId);
@@ -8557,7 +8631,7 @@ function lichessOnGameLine(obj){
 }
 function lichessApplyGameFull(full){
   if (!lichessGame || lichessGame.gameId !== full.id){
-    lichessGame = { gameId: full.id, fullId: full.id, myColor: "w", opponent: {}, speed: full.speed || "", rated: !!full.rated, variant: full.variant || "standard", over: false, clockW: 0, clockB: 0, clockInc: 0, clockReady: false, lastStatus: "started", lastWinner: null, drawOfferedByMe: false, drawOfferedByOpp: false, streamTries: 0, boardReady: false };
+    lichessGame = { gameId: full.id, fullId: full.id, myColor: "w", opponent: {}, speed: full.speed || "", rated: !!full.rated, variant: full.variant || "standard", over: false, clockW: 0, clockB: 0, clockInc: 0, clockReady: false, lastStatus: "started", lastWinner: null, drawOfferedByMe: false, drawOfferedByOpp: false, myDrawSeen: false, drawOfferedAtPly: -1, tc: (lichessLastAction && lichessLastAction.tc) || settings.lichessTc || "", streamTries: 0, boardReady: false };
   }
   var g = lichessGame;
   g.speed = full.speed || g.speed; g.rated = !!full.rated; g.variant = full.variant || g.variant;
@@ -8628,6 +8702,18 @@ function lichessApplyGameState(st){
   botClockRender();
   renderBotInfo();
   g.drawOfferedByOpp = (g.myColor === "w") ? !!st.bdraw : !!st.wdraw;
+  /* v28.48: the stream carries MY draw flag too. When it clears while
+     the game is still going, the opponent declined — the old code only
+     ever cleared the offer on a POST failure, so the button stuck on
+     "waiting…" forever. A draw end is handled by the terminal branch
+     below, never here. */
+  var myDrawFlag = (g.myColor === "w") ? !!st.wdraw : !!st.bdraw;
+  if (myDrawFlag) g.myDrawSeen = true;
+  else if (g.drawOfferedByMe && LICHESS_TERMINAL.indexOf(st.status || "") < 0 && (g.myDrawSeen || botUcis.length > g.drawOfferedAtPly)){
+    g.drawOfferedByMe = false; g.myDrawSeen = false; g.drawOfferedAtPly = -1;
+    botSay("Opponent declined the draw.");
+    lichessSyncDrawUI();
+  }
   lichessSyncDrawUI();
   if (!botOver){
     if (botState.turn === g.myColor) botSetTurn("Your move.");
@@ -8667,6 +8753,7 @@ function lichessEndGame(status, winner){
   buzz(40);
   try { runEnginePanel("bot"); } catch(e){}
   showBotResult(title, sub);
+  try { saveLichessGame(); } catch(e){}   // v28.48: an online game auto-saves into Game Review the moment it ends
 }
 /* v28.47 Bug 2: the 10s abort was too tight for slow phone internet, and a
    failed POST blindly rolled the move back — even when the POST had already
@@ -8821,8 +8908,12 @@ function lichessResign(){
 function lichessOfferDraw(){
   if (!lichessGame || lichessGame.over) return;
   lichessGame.drawOfferedByMe = true;
+  lichessGame.drawOfferedAtPly = botUcis.length;   // v28.48: remember the ply the offer went out at — a later flag-clear reads as a decline
+  /* myDrawSeen stays false until the stream itself shows my flag set —
+     setting it here would read the very next gameState (arriving before
+     the POST lands) as an instant decline. */
   lichessSyncDrawUI();
-  lichessApiPost("/board/game/" + encodeURIComponent(lichessGame.gameId) + "/draw/yes").catch(function(){ if (lichessGame) lichessGame.drawOfferedByMe = false; lichessSyncDrawUI(); });
+  lichessApiPost("/board/game/" + encodeURIComponent(lichessGame.gameId) + "/draw/yes").catch(function(){ if (lichessGame){ lichessGame.drawOfferedByMe = false; lichessGame.myDrawSeen = false; lichessGame.drawOfferedAtPly = -1; } lichessSyncDrawUI(); });
 }
 function lichessAnswerDraw(accept){
   if (!lichessGame || lichessGame.over) return;
@@ -8857,7 +8948,7 @@ function lichessBoot(){
     var games = (data && data.nowPlaying) || [];
     if (!games.length) return;
     var g = games[0];
-    lichessGame = { gameId: g.gameId, fullId: g.fullId || g.gameId, myColor: g.color || "w", opponent: g.opponent || {}, speed: g.speed || "", rated: !!g.rated, variant: "standard", over: false, clockW: 0, clockB: 0, clockInc: 0, clockReady: false, lastStatus: "started", lastWinner: null, drawOfferedByMe: false, drawOfferedByOpp: false, streamTries: 0, boardReady: false };
+    lichessGame = { gameId: g.gameId, fullId: g.fullId || g.gameId, myColor: g.color || "w", opponent: g.opponent || {}, speed: g.speed || "", rated: !!g.rated, variant: "standard", over: false, clockW: 0, clockB: 0, clockInc: 0, clockReady: false, lastStatus: "started", lastWinner: null, drawOfferedByMe: false, drawOfferedByOpp: false, myDrawSeen: false, drawOfferedAtPly: -1, tc: (typeof lichessLastAction !== "undefined" && lichessLastAction && lichessLastAction.tc) || settings.lichessTc || "", streamTries: 0, boardReady: false };
     lichessOpenEventStream().catch(function(){});
     lichessOpenGameStream(g.gameId);
   }).catch(function(err){
@@ -8898,8 +8989,25 @@ Array.prototype.forEach.call(document.querySelectorAll("[data-lichess-rated]"), 
   var od = $("optLichessDraw");
   if (od) od.addEventListener("click", function(){ lichessOfferDraw(); });
 })();
+/* v28.49: hidden owner unlock — an unlabelled empty box at the bottom of
+   the Lichess settings fold. Typing the owner code and confirming sets a
+   SESSION-ONLY in-memory flag: the Fair Play UI lock opens (hints, coach,
+   eval bar, arrows, Undo, mid-game Review) for testing the next features.
+   Nothing is persisted, synced or logged; a wrong code does nothing. */
+function ownerUnlockTry(){
+  var inp = $("ownerUnlockInput"); if (!inp) return;
+  var v = (inp.value || "").replace(/\s+/g, "");
+  inp.value = "";
+  if (v === "565656"){ ownerUnlock = true; try { applyFairPlayLock(); } catch(e){} }
+}
+(function(){
+  var inp = $("ownerUnlockInput");
+  if (inp) inp.addEventListener("keydown", function(e){ if (e.key === "Enter"){ e.preventDefault(); ownerUnlockTry(); } });
+  var btn = $("ownerUnlockBtn");
+  if (btn) btn.addEventListener("click", function(){ ownerUnlockTry(); });
+})();
 /* ================= end v28.42 ================= */
-var settings = { board:"green", sound:true, volume:"normal", moveVolume:70, musicOn:true, trackVolume:50, musicInGame:false, leavesOn:true, trackDelay:0, lichessTc:"10+0", lichessRated:true, slimV2837:true, pieces:"modern", character:"alien", moveSound:"chesscom", soundStyle:"chesscom", moveSoundAll:null, soundStyleWins:true, themeSounds:{}, boardFx:{}, playMode:"coach", sfLevel:"hard", botSide:"w", botElo:1000, timeControl:"10+0", userRating:1200, sfOn:true, autoHint:true, showEngine:false, showMarks:true, showArrows:true, pieceSpeed:"normal", moveFx:"theme", boardStyle:"theme", boardTexture:"keep", explainer:"classic", coachDelayMs:1000, piecesV2:true, piecesV3:true, piecesV4:true, piecesV289:true, soundV5:true, grassV6:true, soundV7:true, soundV8:true, miamiV28:true, forestV28:true, ogV283:true, themeDefaultV2815:true, coachDefaultV2816:true, alienDefaultV2820:true, engineDefaultV2820:true, coachDelayV2823:true, coachSizeDefaultV2827:true, ultraThemeV2829:true, slimV2832:true, helmet:false, coachSize:115, coachShiftX:0, coachShiftY:40, coachFreeSize:true, focusMode:false };
+var settings = { board:"green", sound:true, volume:"normal", moveVolume:70, musicOn:true, trackVolume:50, musicInGame:false, leavesOn:true, trackDelay:0, lichessTc:"10+0", lichessRated:true, slimV2837:true, pieces:"modern", character:"alien", moveSound:"chesscom", soundStyle:"chesscom", moveSoundAll:null, soundStyleWins:true, themeSounds:{}, boardFx:{}, playMode:"coach", sfLevel:"hard", botSide:"w", botElo:1000, timeControl:"10+0", userRating:1200, ratings:{rapid:null,blitz:null,bullet:null}, ratingStats:{rapid:{games:0,last:null},blitz:{games:0,last:null},bullet:{games:0,last:null}}, sfOn:true, autoHint:true, showEngine:false, showMarks:true, showArrows:true, pieceSpeed:"normal", moveFx:"theme", boardStyle:"theme", boardTexture:"keep", explainer:"classic", coachDelayMs:1000, piecesV2:true, piecesV3:true, piecesV4:true, piecesV289:true, soundV5:true, grassV6:true, soundV7:true, soundV8:true, miamiV28:true, forestV28:true, ogV283:true, themeDefaultV2815:true, coachDefaultV2816:true, alienDefaultV2820:true, engineDefaultV2820:true, coachDelayV2823:true, coachSizeDefaultV2827:true, ultraThemeV2829:true, slimV2832:true, helmet:false, coachSize:115, coachShiftX:0, coachShiftY:40, coachFreeSize:true, focusMode:false };
 try {
   var savedSettings = JSON.parse(localStorage.getItem("chessrank-settings") || "null");
   if (savedSettings){
@@ -9091,9 +9199,32 @@ try {
     if (["easy","medium","hard"].indexOf(savedSettings.sfLevel) >= 0) settings.sfLevel = savedSettings.sfLevel;
     if (savedSettings.botSide === "b" || savedSettings.botSide === "r") settings.botSide = savedSettings.botSide;
     if (typeof savedSettings.botElo === "number" && isFinite(savedSettings.botElo)) settings.botElo = Math.max(800, Math.min(3000, Math.round(savedSettings.botElo)));
-    if (["none","10+0","15+10","10+5","30+0"].indexOf(savedSettings.timeControl) >= 0) settings.timeControl = savedSettings.timeControl;
+    if (["none","10+0","15+10","10+5","30+0","1+0","3+0","3+2","5+0"].indexOf(savedSettings.timeControl) >= 0) settings.timeControl = savedSettings.timeControl;
     else if (savedSettings.timeControl === "10" || savedSettings.timeControl === "5") settings.timeControl = "10+0";   // v28.43: the old 5/10 min picks map to the new 10+0 pill (v28.42 was preview-only, so almost nobody has one)
-    if (typeof savedSettings.userRating === "number" && isFinite(savedSettings.userRating)) settings.userRating = Math.max(400, Math.min(3000, Math.round(savedSettings.userRating)));
+    /* v28.51: per-category ratings. A saved ratings object wins; otherwise
+       the old single userRating migrates into Rapid (that is what the Home
+       card always called it) and Blitz/Bullet start unplayed. A saved
+       ratingStats object restores the per-category game counts. */
+    if (savedSettings.ratings && typeof savedSettings.ratings === "object"){
+      ["rapid","blitz","bullet"].forEach(function(c){
+        var v = savedSettings.ratings[c];
+        if (typeof v === "number" && isFinite(v)) settings.ratings[c] = Math.max(400, Math.min(3000, Math.round(v)));
+        else if (v === null) settings.ratings[c] = null;
+      });
+      if (typeof settings.ratings.rapid === "number") settings.userRating = settings.ratings.rapid;
+    } else if (typeof savedSettings.userRating === "number" && isFinite(savedSettings.userRating)){
+      settings.ratings.rapid = Math.max(400, Math.min(3000, Math.round(savedSettings.userRating)));
+      settings.userRating = settings.ratings.rapid;
+    }
+    if (savedSettings.ratingStats && typeof savedSettings.ratingStats === "object"){
+      ["rapid","blitz","bullet"].forEach(function(c){
+        var m = savedSettings.ratingStats[c];
+        if (m && typeof m === "object"){
+          if (typeof m.games === "number" && isFinite(m.games)) settings.ratingStats[c].games = Math.max(0, Math.round(m.games));
+          if (typeof m.last === "number" && isFinite(m.last)) settings.ratingStats[c].last = Math.round(m.last);
+        }
+      });
+    }
     if (typeof savedSettings.sfOn === "boolean") settings.sfOn = savedSettings.sfOn;
     if (typeof savedSettings.helmet === "boolean") settings.helmet = savedSettings.helmet;
     if (typeof savedSettings.coachSize === "number" && isFinite(savedSettings.coachSize)) settings.coachSize = Math.max(60, Math.min(160, Math.round(savedSettings.coachSize)));
@@ -9996,17 +10127,23 @@ function setHomeTab(t){
   /* v28.8: no forced scroll-to-top when switching Puzzles/Opening —
      the tab switch keeps the user's scroll position. */
 }
-/* v28.1: Chess.com-like home — Rapid is the saved bot rating
-   (Bullet / Blitz are honestly "—" until those modes exist); the
-   Challenges list is the user's real saved games, newest first —
-   tap one to replay it. */
+/* v28.1: Chess.com-like home — per-category ratings (v28.51): Rapid and
+   Blitz each move only on rated bot games in their own category, Bullet is
+   honestly "—" until bullet time controls exist, and a category with no
+   rated game yet is "—" — never a made-up number. The Challenges list is
+   the user's real saved games, newest first — tap one to replay it. */
 function renderV28Home(){
   var r = $("v28Rapid");
-  if (r) r.textContent = (typeof settings.userRating === "number" ? settings.userRating : 1200);
-  var list = $("v28ChalList"), cnt = $("v28ChalCount");
+  if (r) r.textContent = ratingText("rapid");
+  var bz = $("v28Blitz");
+  if (bz) bz.textContent = ratingText("blitz");
+  var bu = $("v28Bullet");
+  if (bu) bu.textContent = ratingText("bullet");
+  var list = $("v28ChalList");
   if (!list) return;
   var games = (typeof savedStore !== "undefined" && savedStore.games) ? savedStore.games.slice() : []; /* v28.30-3: no cap — savedStore.games is already newest-first (unshift on save), so every saved game renders; the list itself scrolls inside the card. */
-  if (cnt) cnt.textContent = games.length ? games.length + (games.length === 1 ? " game" : " games") : "";
+  var moreBtn = $("v28ChalMore");
+  if (moreBtn) moreBtn.hidden = !games.length;   // v28.48: no past players, no View more
   if (!games.length){
     list.innerHTML = '<div class="v28-chal-empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l5-5 4 4 6-7"/><path d="M3 21h18"/></svg><p>No challenges yet — finish a game and save it, and it will show up here.</p><button type="button" class="v28-chal-play" id="v28ChalPlay">Play a game</button></div>';
     var cpb = list.querySelector("#v28ChalPlay");
@@ -10020,7 +10157,7 @@ function renderV28Home(){
     var nm = document.createElement("span"); nm.className = "nm";
     nm.textContent = "vs " + (rec.coachName || "Coach");
     var sub = document.createElement("span"); sub.className = "sub";
-    try { sub.textContent = savedResultText(rec.result) + " · " + savedDateText(rec.dateISO); }
+    try { sub.textContent = savedResultText(rec.result, rec.lichess ? rec.coachName : null) + " · " + savedDateText(rec.dateISO); }
     catch(e){ sub.textContent = savedDateText(rec.dateISO); }
     var wrap = document.createElement("span");
     wrap.appendChild(nm); wrap.appendChild(sub);
@@ -10029,6 +10166,123 @@ function renderV28Home(){
     b.addEventListener("click", function(){ try { openSavedGame(rec); } catch(e){ showView("save"); } });
     list.appendChild(b);
   });
+}
+/* v28.48: Opponents — every distinct past opponent from the saved games
+   (bot coaches AND Lichess humans), newest first, with a Challenge again
+   action per row. savedStore.games is already newest-first, so the
+   first record seen for an opponent IS the newest game. */
+function deriveOpponents(){
+  var games = (typeof savedStore !== "undefined" && savedStore.games) ? savedStore.games : [];
+  var byKey = {}, list = [];
+  games.forEach(function(rec){
+    var key = rec.lichess ? ("lichess:" + (rec.oppUsername || rec.coachName || "?")) : ("coach:" + (rec.coachId || rec.coachName || "?"));
+    var o = byKey[key];
+    if (!o){
+      o = { key: key, lichess: !!rec.lichess, name: rec.coachName || "Opponent", username: rec.oppUsername || null, coachId: rec.coachId || null, rating: (typeof rec.oppRating === "number") ? rec.oppRating : null, games: 0, lastResult: rec.result || "*", lastDateISO: rec.dateISO || "" };
+      byKey[key] = o; list.push(o);
+    }
+    o.games++;
+  });
+  return list;
+}
+function renderOpponents(){
+  var list = $("oppList"), empty = $("oppEmpty");
+  if (!list) return;
+  var opps = deriveOpponents();
+  if (empty) empty.hidden = opps.length > 0;
+  list.innerHTML = "";
+  opps.forEach(function(o){
+    var row = document.createElement("div");
+    row.className = "opp-row";
+    var main = document.createElement("button");
+    main.type = "button"; main.className = "opp-main";
+    var nm = document.createElement("div"); nm.className = "nm";
+    nm.textContent = o.name + (o.rating ? " (" + o.rating + ")" : "");
+    var sub = document.createElement("div"); sub.className = "sub";
+    try { sub.textContent = o.games + (o.games === 1 ? " game" : " games") + " · Last: " + savedResultText(o.lastResult, o.lichess ? o.name : null) + (o.lastDateISO ? " · " + savedDateText(o.lastDateISO) : ""); }
+    catch(e){ sub.textContent = o.games + (o.games === 1 ? " game" : " games"); }
+    main.appendChild(nm); main.appendChild(sub);
+    main.addEventListener("click", function(){ try { challengeOpponent(o); } catch(e){} });
+    var chal = document.createElement("button");
+    chal.type = "button"; chal.className = "opp-chal"; chal.textContent = "Challenge";
+    chal.addEventListener("click", function(){ try { challengeOpponent(o); } catch(e){} });
+    row.appendChild(main); row.appendChild(chal);
+    list.appendChild(row);
+  });
+  var st = $("oppStatus"); if (st) st.textContent = "";
+}
+/* v28.49: View more is the full Game Review detail — the Stats content
+   first (streak, blunders, notes, games), then Opponents as a section.
+   v28.48 made it Opponents-only; the stats are back, reading the same
+   data the Stats/Save screens read (stats, errStore, savedStore). */
+function renderOppNotes(){
+  var wrap = $("oppNotesWrap"), box = $("oppNotes");
+  if (!wrap || !box) return;
+  var items = [];
+  savedStore.games.forEach(function(g){ if (g.note) items.push({ nm: "You vs " + (g.coachName || "Coach"), nt: g.note, wh: savedDateText(g.dateISO) + " · saved game" }); });
+  savedStore.puzzles.forEach(function(p){ if (p.note){ items.push({ nm: p.titleText || themeLabel(primaryTheme(p.themes || [])), nt: p.note, wh: savedDateText(p.dateISO) + " · saved in " + savedPuzzleFolder(p) }); } });
+  wrap.hidden = !items.length;
+  if (!items.length){ box.innerHTML = ""; return; }
+  box.innerHTML = items.map(function(it){
+    return '<div class="stats-note-item"><div class="nm">' + escHtml(it.nm) + '</div><div class="nt">' + escHtml(it.nt) + '</div><div class="wh">' + escHtml(it.wh) + '</div></div>';
+  }).join("");
+}
+function renderOppGames(){
+  var list = $("oppGamesList");
+  if (!list) return;
+  var games = (typeof savedStore !== "undefined" && savedStore.games) ? savedStore.games.slice() : [];
+  if (!games.length){
+    list.innerHTML = '<p class="stats-note" style="margin-top:0">No games saved yet — finish a game and save it, and it will show up here.</p>';
+    return;
+  }
+  list.innerHTML = "";
+  games.forEach(function(rec){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "v28-chal-row";
+    var nm = document.createElement("span"); nm.className = "nm";
+    nm.textContent = "vs " + (rec.coachName || "Coach");
+    var sub = document.createElement("span"); sub.className = "sub";
+    try { sub.textContent = savedResultText(rec.result, rec.lichess ? rec.coachName : null) + " · " + savedDateText(rec.dateISO); }
+    catch(e){ sub.textContent = savedDateText(rec.dateISO); }
+    var wrap = document.createElement("span"); wrap.appendChild(nm); wrap.appendChild(sub);
+    var ch = document.createElement("span"); ch.className = "chev"; ch.textContent = "›";
+    b.appendChild(wrap); b.appendChild(ch);
+    b.addEventListener("click", function(){ try { openSavedGame(rec); } catch(e){ showView("save"); } });
+    list.appendChild(b);
+  });
+}
+function renderOppDetail(){
+  var s = (typeof stats !== "undefined" && stats) ? stats : { solved: 0, streak: 0, attempts: 0, firstTry: 0 };
+  var so = $("oppStatSolved"); if (so) so.textContent = s.solved;
+  var st = $("oppStatStreak"); if (st) st.textContent = s.streak;
+  var ac = $("oppStatAcc"); if (ac) ac.textContent = s.attempts === 0 ? "—" : Math.round(100 * s.firstTry / Math.max(1, s.attempts)) + "%";
+  try { renderErrors("oppErrBox", false); } catch(e){}
+  try { renderOppNotes(); } catch(e){}
+  try { renderOppGames(); } catch(e){}
+  try { renderOpponents(); } catch(e){}
+}
+/* v28.48: Challenge again — a bot coach opens the Play setup with that
+   coach picked; a Lichess human gets a Lichess challenge (or the
+   Lichess connect flow when not connected). */
+function challengeOpponent(o){
+  var st = $("oppStatus");
+  function note(msg){ if (st) st.textContent = msg; }
+  if (!o) return;
+  if (o.lichess){
+    var uname = o.username;
+    if (!uname){ note("That opponent has no Lichess username saved — challenge them from the Lichess app instead."); return; }
+    if (!lichessToken()){ note("Connect Lichess first — taking you to the Lichess settings."); try { openLichessSettings(); } catch(e){ showView("settings"); } return; }
+    note("Challenging " + uname + " on Lichess…");
+    try { lichessStartChallenge(uname); } catch(e){ note("Could not send the challenge — check your connection and try again."); }
+    return;
+  }
+  var coach = o.coachId ? coachById(o.coachId) : null;
+  if (!coach){ note("That coach is no longer available."); return; }
+  settings.character = coach.id;
+  settings.playMode = "coach";
+  try { saveSettings(); } catch(e){}
+  showView("bot");
+  openPlaySetup();
 }
 $("segPuzzles").addEventListener("click", function(){ setHomeTab("puzzles"); markNavTab("tabPuzzles"); });
 $("segOpening").addEventListener("click", function(){ setHomeTab("opening"); markNavTab("tabPuzzles"); });
@@ -10062,6 +10316,10 @@ var hdc = $("homeDailyCard");
 if (hdc) hdc.addEventListener("click", function(){ try { openDaily(); } catch(e){} });
 var vra = $("v28RatingsAll");
 if (vra) vra.addEventListener("click", function(){ showView("stats"); });
+var vcm = $("v28ChalMore");
+if (vcm) vcm.addEventListener("click", function(){ try { renderOppDetail(); } catch(e){} showView("opp"); });
+var obb = $("oppBackBtn");
+if (obb) obb.addEventListener("click", function(){ showView("home"); });
 try { renderV28Home(); } catch(e){}
 $("heroStart").addEventListener("click", function(){
   // v27: "Start Playing" starts a game — it used to open Mixed Puzzles.
@@ -12430,7 +12688,13 @@ function showView(name){
      in the puzzle view; entering the bot view re-syncs it from the
      overlay, so a still-open sheet keeps the tab bar on return. */
   if (name === "bot"){ try { if (typeof syncPsOverlayMode === "function") syncPsOverlayMode(); } catch(e){} }
-  else document.body.classList.remove("ps-open");
+  else {
+    document.body.classList.remove("ps-open");
+    /* v28.48: the setup lobby belongs to Play only — leaving the bot
+       view (Puzzles / Home / Save / any tab) hides the overlay itself,
+       not just the tab-bar flag, or it lingers over the other view. */
+    try { if (typeof dismissPlaySetup === "function") dismissPlaySetup(); } catch(e){}
+  }
   /* v28.37: the theme track follows the view — a puzzle ("play") or a
      game ("bot") fades it out and stops it unless "Play music even in
      game" is on; leaving the game fades it back in. A track preview
@@ -12451,7 +12715,7 @@ function showView(name){
   markNavTab(name === "home" ? "tabHome" : name === "play" || name === "pack" || name === "open" ? "tabPuzzles" : name === "bot" ? "tabPlay" : name === "save" ? "tabSave" : null);
   if (name === "home" && typeof renderV28Home === "function") renderV28Home();
   if (name === "save" && typeof renderSavedList === "function") renderSavedList();
-  if (name === "stats" && typeof renderErrors === "function"){ renderErrors(); renderStatsNotes(); }
+  if (name === "stats" && typeof renderErrors === "function"){ renderErrors(); renderStatsNotes(); renderStatsRatings(); }
   if (name === "bot" && typeof ensureBotGame === "function") ensureBotGame();
   if (name === "settings") renderSettingsUI();
   /* v28.8: never force scroll-to-top on a tab switch. Remember each
@@ -13833,7 +14097,7 @@ function armBotBusyGuard(){
   botGuardTimer = setTimeout(function(){
     botGuardTimer = null;
     if (seq !== botSeq || !botBusy) return;
-    if (lichessLock()) return;   // v28.47: a live Lichess game never gets a local bot reply — botBusy belongs to the unconfirmed-move flow
+    if (lichessLiveGame()) return;   // v28.47: a live Lichess game never gets a local bot reply — botBusy belongs to the unconfirmed-move flow
     if (!botOver && botState && !botFreeMode() && botState.turn !== botHumanColor()){
       try { playBotReply(); } catch(e){ botBusy = false; }
     } else {
@@ -13859,7 +14123,7 @@ function armBotBusyGuard(){
    reply is harmless — every reply path re-checks the turn before it
    moves, so a late twin returns without moving twice. */
 function ensureBotReplyIfOwed(){
-  if (lichessLock()) return;   // v28.47: a live Lichess game never owes the local bot a reply — the opponent moves on Lichess
+  if (lichessLiveGame()) return;   // v28.47: a live Lichess game never owes the local bot a reply — the opponent moves on Lichess
   if (!botState || botOver || botFreeMode() || botRetryActive || botBrowse >= 0) return;
   if (botHumanTurn()){ if (botBusy) botBusy = false; return; }
   if (botBusy){ armBotBusyGuard(); return; }
@@ -13930,7 +14194,7 @@ setInterval(function(){
         // v28.47: a live Lichess game never gets a local bot reply, and
         // botBusy there belongs to the unconfirmed-move flow — leave it
         // alone instead of freeing it or moving the bot.
-        if (lichessLock()){ /* no-op */ }
+        if (lichessLiveGame()){ /* no-op */ }
         else if (!botOver && botState && !botFreeMode() && botState.turn !== botHumanColor()){
           try { playBotReply(); } catch(e){ botBusy = false; }
         } else botBusy = false;
@@ -13944,7 +14208,7 @@ setInterval(function(){
       // and the reply is scheduled from here, so the board frees
       // itself even if the strand happens without any tab switch.
       try {
-        if (document.body.getAttribute("data-view") === "bot" && botState && !botOver && !botFreeMode() && !botRetryActive && !lichessLock() && botState.turn !== botHumanColor()){
+        if (document.body.getAttribute("data-view") === "bot" && botState && !botOver && !botFreeMode() && !botRetryActive && !lichessLiveGame() && botState.turn !== botHumanColor()){
           botOwedTicks++;
           if (botOwedTicks >= 2){ botOwedTicks = 0; ensureBotReplyIfOwed(); }
         } else botOwedTicks = 0;
@@ -14288,6 +14552,12 @@ function sfOnMessage(e){
     sfPump();
   }
 }
+/* v28.50: Blitz bot searches — in a Blitz game the bot's own clock ticks
+   while Stockfish thinks, so a depth-12 / 9s search would flag it. Bot
+   move searches (job.elo set) run shallower and shorter on short controls;
+   judging / panel searches (no elo) are untouched. */
+function sfBotSearchDepth(){ return botBlitzTc() ? 10 : 12; }
+function sfBotSearchLimitMs(){ return botBlitzTc() ? 1500 : 9000; }
 function sfPump(){
   if (sfState !== "ready" || sfCur || !sfQueue.length || !sfWorker) return;
   var job = sfQueue.shift();
@@ -14301,15 +14571,16 @@ function sfPump(){
     sfWorker.postMessage("position fen " + job.fen);
     // Judging and panel searches run at depth 10 — fast enough that a
     // phone finishes them inside the time limit below; bot move
-    // searches keep depth 12.
-    sfWorker.postMessage("go depth " + (job.elo ? 12 : 10));
+    // searches keep depth 12 — except in Blitz (v28.50: sfBotSearchDepth),
+    // where the bot's clock is ticking and it must answer fast.
+    sfWorker.postMessage("go depth " + (job.elo ? sfBotSearchDepth() : 10));
   } catch(e){ var j2 = sfCur.job; sfCur = null; if (j2.elo) sfClearBotElo(); j2.res(null); sfPump(); return; }
   // Time limits a phone CPU can actually meet. The old single
   // 1.6-second limit killed most searches mid-think, so nearly every
   // mark silently fell back to the coach check ("Stockfish was busy")
   // and the bot's moves quietly became coach moves — Stockfish looked
   // dead even when it had loaded fine.
-  var sfLimit = job.elo ? 9000 : 5000;
+  var sfLimit = job.elo ? sfBotSearchLimitMs() : 5000;   // v28.50: Blitz bot searches get 1.5s, not 9s
   sfCur.timer = setTimeout(function(){
     if (!sfCur || sfCur.job !== job) return;
     // Mark the search dead instead of freeing the queue at once: the
@@ -14750,7 +15021,9 @@ var botSeq = 0;              // bumped on every new bot game — a stale reply t
    cancellation on resign / new game / browsing) all scale with it. */
 function coachMoveDelayMs(){
   var d = settings && settings.coachDelayMs;
-  return (d === 500 || d === 1000 || d === 2000 || d === 3000 || d === 5000) ? d : 2000;
+  var base = (d === 500 || d === 1000 || d === 2000 || d === 3000 || d === 5000) ? d : 2000;
+  // v28.50: in a Blitz game the bot's own clock ticks while it "thinks" — a 2-5s pause per move would flag it in 1+0 / 3+0. Cap the pause at 500ms on short controls.
+  return botBlitzTc() ? Math.min(base, 500) : base;
 }
 
 /* ================= v28.18: Firebase Auth + Cloud Firestore sync =================
@@ -14844,7 +15117,7 @@ function fbOnAuth(u){
   refreshAccountCard();
   if (u) fbDownloadProfile();
 }
-var CLOUD_SETTING_KEYS = ["board","sound","volume","moveVolume","pieces","character","moveSound","soundStyle","playMode","sfLevel","botSide","botElo","timeControl","userRating","sfOn","autoHint","showEngine","showMarks","showArrows","pieceSpeed","moveFx","boardStyle","boardTexture","explainer","coachDelayMs","coachSize","coachShiftX","coachShiftY","coachFreeSize","focusMode","settingsUpdatedAt","slimV2832","musicOn","trackVolume","musicInGame","leavesOn","trackDelay","lichessTc","lichessRated","slimV2837"];
+var CLOUD_SETTING_KEYS = ["board","sound","volume","moveVolume","pieces","character","moveSound","soundStyle","playMode","sfLevel","botSide","botElo","timeControl","userRating","ratings","ratingStats","sfOn","autoHint","showEngine","showMarks","showArrows","pieceSpeed","moveFx","boardStyle","boardTexture","explainer","coachDelayMs","coachSize","coachShiftX","coachShiftY","coachFreeSize","focusMode","settingsUpdatedAt","slimV2832","musicOn","trackVolume","musicInGame","leavesOn","trackDelay","lichessTc","lichessRated","slimV2837"];
 function cloudSettingsSnapshot(){
   var out = {};
   CLOUD_SETTING_KEYS.forEach(function(k){ if (typeof settings[k] !== "undefined") out[k] = settings[k]; });
@@ -14944,7 +15217,7 @@ function cloudProfileFromLocal(){
   var profile = {
     username: (fbState.user && fbState.user.displayName) || "",
     email: (fbState.user && fbState.user.email) || "",
-    ratings: { rapid: (settings && typeof settings.userRating === "number" ? settings.userRating : 1200), bullet: null, blitz: null },
+    ratings: { rapid: ratingFor("rapid"), bullet: ratingFor("bullet"), blitz: ratingFor("blitz") },
     savedGames: (typeof savedStore !== "undefined" && savedStore.games) ? savedStore.games : [],
     savedPuzzles: fbPuzzlesForCloud((typeof savedStore !== "undefined" && savedStore.puzzles) ? savedStore.puzzles : []),
     likedPuzzles: fbPuzzlesForCloud((typeof savedStore !== "undefined" && savedStore.liked) ? savedStore.liked : []),
@@ -14972,7 +15245,19 @@ function cloudProfileFromLocal(){
 function cloudApplyProfile(p){
   if (!p || typeof p !== "object") return false;
   try {
-    if (p.ratings && typeof p.ratings.rapid === "number") settings.userRating = Math.max(400, Math.min(3000, Math.round(p.ratings.rapid)));
+    /* v28.51: per-category ratings. A cloud doc's ratings apply into
+       settings.ratings (validated); an old doc with only rapid still
+       lands in Rapid, and userRating stays the Rapid mirror. */
+    if (p.ratings && typeof p.ratings === "object"){
+      ["rapid","blitz","bullet"].forEach(function(c){
+        var v = p.ratings[c];
+        if (typeof v === "number" && isFinite(v)){
+          if (!settings.ratings) settings.ratings = { rapid: null, blitz: null, bullet: null };
+          settings.ratings[c] = Math.max(400, Math.min(3000, Math.round(v)));
+        }
+      });
+      if (typeof settings.ratings.rapid === "number") settings.userRating = settings.ratings.rapid;
+    }
     if (Array.isArray(p.savedGames)) savedStore.games = p.savedGames;
     if (Array.isArray(p.savedPuzzles)) savedStore.puzzles = p.savedPuzzles.map(fbPuzzleFromCloud);
     if (Array.isArray(p.likedPuzzles)) savedStore.liked = p.likedPuzzles.map(fbPuzzleFromCloud);
@@ -15129,10 +15414,8 @@ function refreshAccountCard(){
   var card = $("acctCard"); if (!card) return;
   var u = fbState.user;
   var logout = $("acctLogoutBtn");
-  var backup = $("backupStatus");
   if (!u){
     if (logout) logout.hidden = true;
-    if (backup) backup.textContent = "Your data lives only on this device — a backup file is the way to keep it safe or move it to another phone.";
     card.innerHTML = '<div class="auth-acct"><div class="auth-acct-ic">' + AUTH_USER_SVG + '</div><div class="auth-acct-tx"><div class="auth-acct-t">Guest Player</div><div class="auth-acct-s">Sign in to back up your ratings &amp; games</div></div><button class="auth-acct-btn" id="acctLoginBtn" type="button">Log In / Sign Up</button></div>';
     var b = $("acctLoginBtn"); if (b) b.addEventListener("click", function(){ authShow("login"); });
     return;
@@ -15161,7 +15444,6 @@ function refreshAccountCard(){
     });
   });
   if (logout){ logout.hidden = false; logout.onclick = function(){ fbSignOut(); }; }
-  if (backup) backup.textContent = "Signed in as " + name + " — your ratings, games and progress also back up to the cloud.";
 }
 (function authWire(){
   var b;
@@ -15560,7 +15842,10 @@ function buzz(ms){
    A game clock for bot games (coach / Stockfish only — not two-people
    or analysis, where both sides are you). The control is picked on the
    Play setup sheet and saved in settings.timeControl: "none" | "10+0" |
-   "15+10" | "10+5" | "30+0" ("M+I" = M minutes + I seconds per move).
+   "15+10" | "10+5" | "30+0" | "1+0" | "3+0" | "3+2" | "5+0" ("M+I" = M
+   minutes + I seconds per move). The 1+0 / 3+0 / 3+2 / 5+0 presets are
+   Blitz (v28.50): base minutes <= 5, so the bot's think is capped
+   (coachMoveDelayMs + the Stockfish search) or it flags on its own clock.
    The clock ticks for the side
    to move, stops when the game ends, and a flag fall ends the game on
    time. */
@@ -15574,6 +15859,11 @@ function botClockInc(){   // v28.43: the +I part, in seconds (0 when there is no
   var p = String(settings.timeControl || "10+0").split("+");
   var i = parseInt(p[1], 10);
   return isFinite(i) && i > 0 ? i * 1000 : 0;
+}
+function botBlitzTc(){   // v28.50: a short control — base minutes <= 5 (1+0 / 3+0 / 3+2 / 5+0). The bot must answer fast on these or it flags on its own clock.
+  var p = String(settings.timeControl || "10+0").split("+");
+  var m = parseInt(p[0], 10);
+  return isFinite(m) && m > 0 && m <= 5;
 }
 function botClockOn(){ if (lichessGame) return lichessGame.clockReady;   // v28.42: an online game always has the Lichess clock
   return settings.timeControl !== "none" && !botFreeMode(); }
@@ -15658,19 +15948,69 @@ function botGameScore(){
   if (botResult === "0-1") return hc === "b" ? 1 : 0;
   return null;
 }
+/* v28.51: per-category ratings, like Chess.com — Rapid, Blitz and Bullet
+   are each their own number, starting at 1200 on the first rated game in
+   that category, and moving only on rated games in that category (K=32
+   Elo vs the bot's Elo, as before). A category with no rated game yet is
+   null and shows "—" — never a made-up number. settings.userRating is the
+   old single number, kept only as the migration source and the mirror of
+   the Rapid rating. */
+function ratingCategoryForTc(tc){
+  tc = String(tc || "");
+  if (tc === "none") return null;   // No clock — unrated, like OG
+  if (["10+0","15+10","10+5","30+0"].indexOf(tc) >= 0) return "rapid";
+  if (["1+0","3+0","3+2","5+0"].indexOf(tc) >= 0) return "blitz";
+  return null;   // an unknown control never rates a game
+}
+function ratingFor(cat){
+  var r = settings.ratings;
+  return (r && typeof r[cat] === "number") ? r[cat] : null;
+}
+function ratingText(cat){
+  var v = ratingFor(cat);
+  return (typeof v === "number") ? String(v) : "—";
+}
+function setRating(cat, v){
+  if (["rapid","blitz","bullet"].indexOf(cat) < 0) return;
+  if (!settings.ratings) settings.ratings = { rapid: null, blitz: null, bullet: null };
+  settings.ratings[cat] = Math.max(400, Math.min(3000, Math.round(v)));
+  if (cat === "rapid") settings.userRating = settings.ratings.rapid;   // mirror for the old single-number paths
+  saveSettings();
+}
+/* v28.51: the Ratings "View All ›" detail — one row per category with the
+   real rating (or —), games played in that category, and the last change.
+   Reuses the Stats view; no new screen, no graph. */
+function renderStatsRatings(){
+  var box = $("statsRatings");
+  if (!box) return;
+  var cats = [["rapid","Rapid"],["blitz","Blitz"],["bullet","Bullet"]];
+  var h = "";
+  cats.forEach(function(c){
+    var v = ratingFor(c[0]);
+    var m = (settings.ratingStats && settings.ratingStats[c[0]]) || { games: 0, last: null };
+    var games = (typeof m.games === "number" && m.games > 0) ? m.games + (m.games === 1 ? " game" : " games") : "No rated games yet";
+    var last = (typeof m.last === "number") ? " · last " + (m.last >= 0 ? "+" : "") + m.last : "";
+    h += '<div class="v28-rating-row"><span class="nm">' + c[1] + '</span><b>' + (typeof v === "number" ? v : "—") + '</b><span class="meta">' + games + last + '</span></div>';
+  });
+  box.innerHTML = h;
+}
 function botRatingChange(){
   if (lichessGame) return null;   // v28.42: Lichess rates online games — no local rating change
+  var cat = ratingCategoryForTc(settings.timeControl);
+  if (!cat) return null;   // v28.51: No clock (and any unknown control) is unrated
   // Simple Elo (K=32) against the bot's Elo, from your Chaturanga
-  // rating (starts at 1200, saved in settings.userRating).
+  // rating in this category (starts at 1200 on the first rated game).
   var score = botGameScore();
   if (score === null) return null;
-  var before = typeof settings.userRating === "number" ? settings.userRating : 1200;
+  var before = ratingFor(cat);
+  if (before === null) before = 1200;
   var opp = effectiveBotElo();
   var expected = 1 / (1 + Math.pow(10, (opp - before) / 400));
   var after = Math.round(before + 32 * (score - expected));
-  settings.userRating = after;
-  saveSettings();
-  return { before: before, after: after, delta: after - before };
+  setRating(cat, after);
+  var st = settings.ratingStats && settings.ratingStats[cat];
+  if (st){ st.games = (typeof st.games === "number" ? st.games : 0) + 1; st.last = after - before; saveSettings(); }
+  return { cat: cat, before: before, after: after, delta: after - before };
 }
 var botResultRated = false;   // one rating change per finished game
 function showBotResult(title, sub){
@@ -15684,7 +16024,7 @@ function showBotResult(title, sub){
     if (!botResultRated){
       botResultRated = true;
       var ch = botRatingChange();
-      r.textContent = ch ? "Rating " + ch.before + " \u2192 " + ch.after + " (" + (ch.delta >= 0 ? "+" : "") + ch.delta + ")" : "";
+      r.textContent = ch ? (ch.cat.charAt(0).toUpperCase() + ch.cat.slice(1)) + " " + ch.before + " \u2192 " + ch.after + " (" + (ch.delta >= 0 ? "+" : "") + ch.delta + ")" : "";
     } else r.textContent = "";
   }
   o.hidden = false;
@@ -16033,7 +16373,7 @@ function botHumanTurn(){
   return botState.turn === botHumanColor();
 }
 function playBotReply(){
-  if (lichessLock()) return;   // v28.47: never move the local bot in a live Lichess game — the opponent is the Lichess player
+  if (lichessLiveGame()) return;   // v28.47: never move the local bot in a live Lichess game — the opponent is the Lichess player
   if (settings.playMode === "stockfish") sfBotReply();
   else botReply();
 }
@@ -16222,7 +16562,7 @@ function attemptBotUserMove(from, to, promoChoice){
   try { judgeBotMove(before, mv, botState, botSans.length - 1, "you"); } catch(e){}
 }
 function startBotGame(){
-  if (lichessLock()){ try { showView("bot"); } catch(e){} return; }   // v28.42: never start a bot game over a live Lichess game
+  if (lichessLiveGame()){ try { showView("bot"); } catch(e){} return; }   // v28.42: never start a bot game over a live Lichess game
   if (settings.playMode === "online"){ openPlaySetup(); return; }   // v28.42: a new game in Online mode starts from the sheet (Find game / Challenge)
   try { renderPlayModeUI(); } catch(e){}
   botSideRolled = settings.botSide === "r" ? (Math.random() < 0.5 ? "w" : "b") : (settings.botSide === "b" ? "b" : "w");
@@ -16279,6 +16619,20 @@ function botSquareAt(x, y){
   if (col < 0 || col > 7 || row < 0 || row > 7) return null;
   return botFlipped ? sqIdx(7 - col, row + 1) : sqIdx(col, 8 - row);
 }
+/* v28.48: a drag that ends just past the board's edge (a finger landing
+   a few px off the square) must land on the nearest square, not drop
+   the piece. Clamp to the board and return the edge square — but only
+   within half a square of the edge; a drop far off the board is still
+   a cancel (the piece goes home). */
+function botSquareNearest(x, y){
+  var rect = botBoardEl.getBoundingClientRect();
+  var size = rect.width / 8;
+  if (!size || !isFinite(size)) return null;
+  if (x < rect.left - size * 0.5 || x > rect.right + size * 0.5 || y < rect.top - size * 0.5 || y > rect.bottom + size * 0.5) return null;
+  var cx = Math.max(rect.left, Math.min(rect.right - 1, x));
+  var cy = Math.max(rect.top, Math.min(rect.bottom - 1, y));
+  return botSquareAt(cx, cy);
+}
 botBoardEl.addEventListener("pointerdown", function(e){
   // Same rule as the puzzle board: a second finger during an active
   // drag is ignored, but a stale press (no drag clone, its pointerup
@@ -16287,10 +16641,19 @@ botBoardEl.addEventListener("pointerdown", function(e){
   if (botPointerId !== null && e.pointerId !== undefined && e.pointerId !== botPointerId && botDrag && botDrag.el) return;
   clearBotDragVisual();      // kill any ghost from a pointerup the phone swallowed
   if (promoPickerTap("bot", e)) return;   // an open promotion picker owns this tap
-  // v28.2 Phase 5: reviewing an old position is view-only. A board tap
-  // must never jump to live and never branch — only the explicit
-  // "Live" / "Branch" buttons in the review bar do that.
-  if (botBrowse >= 0) return;
+  // v28.48: browsing an old position (move list / arrows) used to make
+  // every board tap dead — the player had to find the "Live" button
+  // first, so the board looked frozen. A board tap now jumps back to
+  // live and the tap proceeds (the line-14571 design). Game Review
+  // stays view-only: its own panel owns navigation there.
+  if (botBrowse >= 0 && !reviewActive){ try { botExitBrowse(); } catch(e){} }
+  else if (botBrowse >= 0) return;
+  // v28.48 safety net: a lock on the HUMAN's turn can only be stale —
+  // no reply can legitimately be pending while it is your move (the
+  // reply timer only ever runs on the bot's turn, and a live Lichess
+  // game's unconfirmed-move lock is never touched here). Free it on
+  // the tap itself instead of leaving the piece dead for a watchdog.
+  if (botBusy && !botOver && botState && botHumanTurn() && !lichessLiveGame()){ botBusy = false; try { syncBotViewToState(); } catch(e){} }
   if (botBusy || botOver || !botState || !botHumanTurn()) return;
   var idx = botSquareAt(e.clientX, e.clientY);
   if (idx === null) return;
@@ -16359,6 +16722,7 @@ function endBotDrag(e){
       return;
     }
     var idx = botSquareAt(e.clientX, e.clientY);
+    if (idx === null) idx = botSquareNearest(e.clientX, e.clientY);   // v28.48: a drag ending just off the edge still lands on the nearest square
     if (idx !== null && idx !== from){
       try { attemptBotUserMove(from, idx); } catch(err){ syncBotViewToState(); botBusy = false; }
     } else {
@@ -16427,6 +16791,17 @@ function closePlaySetup(start){
     startBotGame(); return;
   }
   try { syncBotEngPanel(); runEnginePanel("bot"); } catch(e){}
+}
+/* v28.48: the X on the setup sheet dismisses the lobby WITHOUT starting
+   or resuming a game — unlike closePlaySetup(false), which starts one
+   when none is in progress. The board behind is exactly as it was;
+   tapping Play again reopens the sheet. */
+function dismissPlaySetup(){
+  setupSheetOpen = false;
+  try { document.body.classList.remove("ps-open"); } catch(e){}
+  var o = $("playSetupOverlay");
+  if (o){ o.hidden = true; o.classList.remove("ps-docked"); o.classList.remove("ps-drawer-open"); }
+  try { closePsDrawer(); } catch(e){}   // v28.48: dismissing the sheet collapses the drawer too, so the next open starts clean
 }
 /* Keep the Elo ruler on the setup sheet in step with the saved pick:
    the slider sits on the Elo actually in force, the label says whose
@@ -16537,6 +16912,8 @@ $("botSfToggle").addEventListener("click", function(){
   try { runEnginePanel("bot"); } catch(e){}
 });
 $("playSetupStart").addEventListener("click", function(){ if (settings.playMode === "online"){ lichessToggleSeekOrCancel(); return; } closePlaySetup(true); });
+var psCloseBtn = $("psSheetClose");
+if (psCloseBtn) psCloseBtn.addEventListener("click", function(){ dismissPlaySetup(); });
 var playSetupResumeEl = $("playSetupResume");
 if (playSetupResumeEl) playSetupResumeEl.addEventListener("click", function(){
   var o = $("playSetupOverlay");
@@ -17338,8 +17715,9 @@ function errMiniHtml(rec){
   } catch(e){}
   return '<span class="err-mini" aria-hidden="true">' + html + '</span>';
 }
-function renderErrors(){
-  var box = $("errBox");
+function renderErrors(boxId, withClear){
+  boxId = boxId || "errBox";
+  var box = $(boxId);
   if (!box) return;
   updateErrBadge();
   if (!errStore.length){
@@ -17371,12 +17749,12 @@ function renderErrors(){
     return h + '</div></div>';
   }
   box.innerHTML = folder("blunder", "Blunders", "??") + folder("mistake", "Mistakes", "?")
-    + '<button class="btn ghost err-clear" type="button" id="errClearBtn">Clear all saved blunders &amp; mistakes</button>';
+    + (withClear === false ? "" : '<button class="btn ghost err-clear" type="button" id="errClearBtn">Clear all saved blunders &amp; mistakes</button>');
   Array.prototype.forEach.call(box.querySelectorAll("[data-err-folder]"), function(b){
     b.addEventListener("click", function(){
       var k = b.getAttribute("data-err-folder");
       errFolderOpen[k] = !errFolderOpen[k];
-      renderErrors();
+      renderErrors(boxId, withClear);
     });
   });
   Array.prototype.forEach.call(box.querySelectorAll("[data-err-del]"), function(b){
@@ -17385,7 +17763,9 @@ function renderErrors(){
       var id = b.getAttribute("data-err-del");
       errStore = errStore.filter(function(r){ return r.id !== id; });
       storeErrors();
-      renderErrors();
+      renderErrors(boxId, withClear);
+      if (boxId !== "errBox") renderErrors();
+      else if ($("oppErrBox")) renderErrors("oppErrBox", false);
     });
   });
   Array.prototype.forEach.call(box.querySelectorAll("[data-err-open]"), function(el){
@@ -17394,8 +17774,8 @@ function renderErrors(){
       openErrorRetry(el.getAttribute("data-err-open"));
     });
   });
-  var cb = $("errClearBtn");
-  if (cb) cb.addEventListener("click", function(){ errStore = []; storeErrors(); renderErrors(); });
+  var cb = (withClear === false) ? null : box.querySelector(".err-clear");
+  if (cb) cb.addEventListener("click", function(){ errStore = []; storeErrors(); renderErrors(boxId, withClear); if ($("oppErrBox")) renderErrors("oppErrBox", false); });
 }
 /* Open a saved blunder/mistake position on the Play board: the exact
    position, your side to move, no bot reply — the board is yours to
@@ -17472,8 +17852,8 @@ function savedDateText(iso){
   if (isNaN(d.getTime())) return "";
   return d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
 }
-function savedResultText(r){
-  return r === "1-0" ? "You won" : r === "0-1" ? "Coach won" : r === "1/2-1/2" ? "Draw" : "Not finished";
+function savedResultText(r, opp){
+  return r === "1-0" ? "You won" : r === "0-1" ? (opp ? opp + " won" : "Coach won") : r === "1/2-1/2" ? "Draw" : "Not finished";
 }
 function botFlash(text){
   botSetTurn(text);
@@ -17524,14 +17904,41 @@ function saveCurrentGame(note){
     savedStore.games.unshift(rec);
     botLoadedSaveId = rec.id;
   }
-  rec.coachId = coach.id;
-  rec.coachName = coach.name;
+  if (!rec.lichess){   // v28.48: a Lichess record keeps its opponent name — a later manual Save must not overwrite it with the current coach
+    rec.coachId = coach.id;
+    rec.coachName = coach.name;
+  }
   rec.sans = botSans.slice();
   rec.ucis = botUcis.slice();
   rec.result = botResult;
   if (typeof note === "string") rec.note = note || null;
   storeSaved();
   botFlash(rec.note ? "Game saved with your note — find both in the Save tab." : "Game saved — find it in the Save tab.");
+}
+/* v28.48: Lichess games auto-save when they end — saving used to be a
+   manual tap on the result overlay, so online games never reached
+   Game Review. A finished Lichess game lands in the same list as bot
+   games, labelled with the opponent's name, so Review / Home / Save
+   all show it (and it cloud-syncs like any saved game). Pre-move
+   aborts (no moves played) are not saved. */
+function saveLichessGame(){
+  if (!lichessGame || !botSans.length) return;
+  var g = lichessGame, opp = g.opponent || {};
+  var rec = { id: "g" + Date.now().toString(36), dateISO: new Date().toISOString() };
+  savedStore.games.unshift(rec);
+  botLoadedSaveId = rec.id;
+  rec.lichess = true;
+  rec.coachId = null;
+  rec.coachName = opp.name || opp.username || "Opponent";
+  rec.oppUsername = opp.username || opp.name || null;
+  rec.oppRating = (typeof opp.rating === "number") ? opp.rating : null;
+  rec.speed = g.speed || "";
+  rec.rated = !!g.rated;
+  rec.timeControl = g.tc || "";
+  rec.sans = botSans.slice();
+  rec.ucis = botUcis.slice();
+  rec.result = botResult;
+  storeSaved();
 }
 /* Same bookkeeping as applyBotPly, minus the sound — used to replay a
    saved game onto the board all at once. */
@@ -17609,6 +18016,7 @@ function resumeLiveGame(){
   return true;
 }
 function openSavedGame(rec){
+  if (lichessLiveGame()){ botSay("Finish your live online game first — Review can wait until it ends."); return; }   // v28.48: replaying a saved game onto a live Lichess board would corrupt it
   showView("bot");
   startBotGame();
   botLoadedSaveId = rec.id;
@@ -17624,8 +18032,8 @@ function openSavedGame(rec){
     botOver = true;
     botClockStop();
     $("botResignLabel").textContent = "New game";
-    botSetTurn("Saved game — " + savedResultText(botResult) + ".");
-    botSay("Saved game vs " + rec.coachName + " — " + savedResultText(botResult).toLowerCase() + ".");
+    botSetTurn("Saved game — " + savedResultText(botResult, rec.lichess ? rec.coachName : null) + ".");
+    botSay("Saved game vs " + rec.coachName + " — " + savedResultText(botResult, rec.lichess ? rec.coachName : null).toLowerCase() + ".");
   } else {
     botSay("Saved game vs " + rec.coachName + " — keep playing.");
     if (!botFreeMode() && botState.turn !== botHumanColor()){
@@ -17731,7 +18139,7 @@ function renderSavedList(){
     var ply = (g.sans || []).length;   // v27: the ply count — "6 ply" for 6 half-moves, not a rounded full-move count
     return '<div class="saved-item">'
       + '<button class="saved-main" type="button" data-open-game="' + escAttr(g.id) + '"><span class="nm">You vs ' + escHtml(g.coachName || "Coach") + '</span>'
-      + '<span class="sub">' + escHtml(savedDateText(g.dateISO)) + ' · ' + ply + ' ply · ' + escHtml(savedResultText(g.result)) + '</span>'
+      + '<span class="sub">' + escHtml(savedDateText(g.dateISO)) + ' · ' + ply + ' ply · ' + escHtml(savedResultText(g.result, g.lichess ? g.coachName : null)) + '</span>'
       + (g.note ? '<span class="saved-note"><b>Your note</b>' + escHtml(g.note) + '</span>' : '') + '</button>'
       + '<button class="saved-act" type="button" data-note-game="' + escAttr(g.id) + '">Note</button>'
       + '<button class="saved-act" type="button" data-pgn-game="' + escAttr(g.id) + '">PGN</button>'
@@ -19029,69 +19437,6 @@ renderCategories();
 renderOpenings();
 renderPicker();
 cur = null;
-/* ================= backup: download / load (Settings) =================
-   Everything Chaturanga saves on this device lives in localStorage
-   keys that start with "chessrank" — the settings, solved puzzles and
-   pack progress, saved games, the blunder & mistake list, the opening
-   progress and the puzzle filter. Download backup puts all of them
-   into one JSON file the user keeps wherever he likes. Load backup
-   reads such a file back, writes the keys again and reloads the page,
-   so every screen picks the restored data up from the start. Nothing
-   is sent anywhere — the file only ever moves where the user puts it. */
-function backupStatus(msg){ var el = $("backupStatus"); if (el) el.textContent = msg; }
-function downloadBackup(){
-  var keys = {};
-  try {
-    for (var i = 0; i < localStorage.length; i++){
-      var k = localStorage.key(i);
-      if (k && k.indexOf("chessrank") === 0) keys[k] = localStorage.getItem(k);
-    }
-  } catch(e){}
-  var payload = { app:"chaturanga", kind:"chaturanga-backup", version:1, savedAt:new Date().toISOString(), keys:keys };
-  var blob = new Blob([JSON.stringify(payload, null, 2)], { type:"application/json" });
-  var a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
-  a.download = "chaturanga-backup.json";
-  document.body.appendChild(a);
-  a.click();
-  setTimeout(function(){ try { URL.revokeObjectURL(a.href); } catch(e){} if (a.parentNode) a.parentNode.removeChild(a); }, 400);
-  backupStatus("Backup downloaded — keep the file safe. It holds your settings, solved puzzles, saved games and lists from this device.");
-}
-function loadBackupFile(file){
-  if (!file) return;
-  var reader = new FileReader();
-  reader.onload = function(){
-    try {
-      var data = JSON.parse(String(reader.result || ""));
-      if (!data || data.kind !== "chaturanga-backup" || !data.keys || typeof data.keys !== "object") throw new Error("not a chaturanga backup");
-      var n = 0;
-      for (var k in data.keys){
-        if (k.indexOf("chessrank") === 0 && typeof data.keys[k] === "string"){ localStorage.setItem(k, data.keys[k]); n++; }
-      }
-      if (!n) throw new Error("empty backup");
-      backupStatus("Backup loaded — the page will reload now, with your saved data back in place.");
-      setTimeout(function(){ location.reload(); }, 900);
-    } catch(e){
-      backupStatus("That file is not a Chaturanga backup — nothing was changed. Download a fresh backup from this page and load that file instead.");
-    }
-  };
-  reader.onerror = function(){ backupStatus("The file could not be read — nothing was changed."); };
-  reader.readAsText(file);
-}
-/* Restart app (Settings > Restart): reloads the page fresh when the
-   board has frozen or stopped answering. Everything Chaturanga keeps
-   lives in localStorage, which a reload never touches — progress,
-   solved puzzles, saved games, stats and settings all survive; only
-   the stuck on-screen state is thrown away. Settings are saved first
-   so even a not-yet-saved pick comes back after the reload. */
-var rstBtn = $("restartAppBtn");
-if (rstBtn) rstBtn.addEventListener("click", function(){ try { saveSettings(); } catch(e){} location.reload(); });
-var bkDlBtn = $("backupDownloadBtn"); if (bkDlBtn) bkDlBtn.addEventListener("click", downloadBackup);
-var bkLdBtn = $("backupLoadBtn"), bkFileInput = $("backupFileInput");
-if (bkLdBtn && bkFileInput){
-  bkLdBtn.addEventListener("click", function(){ bkFileInput.click(); });
-  bkFileInput.addEventListener("change", function(){ loadBackupFile(bkFileInput.files && bkFileInput.files[0]); bkFileInput.value = ""; });
-}
 
 state = parseFEN("rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1");
 flipped = false; ply = 0; selected = null; legalSel = []; hintSquares = []; lastMove = null; wrongSq = null;
@@ -19477,7 +19822,9 @@ setHomeTab("puzzles");  // the Puzzles tab is the default tab, and it shows the 
       }
       return;
     }
-    if (botBrowse >= 0) return;  // v28.2 Phase 5: reviewing — stay on the viewed position
+    if (botBrowse >= 0 && !reviewActive){ try { botExitBrowse(); } catch(e){} }   // v28.48: a board tap jumps back to live (see pointerdown); Game Review stays view-only
+    else if (botBrowse >= 0) return;  // v28.2 Phase 5: reviewing — stay on the viewed position
+    if (botBusy && !botOver && botState && botHumanTurn() && !lichessLiveGame()){ botBusy = false; try { syncBotViewToState(); } catch(e){} }   // v28.48 safety net: a lock on the human's turn can only be stale — free it on the tap
     if (botBusy || botOver || !botState || !botHumanTurn()) return;
     var idx = botSquareAt(e.clientX, e.clientY);
     if (idx === null) return;
