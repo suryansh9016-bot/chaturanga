@@ -4906,6 +4906,81 @@ body.rv-mode .bot-board-slot{flex:none!important;min-height:0!important;containe
 #rvStats .rv-stats-card{width:min(360px,100%);max-height:82dvh;border-radius:16px!important;padding:14px 14px calc(14px + env(safe-area-inset-bottom));background:var(--bg)!important}
 #rvStats .v28-scard{margin-top:8px;border:0;padding:0}
 </style>
+<style id="v28-55">
+/* ===== v28.55 — Game Review ONLY (FAST LANE) =====
+   Chess.com-style review: full-screen summary on entry, minimalist
+   board (no engine bar, no Quick/Deep/Learn), white coach bubble,
+   spec badges (Best ★ / Good ✓ / Book 📖), exact 4-item footer,
+   slide-up Skills sheet. Hard-coded hex here is deliberate: the spec
+   fixes #81B64C (green CTA), #FFFFFF (bubble), #262421 (sheet/text). */
+body.rv-mode #botEvalBar{display:none !important}
+body.rv-mode .v28-evalbar{display:none !important}
+#rvModeRow{display:none !important}
+/* Review board: full edge-to-edge square (reaffirms v28.54). */
+body.rv-mode[data-view="bot"] .bot-wrap>.bot-board-slot .board{width:100%!important;max-width:100vw!important;aspect-ratio:1/1!important;margin:0!important;padding:0!important;min-width:0!important;flex:none!important;flex-shrink:0!important}
+/* Footer: EXACTLY Show / Best / Skills / wide green Next. */
+body.rv-mode .rv-actions{grid-template-columns:1fr 1fr 1fr 1.6fr !important}
+#rvNext{background:#81B64C !important;border-bottom:4px solid #5E8A33 !important;color:#fff !important}
+#rvSkills{background:var(--surface2);border:1px solid var(--line-strong);color:var(--ink)}
+/* Coach bubble in Review: white bubble, dark text, badge + bold title
+   left, light-grey eval pill right. */
+body.rv-mode .rv-top-entry .rv-badge{font-size:12px;font-weight:800;padding:2px 8px;border-radius:20px;color:#fff;background:#8A8D91;white-space:nowrap}
+body.rv-mode .rv-top-entry .rv-badge.brilliant{background:#26C2A3}
+body.rv-mode .rv-top-entry .rv-badge.great,body.rv-mode .rv-top-entry .rv-badge.good{background:#81B64C}
+body.rv-mode .rv-top-entry .rv-badge.book{background:#7d9dbd}
+body.rv-mode .rv-top-entry .rv-badge.inaccuracy{background:#F0A92E}
+body.rv-mode .rv-top-entry .rv-badge.mistake{background:#F08A1D}
+body.rv-mode .rv-top-entry .rv-badge.blunder{background:#E14B4B}
+body.rv-mode .rv-top-entry .rv-san{color:#262421}
+body.rv-mode .rv-top-entry .rv-eval{background:#EDEBE9;color:#262421;font-size:13px;font-weight:800;padding:2px 9px;border-radius:20px;margin-left:auto}
+body.rv-mode .rv-top-entry .rv-body{color:#262421}
+/* Spec badges on the board / in the summary. */
+.mv-badge.book{background:#7d9dbd !important}
+.rv-badge.book{background:#7d9dbd !important}
+/* Full-screen Game Review summary (SUPERSEDES the v28.54 centred
+   Stats modal — the summary IS the Stats view now). */
+#rvStats{position:fixed !important;inset:0 !important;z-index:120 !important;display:flex !important;align-items:stretch !important;justify-content:center !important;background:var(--bg) !important}
+#rvStats[hidden]{display:none !important}
+#rvStats .rv-stats-card{width:min(480px,100%) !important;max-width:480px !important;max-height:none !important;height:100dvh !important;border-radius:0 !important;padding:0 !important;background:var(--bg) !important;display:flex !important;flex-direction:column !important;overflow:hidden !important}
+.rv-sum-head{flex:none;display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--line)}
+.rv-sum-head .rv-sum-back,.rv-sum-head .rv-sum-board,.rv-sum-head .rv-sum-close{flex:none;min-width:38px;min-height:38px;border-radius:9px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);font-size:18px;font-weight:700;cursor:pointer}
+.rv-sum-head .rv-sum-title{flex:1;min-width:0;text-align:center;font-size:16px;font-weight:800}
+.rv-sum-body{flex:1;min-height:0;overflow-y:auto;padding:12px 14px}
+.rv-sum-foot{flex:none;padding:12px 14px calc(14px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--bg)}
+.rv-sum-start{width:100%;min-height:52px;border-radius:10px;border:none;border-bottom:4px solid #5E8A33;background:#81B64C;color:#fff;font-size:16px;font-weight:800;cursor:pointer}
+.v28-sumfull .v28-accrow{display:flex;gap:8px;margin-bottom:12px}
+.v28-sumfull .v28-acc{flex:1;background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:8px 10px;text-align:center}
+.v28-sumfull .v28-acc .a-lab{font-size:11px;font-weight:700;color:var(--ink-soft)}
+.v28-sumfull .v28-acc .a-val{font-size:22px;font-weight:800}
+.v28-sumcols{display:grid;grid-template-columns:44px 1fr 72px;gap:8px;font-size:11px;font-weight:800;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.05em;padding:0 4px 6px;text-align:center}
+.v28-sumcols span:nth-child(3){text-align:right}
+.v28-sumcols span:nth-child(2){text-align:left}
+.v28-sumrow2{display:grid;grid-template-columns:44px 28px 1fr 44px;gap:8px;align-items:center;border-top:1px solid var(--line);padding:6px 4px}
+.v28-sumrow2 .rv-badge{justify-self:center}
+.v28-sumrow2 .s-lab{font-weight:700;font-size:14px}
+.v28-sumside{background:transparent;border:0;color:var(--ink);font-size:15px;font-weight:800;min-height:36px;border-radius:8px;cursor:pointer;text-align:center}
+.v28-sumside:not(:disabled):active{background:var(--surface2)}
+.v28-sumside:disabled{opacity:.4;cursor:default}
+.v28-sumfull .v28-sumnote{font-size:12px;color:var(--ink-soft);padding:8px 4px 2px}
+/* Skills slide-up sheet. */
+.rv-skills-sheet{position:fixed;inset:0;z-index:130;display:flex;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.55)}
+.rv-skills-sheet[hidden]{display:none}
+.rv-skills-card{width:min(480px,100%);max-height:72dvh;overflow-y:auto;background:#262421;border-radius:16px 16px 0 0;padding:14px 16px calc(16px + env(safe-area-inset-bottom));color:#fff}
+.rv-skills-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.rv-skills-head b{font-size:17px;font-weight:800;color:#fff}
+.rv-skills-head button{flex:none;min-width:36px;min-height:36px;border-radius:9px;border:1px solid rgba(255,255,255,.2);background:transparent;color:#fff;font-size:16px;font-weight:700;cursor:pointer}
+.rv-skills-tabs{display:flex;gap:6px;margin-bottom:6px}
+.rv-skills-tabs button{flex:1;min-height:38px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:transparent;color:#fff;font-size:13px;font-weight:700;cursor:pointer}
+.rv-skills-tabs button[aria-pressed="true"]{background:#81B64C;border-color:#81B64C}
+.rv-skill{padding:10px 2px;border-top:1px solid rgba(255,255,255,.12)}
+.rv-skill-top{display:flex;align-items:center;gap:10px}
+.rv-skill-top .sk-ic{flex:none;width:26px;text-align:center;font-size:17px}
+.rv-skill-top .sk-lab{flex:1;font-weight:700;font-size:14px;color:#fff}
+.rv-skill-top .sk-cnt{flex:none;font-weight:800;font-size:13px;color:#fff}
+.sk-bar{height:6px;border-radius:3px;background:rgba(255,255,255,.18);margin-top:8px;overflow:hidden}
+.sk-bar i{display:block;height:100%;border-radius:3px;background:#81B64C}
+</style>
+
 </head>
 <body data-view="home">
   <div id="splashOverlay" aria-hidden="true">
@@ -5191,16 +5266,23 @@ body.rv-mode .bot-board-slot{flex:none!important;min-height:0!important;containe
       <div class="bot-moves"><button class="bot-nav-arrow" id="botMvBack" type="button" aria-label="One move back" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 5.5-6.5 6.5 6.5 6.5"/></svg></button><span id="botMoveList">No moves yet</span><button class="bot-nav-arrow" id="botMvFwd" type="button" aria-label="One move forward" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.5 5.5 6.5 6.5-6.5 6.5"/></svg></button></div>
       <div class="bot-reviewbar" id="botReviewBar" hidden><span class="rvb-chip" id="botReviewChip">Reviewing</span><button class="rvb-btn" id="botReviewLive" type="button">▶ Live</button></div>
       <div class="bot-review" id="botReviewPanel" hidden>
-        <div class="rv-top"><button class="rv-back" id="rvBack" type="button" aria-label="Back to game">&#8249;</button><span class="rv-title">Game Review</span><button class="rv-stats" id="rvStatsBtn" type="button" aria-pressed="false">Stats</button><button class="rv-gear" id="rvSettingsBtn" type="button" aria-label="Settings">&#9881;</button><button class="rv-exit" id="rvExit" type="button">Exit</button></div>
+        <div class="rv-top"><button class="rv-back" id="rvBack" type="button" aria-label="Back to game">&#8249;</button><span class="rv-title">Game Review</span><button class="rv-stats" id="rvStatsBtn" type="button" aria-pressed="false" aria-label="Stats" title="Stats">&#x2315;</button><button class="rv-gear" id="rvSettingsBtn" type="button" aria-label="Settings">&#9881;</button><button class="rv-exit" id="rvExit" type="button">Exit</button></div>
         <div class="rv-stats-panel" id="rvStats" hidden>
-          <div class="rv-stats-card">
-            <div class="rv-stats-head"><b>Review stats</b><button id="rvStatsClose" type="button" aria-label="Close stats">&#10005;</button></div>
-            <div id="rvStatsSummary"></div>
+          <div class="rv-stats-card rv-sum-card">
+            <div class="rv-sum-head"><button class="rv-sum-back" id="rvSummaryBack" type="button" aria-label="Back">&#8249;</button><span class="rv-sum-title">Game Review</span><button class="rv-sum-board" id="rvSummaryBoard" type="button" aria-label="Show board">&#9638;</button><button class="rv-sum-close" id="rvStatsClose" type="button" aria-label="Close summary">&#10005;</button></div>
+            <div class="rv-sum-body" id="rvStatsSummary"></div>
+            <div class="rv-sum-foot"><button class="rv-sum-start" id="rvSummaryStart" type="button">Start Review</button></div>
           </div>
         </div>
-        <div class="v28-rvmode" id="rvModeRow" role="group" aria-label="Analysis mode"><button id="rvModeQuick" type="button" aria-pressed="true">Quick Review</button><button id="rvModeDeep" type="button" aria-pressed="false">Deep Analysis</button><button id="rvModeLearn" type="button" aria-pressed="false">Learn From Mistakes</button></div>
-        <div class="rv-actions"><button id="rvShow" type="button">Show</button><button id="rvBest" type="button">Best</button><button id="rvRetry" type="button">Retry</button><button id="rvNext" type="button" class="rv-next">Next &rsaquo;</button></div>
+        <div class="rv-actions"><button id="rvShow" type="button">Show</button><button id="rvBest" type="button">Best</button><button id="rvSkills" type="button">&#9733; Skills</button><button id="rvNext" type="button" class="rv-next">Next &rsaquo;</button></div>
         <div class="v28-filterbar" id="rvFilterBar" hidden><button id="rvFilterPrev" type="button" aria-label="Previous in filter">&#8249; Prev</button><span class="f-lab" id="rvFilterLabel"></span><button id="rvFilterNext" type="button" aria-label="Next in filter">Next &rsaquo;</button><button id="rvFilterClear" type="button" class="f-x" aria-label="Clear filter">&#10005;</button></div>
+        <div class="rv-skills-sheet" id="rvSkillsSheet" hidden role="dialog" aria-modal="true" aria-labelledby="rvSkillsTitle">
+          <div class="rv-skills-card">
+            <div class="rv-skills-head"><b id="rvSkillsTitle">Skills</b><button id="rvSkillsClose" type="button" aria-label="Close skills">&#10005;</button></div>
+            <div class="rv-skills-tabs" role="tablist" aria-label="Skills categories"><button type="button" data-skills-tab="fundamentals" aria-pressed="true">Fundamentals</button><button type="button" data-skills-tab="openings" aria-pressed="false">Openings</button><button type="button" data-skills-tab="tactics" aria-pressed="false">Tactics</button></div>
+            <div class="rv-skills-rows" id="rvSkillsRows"></div>
+          </div>
+        </div>
       </div>
       <div class="bot-controls">
         <div class="play-toggles" role="group" aria-label="Auto hint and engine switches">
@@ -10320,7 +10402,7 @@ function renderV28Home(){
     wrap.appendChild(nm); wrap.appendChild(sub);
     var ch = document.createElement("span"); ch.className = "chev"; ch.textContent = "›";
     b.appendChild(wrap); b.appendChild(ch);
-    b.addEventListener("click", function(){ try { openSavedGame(rec); } catch(e){ showView("save"); } });
+    b.addEventListener("click", function(){ openGameReviewFromSaved(rec); });
     list.appendChild(b);
   });
 }
@@ -10404,7 +10486,7 @@ function renderOppGames(){
     var wrap = document.createElement("span"); wrap.appendChild(nm); wrap.appendChild(sub);
     var ch = document.createElement("span"); ch.className = "chev"; ch.textContent = "›";
     b.appendChild(wrap); b.appendChild(ch);
-    b.addEventListener("click", function(){ try { openSavedGame(rec); } catch(e){ showView("save"); } });
+    b.addEventListener("click", function(){ openGameReviewFromSaved(rec); });
     list.appendChild(b);
   });
 }
@@ -11690,18 +11772,31 @@ var V28_SUM_CATS = [
   { key: "great", label: "Great", glyph: "!", cls: "great" },
   { key: "best", label: "Best", glyph: "★", cls: "great" },
   { key: "good", label: "Good", glyph: "✓", cls: "good" },
+  { key: "book", label: "Book", glyph: "📖", cls: "book" },
   { key: "inaccuracy", label: "Inaccuracy", glyph: "?!", cls: "inaccuracy" },
   { key: "mistake", label: "Mistake", glyph: "?", cls: "mistake" },
   { key: "blunder", label: "Blunder", glyph: "??", cls: "blunder" }
 ];
+function isBookPly(i, m){
+  /* v28.55: a Book move is the explainer's book rule — an early
+     (first 6 plies) low-loss move in the known opening list — or a
+     mark the explainer already worded "Book". The judge itself never
+     emits Book, so without this the Book row could never count. */
+  if (!m) return false;
+  if (m.word === "Book") return true;
+  if (i > 5) return false;
+  if (typeof m.loss !== "number" || m.loss > 15) return false;
+  try { return isBookMove({ san: botSans[i] }); } catch(e){ return false; }
+}
 function v28SumCountsFor(color){
-  var counts = { best: 0, brilliant: 0, great: 0, good: 0, inaccuracy: 0, mistake: 0, blunder: 0 };
+  var counts = { best: 0, brilliant: 0, great: 0, good: 0, book: 0, inaccuracy: 0, mistake: 0, blunder: 0 };
   var accSum = 0, accN = 0;
   for (var i = 0; i < botSans.length; i++){
     var isPlayer = (i % 2 === 0) === (color === "w");
     if (!isPlayer) continue;
     var m = botMarks[i]; if (!m) continue;
-    if (m.word === "Best move") counts.best++;
+    if (isBookPly(i, m)) counts.book++;
+    else if (m.word === "Best move") counts.best++;
     else if (m.word === "Brilliant") counts.brilliant++;
     else if (m.word === "Great") counts.great++;
     else if (m.cls === "good") counts.good++;
@@ -11710,22 +11805,72 @@ function v28SumCountsFor(color){
     else if (m.cls === "blunder") counts.blunder++;
     if (typeof m.loss === "number"){ accSum += 100 * Math.exp(-Math.max(0, m.loss) / 300); accN++; }
   }
-  return { counts: counts, acc: accN ? Math.round(accSum / accN) : null, n: accN };
+  return { counts: counts, acc: accN ? Math.round(accSum / accN * 10) / 10 : null, n: accN };
 }
 function gameSummaryData(){
   var human = "w"; try { human = botHumanColor(); } catch(e){}
   return { you: v28SumCountsFor(human), opp: v28SumCountsFor(opp(human)) };
 }
 function summaryCardHTML(data, youName, oppName){
+  var acc1 = function(v){ return v == null ? "\u2014" : v.toFixed(1) + "%"; };
   var h = '<div class="v28-scard"><h3>Game Summary</h3><div class="v28-accrow">'
-    + '<div class="v28-acc"><div class="a-lab">' + escHtml(youName || "You") + ' Accuracy</div><div class="a-val">' + (data.you.acc == null ? "—" : data.you.acc + "%") + '</div></div>'
-    + '<div class="v28-acc"><div class="a-lab">' + escHtml(oppName || "Opponent") + ' Accuracy</div><div class="a-val">' + (data.opp.acc == null ? "—" : data.opp.acc + "%") + '</div></div></div>';
+    + '<div class="v28-acc"><div class="a-lab">' + escHtml(youName || "You") + ' Accuracy</div><div class="a-val">' + acc1(data.you.acc) + '</div></div>'
+    + '<div class="v28-acc"><div class="a-lab">' + escHtml(oppName || "Opponent") + ' Accuracy</div><div class="a-val">' + acc1(data.opp.acc) + '</div></div></div>';
   V28_SUM_CATS.forEach(function(c){
     var n = data.you.counts[c.key] || 0;
     h += '<button type="button" class="v28-sumrow" data-sumcat="' + c.key + '"' + (n > 0 ? '' : ' disabled') + '><span class="rv-badge ' + c.cls + '">' + c.glyph + '</span><span class="s-lab">' + c.label + '</span><span class="s-cnt">' + n + '</span></button>';
   });
   h += '<div class="v28-sumnote">Tap a move type to review only those moves.</div></div>';
   return h;
+}
+/* v28.55 — the full-screen Game Review summary: both accuracies to one
+   decimal, and every category as a row with a centred badge and a
+   tappable count for EACH side. Tapping a count jumps to that side's
+   first move in the category. */
+function reviewSummaryFullHTML(data, youName, oppName){
+  var acc1 = function(v){ return v == null ? "\u2014" : v.toFixed(1); };
+  var h = '<div class="v28-sumfull"><div class="v28-accrow">'
+    + '<div class="v28-acc"><div class="a-lab">' + escHtml(youName || "You") + ' Accuracy</div><div class="a-val">' + acc1(data.you.acc) + '</div></div>'
+    + '<div class="v28-acc"><div class="a-lab">' + escHtml(oppName || "Opponent") + ' Accuracy</div><div class="a-val">' + acc1(data.opp.acc) + '</div></div></div>'
+    + '<div class="v28-sumcols"><span>You</span><span></span><span>Opponent</span></div>';
+  V28_SUM_CATS.forEach(function(c){
+    var yn = data.you.counts[c.key] || 0, on = data.opp.counts[c.key] || 0;
+    h += '<div class="v28-sumrow2"><button type="button" class="v28-sumside" data-sumcat="' + c.key + '" data-sumside="you"' + (yn > 0 ? '' : ' disabled') + '><span class="s-cnt">' + yn + '</span></button>'
+      + '<span class="rv-badge ' + c.cls + '">' + c.glyph + '</span><span class="s-lab">' + c.label + '</span>'
+      + '<button type="button" class="v28-sumside" data-sumcat="' + c.key + '" data-sumside="opp"' + (on > 0 ? '' : ' disabled') + '><span class="s-cnt">' + on + '</span></button></div>';
+  });
+  h += '<div class="v28-sumnote">Tap a count to jump to that move on the board.</div></div>';
+  return h;
+}
+function renderReviewSummaryFull(){
+  var el = $("rvStatsSummary"); if (!el) return false;
+  var oppName = "Opponent";
+  try {
+    if (lichessGame && lichessGame.opponent && lichessGame.opponent.name) oppName = lichessGame.opponent.name;
+    else if (typeof currentCoach === "function") oppName = currentCoach().name;
+  } catch(e){}
+  el.innerHTML = reviewSummaryFullHTML(gameSummaryData(), "You", oppName);
+  Array.prototype.forEach.call(el.querySelectorAll("[data-sumcat]"), function(b){
+    b.addEventListener("click", function(){
+      var key = b.getAttribute("data-sumcat"), side = b.getAttribute("data-sumside") || "you";
+      closeReviewSummary();
+      reviewOpenCategory(key, side);
+    });
+  });
+  return true;
+}
+function openReviewSummary(){
+  if (!reviewActive) return false;
+  try { reviewEnsureMarks(); } catch(e){}
+  try { if (!renderReviewSummaryFull()) return false; } catch(e){ return false; }
+  var st = $("rvStats"); if (!st) return false;
+  st.hidden = false;
+  var b = $("rvStatsBtn"); if (b) b.setAttribute("aria-pressed", "true");
+  return true;
+}
+function closeReviewSummary(){
+  var st = $("rvStats"); if (st) st.hidden = true;
+  var b = $("rvStatsBtn"); if (b) b.setAttribute("aria-pressed", "false");
 }
 function renderGameSummaryCard(el, data, youName, oppName){
   if (!el) return;
@@ -11741,7 +11886,7 @@ function renderGameSummaryCard(el, data, youName, oppName){
 }
 function reviewSummary(){
   var s = gameSummaryData();
-  return { counts: s.you.counts, acc: s.you.acc == null ? "—" : s.you.acc + "%", n: s.you.n };
+  return { counts: s.you.counts, acc: s.you.acc == null ? "\u2014" : s.you.acc.toFixed(1) + "%", n: s.you.n };
 }
 /* v28.14: the Review eval chip reads the Stockfish eval when one was
    stored for that ply, and the in-page heuristic otherwise. The
@@ -15827,7 +15972,8 @@ function renderBotSquares(){
       }
       if (botLastMove && idx === botLastMove.to && botSans.length && settings.showMarks !== false){
         var bmk = botBrowse >= 0 ? botMarks[botBrowse - 1] : botMarks[botSans.length - 1];
-        if (bmk && bmk.glyph) inner += '<span class="mv-badge ' + bmk.cls + '">' + bmk.glyph + '</span>';
+        var bGlyph = (bmk && reviewActive) ? reviewGlyphFor(bmk) : (bmk ? bmk.glyph : "");
+        if (bmk && bGlyph) inner += '<span class="mv-badge ' + bmk.cls + '">' + bGlyph + '</span>';
       }
       cells.push({ idx: idx, cls: cls, inner: inner });
       html += '<div class="' + cls + '" data-sq="' + idx + '">' + inner + '</div>';
@@ -15867,8 +16013,12 @@ function botMoveListHtml(){
   var cur = botBrowse >= 0 ? botBrowse : botSans.length;
   var out = [];
   for (var i = 0; i < botSans.length; i += 2){
-    out.push('<span class="v28-mv' + (i === cur - 1 ? ' v28-cur' : '') + '" data-ply="' + (i + 1) + '">' + (i / 2 + 1) + '. ' + figSan(botSans[i]) + (botMarks[i] ? escHtml(botMarks[i].glyph) : '') + '</span>');
-    if (botSans[i + 1]) out.push('<span class="v28-mv' + (i + 1 === cur - 1 ? ' v28-cur' : '') + '" data-ply="' + (i + 2) + '">' + figSan(botSans[i + 1]) + (botMarks[i + 1] ? escHtml(botMarks[i + 1].glyph) : '') + '</span>');
+    var g0 = reviewActive ? reviewGlyphFor(botMarks[i]) : (botMarks[i] ? botMarks[i].glyph : "");
+    out.push('<span class="v28-mv' + (i === cur - 1 ? ' v28-cur' : '') + '" data-ply="' + (i + 1) + '">' + (i / 2 + 1) + '. ' + figSan(botSans[i]) + (g0 ? escHtml(g0) : '') + '</span>');
+    if (botSans[i + 1]){
+      var g1 = reviewActive ? reviewGlyphFor(botMarks[i + 1]) : (botMarks[i + 1] ? botMarks[i + 1].glyph : "");
+      out.push('<span class="v28-mv' + (i + 1 === cur - 1 ? ' v28-cur' : '') + '" data-ply="' + (i + 2) + '">' + figSan(botSans[i + 1]) + (g1 ? escHtml(g1) : '') + '</span>');
+    }
   }
   return out.join("  ");
 }
@@ -16427,19 +16577,76 @@ function reviewTopEntryEl(){
   sc.appendChild(el);
   return el;
 }
+/* v28.55 — Review display glyphs follow the spec (Best ★ / Good ✓ /
+   Book 📖), NOT the judge's own glyphs (Best ✓ / Good ★). The judge
+   also clears the opponent's non-bad glyphs in Play, so the Review
+   badge is derived from word/cls — a reviewed opponent move still
+   gets its badge. */
+function reviewGlyphFor(mk){
+  if (!mk) return "";
+  var w = mk.word || "";
+  if (w === "Book") return "\uD83D\uDCD6";
+  if (w === "Best move") return "\u2605";
+  if (w === "Brilliant") return "!!";
+  if (w === "Great") return "!";
+  if (w === "Good move" || w === "Excellent") return "\u2713";
+  if (w === "Inaccuracy") return "?!";
+  if (w === "Mistake" || w === "Missed win") return "?";
+  if (w === "Blunder") return "??";
+  if (mk.cls === "inaccuracy") return "?!";
+  if (mk.cls === "mistake") return "?";
+  if (mk.cls === "blunder") return "??";
+  if (mk.cls === "brilliant") return "!!";
+  return mk.glyph || "";
+}
+function reviewTitleFor(ply, mk){
+  var san = (ply >= 1 && ply <= botSans.length) ? botSans[ply - 1] : "\u2014";
+  var w = (mk && mk.word) || "Good";
+  var phrase = "is good";
+  if (w === "Brilliant") phrase = "is brilliant";
+  else if (w === "Best move") phrase = "is best";
+  else if (w === "Great") phrase = "is great";
+  else if (w === "Book") phrase = "is a book move";
+  else if (w === "Excellent" || w === "Good move") phrase = "is good";
+  else if (w === "Inaccuracy") phrase = "is an inaccuracy";
+  else if (w === "Mistake") phrase = "is a mistake";
+  else if (w === "Missed win") phrase = "misses a win";
+  else if (w === "Blunder") phrase = "is a blunder";
+  return san + " " + phrase;
+}
+function reviewShortText(text){
+  /* 1-2 short sentences for the bubble — never the full explainer. */
+  var s = String(text || "").replace(/\s+/g, " ").trim();
+  if (!s) return s;
+  var parts = s.match(/[^.!?]+[.!?]+["']?\s*/g) || [s];
+  var out = parts.slice(0, 2).join("").trim();
+  if (out.length > 220){
+    out = out.slice(0, 220);
+    var cut = out.lastIndexOf(" ");
+    out = (cut > 120 ? out.slice(0, cut) : out).replace(/[,;:]+$/, "") + "\u2026";
+  }
+  return out;
+}
 function updateReviewTopBubble(ply, mk, moveLabel, text){
   var el = reviewTopEntryEl();
   if (!el) return;
-  var glyph = (mk && mk.glyph) || "\u00b7";
+  var glyph = reviewGlyphFor(mk);
   var cls = (mk && mk.cls) || "good";
   var badge = el.querySelector(".rv-badge");
-  if (badge){ badge.textContent = glyph + " " + reviewBadgeLabel(mk); badge.className = "rv-badge " + cls; }
+  if (badge){ badge.textContent = glyph || "\u00b7"; badge.className = "rv-badge " + cls; }
   var sanEl = el.querySelector(".rv-san");
-  if (sanEl) sanEl.textContent = moveLabel;
+  if (sanEl) sanEl.textContent = reviewTitleFor(ply, mk);
   var evEl = el.querySelector(".rv-eval");
   if (evEl) evEl.textContent = reviewEvalShort(ply);
   var body = el.querySelector(".rv-body");
-  if (body) body.textContent = (text || "") + (rvDeepLine.ply === ply && rvDeepLine.text ? rvDeepLine.text : "") + (rvTopNote ? " " + rvTopNote : "");
+  if (body){
+    var bt = reviewShortText(text || "");
+    /* The title already names the move — drop a leading "Nxe5 — " from
+       the body so it does not repeat it. */
+    var sanOnly = (ply >= 1 && ply <= botSans.length) ? botSans[ply - 1] : "";
+    if (sanOnly && bt.indexOf(sanOnly + " \u2014 ") === 0) bt = bt.slice(sanOnly.length + 3);
+    body.textContent = bt + (rvDeepLine.ply === ply && rvDeepLine.text ? rvDeepLine.text : "") + (rvTopNote ? " " + rvTopNote : "");
+  }
   var sc = coachScrollEl("bot");
   if (sc){
     var entries = sc.querySelectorAll(".ch-entry");
@@ -16483,15 +16690,17 @@ function updateReviewPanel(){
    / Next bar. "cat" filters step through them with reviewGoTo; "learn"
    filters run the puzzle. */
 var reviewFilter = null;
-function reviewFilterPliesForCat(key){
+function reviewFilterPliesForCat(key, sideColor){
   var human = "w"; try { human = botHumanColor(); } catch(e){}
+  var target = sideColor || human;
   var out = [];
   for (var i = 0; i < botSans.length; i++){
     var m = botMarks[i]; if (!m) continue;
-    var isPlayer = (i % 2 === 0) === (human === "w");
+    var isPlayer = (i % 2 === 0) === (target === "w");
     if (!isPlayer) continue;
     var hit = false;
-    if (key === "best") hit = (m.word === "Best move");
+    if (key === "book") hit = isBookPly(i, m);
+    else if (key === "best") hit = (m.word === "Best move");
     else if (key === "brilliant") hit = (m.word === "Brilliant");
     else if (key === "great") hit = (m.word === "Great");
     else hit = (m.cls === key);
@@ -16567,16 +16776,20 @@ function learnSetupIdx(idx){
   try { botSetTurn("Your move — find something better than " + learnOrigSan + "."); } catch(e){}
   updateReviewPanel();
 }
-function reviewOpenCategory(key){
-  /* From the summary card (end screen, Stats modal, Start Review):
-     open Review filtered to MY moves in that category only. */
+function reviewOpenCategory(key, side){
+  /* From a summary row (full-screen summary, or the end-screen card):
+     open Review filtered to moves in that category. `side` is "you"
+     (default) or "opp" — the full summary has a count per side. */
   try { reviewEnsureMarks(); } catch(e){}
-  var plies = reviewFilterPliesForCat(key);
+  var human = "w"; try { human = botHumanColor(); } catch(e){}
+  var target = (side === "opp") ? opp(human) : human;
+  var plies = reviewFilterPliesForCat(key, target);
   if (!plies.length) return false;
+  try { closeReviewSummary(); } catch(e){}
   var st = $("rvStats"); if (st) st.hidden = true;
   var sb = $("rvStatsBtn"); if (sb) sb.setAttribute("aria-pressed", "false");
   if (!reviewActive){
-    if (!enterBotReview()) return false;
+    if (!enterBotReview(false)) return false;
   }
   reviewMode = "quick"; learnActive = false;
   try { syncReviewModeUI(); } catch(e){}
@@ -16603,11 +16816,15 @@ function reviewGoTo(ply){
   botGoTo(ply);
   updateReviewPanel();
 }
-function enterBotReview(){
+function enterBotReview(showSummary){
   if (!botSans.length) return false;
   if (lichessLock()) return false;   // v28.42: Fair Play — no live analysis of a Lichess game; Review opens after it ends
   hideBotResult();
   showView("bot");
+  /* v28.55 ROUTING: entering Review must never leave the Play setup
+     sheet (Online lobby) on top of the board — a Review tap after an
+     online match used to land on Play/Online instead of the review. */
+  try { dismissPlaySetup(); } catch(e){}
   try { reviewEnsureMarks(); } catch(e){}
   try { reviewEnsureSfEvals(); } catch(e){}
   reviewActive = true;
@@ -16622,6 +16839,10 @@ function enterBotReview(){
   }
   var p = $("botReviewPanel"); if (p) p.hidden = false;
   reviewGoTo(start);
+  /* v28.55: the full-screen summary IS the entry screen — it opens on
+     every Review entry (Home tap, Match-End Review tap) unless the
+     caller is already routing to a filtered board (category tap). */
+  if (showSummary !== false){ try { openReviewSummary(); } catch(e){} }
   return true;
 }
 function exitBotReview(){
@@ -16630,6 +16851,8 @@ function exitBotReview(){
   try { renderReviewFilterBar(); } catch(e){}
   document.body.classList.remove("rv-mode");
   removeReviewTopEntry();
+  try { closeReviewSummary(); } catch(e){}
+  try { closeSkillsSheet(); } catch(e){}
   var st = $("rvStats"); if (st) st.hidden = true;
   var sb = $("rvStatsBtn"); if (sb) sb.setAttribute("aria-pressed", "false");
   var p = $("botReviewPanel"); if (p) p.hidden = true;
@@ -16640,26 +16863,20 @@ $("rvExit").addEventListener("click", function(){ exitBotReview(); });
 $("rvBack").addEventListener("click", function(){ exitBotReview(); });
 $("rvSettingsBtn").addEventListener("click", function(){ try { showView("settings"); } catch(e){} });
 $("rvStatsBtn").addEventListener("click", function(){
+  /* v28.55: the Stats / magnifying-glass icon toggles the full-screen
+     summary — the summary IS the Stats view now (v28.54 modal gone). */
   var st = $("rvStats"); if (!st) return;
-  st.hidden = !st.hidden;
-  var b = $("rvStatsBtn"); if (b) b.setAttribute("aria-pressed", st.hidden ? "false" : "true");
-  /* v28.54: the Stats modal shows the same shared Game Summary card as
-     the end screen — rendered fresh on every open, so the counts can
-     never be stale. No graph, no transparent overlay. */
-  if (!st.hidden){
-    try { reviewEnsureMarks(); } catch(e){}
-    var oppName = "Opponent";
-    try {
-      if (lichessGame && lichessGame.opponent && lichessGame.opponent.name) oppName = lichessGame.opponent.name;
-      else if (typeof currentCoach === "function") oppName = currentCoach().name;
-    } catch(e){}
-    try { renderGameSummaryCard($("rvStatsSummary"), gameSummaryData(), "You", oppName); } catch(e){}
-  }
+  if (!st.hidden){ closeReviewSummary(); return; }
+  openReviewSummary();
 });
 $("rvStatsClose").addEventListener("click", function(){
-  var st = $("rvStats"); if (st) st.hidden = true;
-  var b = $("rvStatsBtn"); if (b) b.setAttribute("aria-pressed", "false");
+  closeReviewSummary();   // close the summary to the board (not an exit)
 });
+(function(){
+  var sb = $("rvSummaryBack"); if (sb) sb.addEventListener("click", function(){ exitBotReview(); });
+  var sbo = $("rvSummaryBoard"); if (sbo) sbo.addEventListener("click", function(){ closeReviewSummary(); });
+  var ss = $("rvSummaryStart"); if (ss) ss.addEventListener("click", function(){ closeReviewSummary(); });
+})();
 $("rvShow").addEventListener("click", function(){
   if (!reviewActive) return;
   if (reviewMode === "learn" && learnActive){ learnViewPlayed = true; reviewGoTo(learnPly); return; }
@@ -16700,26 +16917,6 @@ $("rvBest").addEventListener("click", function(){
   rvTopNote = bestSan ? ("Best was " + bestSan + " \u2014 the arrow on the board shows it. Tap Show to see the move that was played.") : "No better move found here.";
   updateReviewTopBubble(reviewPly, botMarks[reviewPly - 1] || null, reviewMoveLabel(reviewPly), reviewLineText(reviewPly));
 });
-$("rvRetry").addEventListener("click", function(){
-  if (!reviewActive) return;
-  if (reviewMode === "learn" && learnActive){
-    /* v28.54: Retry in the puzzle — back to the position before the
-       mistake, same prompt, no truncation (the game stays intact). */
-    learnState = "waiting";
-    learnViewPlayed = false;
-    learnTryMark = null;
-    learnTopText = "You played " + learnOrigSan + " here. Can you find a better move?";
-    try { clearBestArrow("bot"); } catch(e){}
-    botGoTo(learnPly - 1);
-    updateReviewPanel();
-    return;
-  }
-  if (reviewPly < 1) return;
-  var ply = reviewPly;
-  exitBotReview();
-  botGoTo(ply - 1);
-  botBranch();
-});
 $("rvNext").addEventListener("click", function(){
   if (!reviewActive) return;
   if (reviewFilter){ reviewFilterGo(1); return; }
@@ -16734,9 +16931,134 @@ $("rvFilterClear").addEventListener("click", function(){
   if (reviewMode === "learn"){ reviewMode = "quick"; learnActive = false; }
   updateReviewPanel();
 });
-$("rvModeQuick").addEventListener("click", function(){ if (reviewActive) setReviewMode("quick"); });
-$("rvModeDeep").addEventListener("click", function(){ if (reviewActive) setReviewMode("deep"); });
-$("rvModeLearn").addEventListener("click", function(){ if (reviewActive) setReviewMode("learn"); });
+
+/* ================= v28.55: Skills sheet =================
+   Computed from the reviewed game where possible (castling, checks,
+   mates, captures, forks, defended / hanging pieces, book moves,
+   development) — sensible counts otherwise (a 0/1 or 0/N row, never
+   a made-up success). */
+function skillsHumanPlies(){
+  var human = "w"; try { human = botHumanColor(); } catch(e){}
+  var out = [];
+  for (var i = 0; i < botSans.length; i++) if ((i % 2 === 0) === (human === "w")) out.push(i);
+  return out;
+}
+function skillsCounts(){
+  var human = "w"; try { human = botHumanColor(); } catch(e){}
+  var plies = skillsHumanPlies();
+  var d = { n: plies.length, castled: 0, castledEarly: 0, checks: 0, mates: 0, captures: 0, forks: 0, wonMat: 0, defended: 0, free: 0, book: 0, centre: 0, dev: 0, queenEarly: 0, noBlunder: 0, bookDen: 0, openDen: 0 };
+  var devSeen = {};
+  for (var k = 0; k < plies.length; k++){
+    var i = plies[k];
+    if (i <= 5) d.bookDen++;
+    if (i < 20) d.openDen++;
+    var san = botSans[i] || "";
+    var before = botSnaps[i] ? botSnaps[i].state : null;
+    var after = botSnaps[i + 1] ? botSnaps[i + 1].state : null;
+    if (!before || !after) continue;
+    var mv = null; try { mv = uciMove(before, botUcis[i]); } catch(e){}
+    if (!mv) continue;
+    var pc = before.b[mv.from];
+    var color = pc ? pc[0] : human;
+    var enemy = opp(color);
+    if (/O-O/.test(san)){ d.castled++; if (i < 20) d.castledEarly++; }
+    try { if (inCheck(after, enemy)){ d.checks++; if (!anyLegal(after, enemy)) d.mates++; } } catch(e){}
+    if (/x/.test(san)) d.captures++;
+    try {
+      var hits = [];
+      attacksFrom(after, mv.to).forEach(function(sq){ var q = after.b[sq]; if (q && q[0] === enemy && (q[1] === "K" || VAL[q[1]] >= 3)) hits.push(sq); });
+      if (hits.length >= 2) d.forks++;
+    } catch(e){}
+    try { var cap = before.b[mv.to]; if (cap && VAL[cap[1]] >= 3 && defendersOf(before, mv.to, enemy).length === 0) d.wonMat++; } catch(e){}
+    try { if (defendersOf(after, mv.to, color).length > 0 || !attacked(after, mv.to, enemy)) d.defended++; } catch(e){}
+    try { if (hangingList(after, color).length === 0) d.free++; } catch(e){}
+    if (isBookPly(i, botMarks[i])) d.book++;
+    try { if (pc && pc[1] === "P" && ["d4","e4","d5","e5","c4","f4","c5","f5"].indexOf(sqName(mv.to)) >= 0) d.centre++; } catch(e){}
+    try {
+      if (pc && (pc[1] === "N" || pc[1] === "B")){
+        var home = (color === "w" ? [1, 6, 2, 5] : [57, 62, 58, 61]);
+        if (home.indexOf(mv.from) >= 0 && !devSeen[mv.from]){ devSeen[mv.from] = 1; d.dev++; }
+      }
+    } catch(e){}
+    if (pc && pc[1] === "Q" && i < 12) d.queenEarly++;
+    var mk = botMarks[i]; if (mk && mk.cls !== "blunder") d.noBlunder++;
+  }
+  return d;
+}
+function skillsData(tab){
+  var c = skillsCounts();
+  var n = c.n;
+  if (tab === "openings") return [
+    { icon: "\uD83D\uDCD6", label: "Book moves", done: c.book, total: c.bookDen },
+    { icon: "\u265F", label: "Centre pawns", done: c.centre, total: c.openDen },
+    { icon: "\u265E", label: "Developing pieces", done: c.dev, total: 4 },
+    { icon: "\u2654", label: "Castled early", done: c.castledEarly, total: 1 },
+    { icon: "\u2655", label: "Queen stayed home early", done: c.queenEarly === 0 ? 1 : 0, total: 1 }
+  ];
+  if (tab === "tactics") return [
+    { icon: "\u00D7", label: "Captures", done: c.captures, total: n },
+    { icon: "+", label: "Checks given", done: c.checks, total: n },
+    { icon: "\u2648", label: "Forks", done: c.forks, total: n },
+    { icon: "\u265C", label: "Won material", done: c.wonMat, total: c.captures },
+    { icon: "\u2713", label: "No blunders", done: c.noBlunder, total: n }
+  ];
+  return [
+    { icon: "\u2654", label: "Castling", done: c.castled, total: 1 },
+    { icon: "\u265C", label: "Defends pieces", done: c.defended, total: n },
+    { icon: "\u265E", label: "Developing pieces", done: c.dev, total: 4 },
+    { icon: "\u265B", label: "Checkmates", done: c.mates, total: 1 },
+    { icon: "\u265F", label: "Free pieces", done: c.free, total: n }
+  ];
+}
+var skillsTab = "fundamentals";
+function renderSkillsSheet(tab){
+  if (tab) skillsTab = tab;
+  var rows = skillsData(skillsTab);
+  var el = $("rvSkillsRows"); if (!el) return;
+  el.innerHTML = rows.map(function(r){
+    var pct = r.total > 0 ? Math.max(0, Math.min(100, Math.round(100 * r.done / r.total))) : 0;
+    return '<div class="rv-skill"><div class="rv-skill-top"><span class="sk-ic">' + escHtml(r.icon) + '</span><span class="sk-lab">' + escHtml(r.label) + '</span><span class="sk-cnt">' + r.done + '/' + r.total + '</span></div><div class="sk-bar"><i style="width:' + pct + '%"></i></div></div>';
+  }).join("");
+  Array.prototype.forEach.call(document.querySelectorAll("[data-skills-tab]"), function(b){
+    b.setAttribute("aria-pressed", b.getAttribute("data-skills-tab") === skillsTab ? "true" : "false");
+  });
+}
+function openSkillsSheet(){
+  if (!reviewActive) return false;
+  try { reviewEnsureMarks(); } catch(e){}
+  renderSkillsSheet(skillsTab);
+  var sh = $("rvSkillsSheet"); if (!sh) return false;
+  sh.hidden = false;
+  return true;
+}
+function closeSkillsSheet(){
+  var sh = $("rvSkillsSheet"); if (sh) sh.hidden = true;
+}
+(function(){
+  var b = $("rvSkills"); if (b) b.addEventListener("click", function(){ if (reviewActive) openSkillsSheet(); });
+  var c = $("rvSkillsClose"); if (c) c.addEventListener("click", function(){ closeSkillsSheet(); });
+  var sh = $("rvSkillsSheet"); if (sh) sh.addEventListener("click", function(e){ if (e.target === sh) closeSkillsSheet(); });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-skills-tab]"), function(btn){
+    btn.addEventListener("click", function(){ renderSkillsSheet(btn.getAttribute("data-skills-tab")); });
+  });
+})();
+
+/* v28.55 ROUTING: the one entry point for a Game Review tap on Home
+   (and the Opponents detail list). It loads the saved game and opens
+   the Game Review summary for that exact game — and it NEVER navigates
+   to Play, Online or Save. The old Home handler fell back to
+   showView("save") on any error, which is exactly the reported bug. */
+function openGameReviewFromSaved(rec){
+  if (!rec) return false;
+  if (lichessLiveGame()){ try { botSay("Finish your live online game first — Review can wait until it ends."); } catch(e){} return false; }
+  try { openSavedGame(rec); } catch(e){}
+  if (botSans.length && botResult !== "*"){
+    if (reviewActive) return true;
+    try { return enterBotReview(true); } catch(e){ return reviewActive; }
+  }
+  return reviewActive;
+}
+
 function updateSavedGameResult(){
   // A game already saved keeps its real result: resign, mate, stalemate
   // or flag fall updates the saved row instead of leaving "Not finished".
@@ -18511,8 +18833,18 @@ function resumeLiveGame(){
 }
 function openSavedGame(rec){
   if (lichessLiveGame()){ botSay("Finish your live online game first — Review can wait until it ends."); return; }   // v28.48: replaying a saved game onto a live Lichess board would corrupt it
+  /* v28.55 ROUTING: a saved game must load onto a clean board even
+     when Play mode is Online — startBotGame() in Online mode just
+     opens the Play setup sheet and never resets the board, so a
+     saved game would pile onto the old one and Review would land on
+     Play/Online instead. Borrow Coach mode for the reset, then put
+     the saved mode back. */
+  var __prevMode = settings.playMode;
+  try { if (__prevMode === "online") settings.playMode = "coach"; } catch(e){}
   showView("bot");
+  try { dismissPlaySetup(); } catch(e){}
   startBotGame();
+  try { settings.playMode = __prevMode; } catch(e){}
   botLoadedSaveId = rec.id;
   (rec.ucis || []).forEach(function(u){
     var mv = uciMove(botState, u);
