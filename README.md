@@ -3,7 +3,7 @@
 A chess app that runs as a single-page web app — play against a bot, solve puzzles, and replay legendary matches, with a coach that explains your moves.
 
 **Live site:** https://suryansh9016-bot.github.io/chaturanga/
-**Latest version:** v28.55 — 3 Dec 2026, Game Review only: fixed review routing, full-screen summary with 8 categories, minimal board, Skills sheet (see below)
+**Latest version:** v28.56 — 3 Dec 2026, Game Review only: theme-solid Skills sheet, filtered Next/Prev navigation from Summary/Skills rows, Show renamed Play (coach game from review position), coach bubble unclipped, short opponent label (see below)
 
 ## What it does
 
