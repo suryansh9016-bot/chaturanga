@@ -3871,7 +3871,6 @@ body.coach-box[data-view] .bot-coach .bubble.fb-ok .ch-entry:last-child,body.coa
 .v28-rvgraph{display:flex;align-items:flex-end;gap:2px;height:44px;margin:10px 0 2px;padding:0 2px}
 .v28-rvgraph .rv-gbar{flex:1;min-width:3px;border:none;border-radius:2px 2px 0 0;padding:0;cursor:pointer}
 .v28-rvgraph .rv-gbar.rv-gcur{outline:2px solid var(--accent);outline-offset:1px}
-#rvReveal{background:#f7c631!important;color:#262421!important;border-color:#d9a91f!important}
 </style>
 
 <style id="v28q1">
@@ -4853,6 +4852,60 @@ body.rv-mode[data-view="bot"] .js-bot{display:flex !important;flex-direction:col
 body.rv-mode .bot-board-slot{flex:1 1 auto !important;min-height:180px !important;container-type:size !important}
 body.rv-mode[data-view="bot"] .bot-wrap>.bot-board-slot .board{min-width:0 !important;width:min(100cqw,calc(100cqh - 28px)) !important;margin-top:0 !important}
 </style>
+<style id="v28-53">
+/* ===== v28.53 — resign drops the rating; rating history in Stats; Lichess perfs refresh after a game ===== */
+/* History list under each Ratings row: one compact line per recent change
+   (date, before → after, result). Token-driven only — no hard-coded
+   colours, so every theme inherits it. */
+.v28-rating-hist{margin:2px 0 8px}
+.v28-rating-hist-row{display:flex;align-items:baseline;gap:10px;padding:5px 4px;font-size:13px;color:var(--ink-soft);border-top:1px solid var(--line)}
+.v28-rating-hist-row .r-date{flex:none}
+.v28-rating-hist-row .r-move{flex:1;color:var(--ink)}
+.v28-rating-hist-row .r-res{flex:none;font-weight:700}
+</style>
+<style id="v28-54">
+/* ===== v28.54 — end-screen summary card, full-width review board, opaque Stats modal, Learn puzzle, Lichess-style ratings ===== */
+/* Board locked full width in review: SUPERSEDES the v28.52 container-query
+   shrink rules (board width:min(100cqw,calc(100cqh - 28px)), slot flex:1 1
+   auto / min-height:180px / container-type:size). The board never shrinks
+   now — the review column scrolls instead (v28.52 made the scroll-area a
+   real flex column with overflow-y:auto; that stays). Same selectors,
+   later block, !important wins. */
+body.rv-mode[data-view="bot"] .bot-wrap>.bot-board-slot .board{width:100%!important;max-width:100vw!important;aspect-ratio:1/1!important;margin:0!important;margin-top:0!important;padding:0!important;min-width:0!important;flex:none!important;flex-shrink:0!important}
+body.rv-mode .bot-board-slot{flex:none!important;min-height:0!important;container-type:normal!important}
+/* Shared Game Summary card — one component for the end screen, the Stats
+   modal and the Start Review screen, so the counts can never disagree. */
+.v28-scard{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 12px 8px;margin-top:10px;text-align:left}
+.v28-scard h3{font-size:14px;font-weight:800;margin:0 0 8px}
+.v28-scard .v28-accrow{display:flex;gap:8px;margin-bottom:10px}
+.v28-scard .v28-acc{flex:1;background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:8px 10px;text-align:center}
+.v28-scard .v28-acc .a-lab{font-size:11px;font-weight:700;color:var(--ink-soft)}
+.v28-scard .v28-acc .a-val{font-size:20px;font-weight:800}
+.v28-scard .v28-sumrow{display:flex;align-items:center;gap:10px;width:100%;background:transparent;border:0;border-top:1px solid var(--line);padding:8px 4px;color:var(--ink);font-size:13.5px;text-align:left}
+.v28-scard .v28-sumrow .s-lab{flex:1;font-weight:600}
+.v28-scard .v28-sumrow .s-cnt{font-weight:800;min-width:18px;text-align:right}
+.v28-scard .v28-sumrow:disabled{opacity:.45}
+.v28-scard .v28-sumrow:not(:disabled){cursor:pointer}
+.v28-scard .v28-sumrow .rv-badge{flex:none}
+.v28-scard .v28-sumnote{font-size:12px;color:var(--ink-soft);padding:6px 4px 2px}
+/* End-screen summary sits inside the result sheet, under the buttons. */
+.v28-endsum{margin-top:12px}
+/* Review filter bar — Prev / "Blunder 1 of 3" / Next, under the actions. */
+.v28-filterbar{display:flex;align-items:center;gap:8px;margin-top:8px}
+.v28-filterbar:not([hidden]){display:flex}
+.v28-filterbar .f-lab{flex:1;text-align:center;font-weight:800;font-size:13.5px}
+.v28-filterbar button{flex:none;min-height:38px;min-width:64px;border-radius:10px;border:1px solid var(--line-strong);background:var(--surface2);color:var(--ink);font-weight:800}
+.v28-filterbar button:disabled{opacity:.4}
+.v28-filterbar .f-x{min-width:38px}
+/* Stats is a solid opaque modal now — the transparent overlay and the bar
+   graph are gone (v28.54). The base .rv-stats-panel is already a fixed
+   full-screen scrim; this centers the card instead of bottom-sheeting it,
+   so the move list and bottom buttons sit behind the scrim, not colliding
+   with the card. */
+#rvStats{align-items:center!important;background:rgba(0,0,0,.6)!important;z-index:120!important}
+#rvStats .rv-stats-card{width:min(360px,100%);max-height:82dvh;border-radius:16px!important;padding:14px 14px calc(14px + env(safe-area-inset-bottom));background:var(--bg)!important}
+#rvStats .v28-scard{margin-top:8px;border:0;padding:0}
+</style>
 </head>
 <body data-view="home">
   <div id="splashOverlay" aria-hidden="true">
@@ -5142,12 +5195,12 @@ body.rv-mode[data-view="bot"] .bot-wrap>.bot-board-slot .board{min-width:0 !impo
         <div class="rv-stats-panel" id="rvStats" hidden>
           <div class="rv-stats-card">
             <div class="rv-stats-head"><b>Review stats</b><button id="rvStatsClose" type="button" aria-label="Close stats">&#10005;</button></div>
-            <div class="v28-rvsum" id="rvSummary" hidden></div>
-            <div class="v28-rvmode" id="rvModeRow" role="group" aria-label="Analysis mode"><button id="rvModeQuick" type="button" aria-pressed="true">Quick Review</button><button id="rvModeDeep" type="button" aria-pressed="false">Deep Analysis</button><button id="rvModeLearn" type="button" aria-pressed="false">Learn From Mistakes</button></div>
-            <div class="v28-rvgraph" id="rvGraph" aria-label="Evaluation graph"></div>
+            <div id="rvStatsSummary"></div>
           </div>
         </div>
-        <div class="rv-actions"><button id="rvShow" type="button">Show</button><button id="rvBest" type="button">Best</button><button id="rvRetry" type="button">Retry</button><button id="rvReveal" type="button" hidden>Show answer</button><button id="rvNext" type="button" class="rv-next">Next &rsaquo;</button></div>
+        <div class="v28-rvmode" id="rvModeRow" role="group" aria-label="Analysis mode"><button id="rvModeQuick" type="button" aria-pressed="true">Quick Review</button><button id="rvModeDeep" type="button" aria-pressed="false">Deep Analysis</button><button id="rvModeLearn" type="button" aria-pressed="false">Learn From Mistakes</button></div>
+        <div class="rv-actions"><button id="rvShow" type="button">Show</button><button id="rvBest" type="button">Best</button><button id="rvRetry" type="button">Retry</button><button id="rvNext" type="button" class="rv-next">Next &rsaquo;</button></div>
+        <div class="v28-filterbar" id="rvFilterBar" hidden><button id="rvFilterPrev" type="button" aria-label="Previous in filter">&#8249; Prev</button><span class="f-lab" id="rvFilterLabel"></span><button id="rvFilterNext" type="button" aria-label="Next in filter">Next &rsaquo;</button><button id="rvFilterClear" type="button" class="f-x" aria-label="Clear filter">&#10005;</button></div>
       </div>
       <div class="bot-controls">
         <div class="play-toggles" role="group" aria-label="Auto hint and engine switches">
@@ -5313,6 +5366,7 @@ body.rv-mode[data-view="bot"] .bot-wrap>.bot-board-slot .board{min-width:0 !impo
       <h2 id="botResultTitle">Game over</h2>
       <p class="bot-result-sub" id="botResultSub"></p>
       <p class="bot-result-rating" id="botResultRating"></p>
+      <div class="v28-endsum" id="botResultSummary" hidden></div>
       <div class="play-setup-actions result-actions">
         <button class="ps-start" id="botResultRematch" type="button">Rematch</button>
         <div class="result-duo">
@@ -8687,7 +8741,7 @@ function lichessSetupBoard(full){
   botStarted = true; botOver = false; botSelected = null; botLegalSel = []; botHintSq = []; botLastMove = null;
   botSans = []; botHistory = []; botCaptured = { w: [], b: [] };
   botMarks = []; botMarkToken++; botSfEvals = []; reviewSfToken++;
-  botUcis = []; botResult = "*"; botLoadedSaveId = null; botResultRated = false;
+  botUcis = []; botResult = "*"; botLoadedSaveId = null; botResultRated = false; botResignedByHuman = false;
   // v28.52: a new online game must not inherit the last eval on screen —
   // a Review of a lost game left "-7.85" in #botEvalScore, and the locked
   // bar never re-runs the engine to overwrite it.
@@ -8783,6 +8837,46 @@ function lichessApplyGameState(st){
   g.lastWinner = st.winner || null;
   if (st.status && LICHESS_TERMINAL.indexOf(st.status) >= 0) lichessEndGame(st.status, st.winner || null);
 }
+/* v28.53: Lichess rates the game on its side, but the app only fetched
+   /api/account at connect time — the Settings card kept the stale pre-game
+   number forever, so a resign looked like it changed nothing. After a
+   rated game ends, re-fetch the account once (same call as connect) and
+   show the before → after on the end screen. Only on game end, never on
+   moves; a failed refetch keeps the old number silently. Aborted and
+   unrated games never move a Lichess rating, so they skip the refetch. */
+function lichessRefreshAccountAfterGame(status){
+  var token = lichessToken();
+  if (!token || !lichessAccount || !lichessGame) return null;
+  if (status === "aborted" || !lichessGame.rated) return null;
+  var gid = lichessGame.gameId;
+  var speed = lichessGame.speed || "";
+  var key = (speed === "bullet" || speed === "blitz" || speed === "rapid" || speed === "classical") ? speed : null;
+  if (!key){
+    // A resumed game (or an old stream) may carry no speed — fall back
+    // to the game's time control, which maps 1:1 to the local categories.
+    var cat = ratingCategoryForTc(lichessGame.tc || settings.lichessTc || "");
+    if (cat === "bullet") key = "bullet"; else if (cat === "blitz") key = "blitz"; else if (cat === "rapid") key = "rapid";
+    else return null;
+  }
+  var before = (lichessAccount.perfs && lichessAccount.perfs[key] && typeof lichessAccount.perfs[key].rating === "number") ? lichessAccount.perfs[key].rating : null;
+  return lichessVerifyToken(token).then(function(acc){
+    try { renderLichessCard(); } catch(e){}
+    // The user may have started a new game (or left) while the refetch
+    // was in flight — never write a stale game's numbers onto a new screen.
+    if (!lichessGame || lichessGame.gameId !== gid) return null;
+    var o = $("botResultOverlay");
+    if (!o || o.hidden) return null;
+    var after = (acc && acc.perfs && acc.perfs[key] && typeof acc.perfs[key].rating === "number") ? acc.perfs[key].rating : null;
+    if (before === null || after === null) return null;
+    var d = after - before;
+    if (d === 0) return null;   // nothing moved — nothing to report
+    var r = $("botResultRating");
+    if (!r) return null;
+    var label = key.charAt(0).toUpperCase() + key.slice(1);
+    r.textContent = label + " " + before + " → " + after + " (" + (d >= 0 ? "+" : "") + d + ")";
+    return { key: key, before: before, after: after, delta: d };
+  }).catch(function(){ return null; });   // keep the old number — no crash, no blocking
+}
 function lichessEndGame(status, winner){
   if (!lichessGame || lichessGame.over) return;
   var g = lichessGame;
@@ -8813,6 +8907,7 @@ function lichessEndGame(status, winner){
   buzz(40);
   try { runEnginePanel("bot"); } catch(e){}
   showBotResult(title, sub);
+  try { lichessRefreshAccountAfterGame(status); } catch(e){}   // v28.53: re-fetch /api/account once — the Settings card and the end screen show the new rating
   try { saveLichessGame(); } catch(e){}   // v28.48: an online game auto-saves into Game Review the moment it ends
 }
 /* v28.47 Bug 2: the 10s abort was too tight for slow phone internet, and a
@@ -9067,7 +9162,7 @@ function ownerUnlockTry(){
   if (btn) btn.addEventListener("click", function(){ ownerUnlockTry(); });
 })();
 /* ================= end v28.42 ================= */
-var settings = { board:"green", sound:true, volume:"normal", moveVolume:70, musicOn:true, trackVolume:50, musicInGame:false, leavesOn:true, trackDelay:0, lichessTc:"10+0", lichessRated:true, slimV2837:true, pieces:"modern", character:"alien", moveSound:"chesscom", soundStyle:"chesscom", moveSoundAll:null, soundStyleWins:true, themeSounds:{}, boardFx:{}, playMode:"coach", sfLevel:"hard", botSide:"w", botElo:1000, timeControl:"10+0", userRating:1200, ratings:{rapid:null,blitz:null,bullet:null}, ratingStats:{rapid:{games:0,last:null},blitz:{games:0,last:null},bullet:{games:0,last:null}}, sfOn:true, autoHint:true, showEngine:false, showMarks:true, showArrows:true, pieceSpeed:"normal", moveFx:"theme", boardStyle:"theme", boardTexture:"keep", explainer:"classic", coachDelayMs:1000, piecesV2:true, piecesV3:true, piecesV4:true, piecesV289:true, soundV5:true, grassV6:true, soundV7:true, soundV8:true, miamiV28:true, forestV28:true, ogV283:true, themeDefaultV2815:true, coachDefaultV2816:true, alienDefaultV2820:true, engineDefaultV2820:true, coachDelayV2823:true, coachSizeDefaultV2827:true, ultraThemeV2829:true, slimV2832:true, helmet:false, coachSize:115, coachShiftX:0, coachShiftY:40, coachFreeSize:true, focusMode:false };
+var settings = { board:"green", sound:true, volume:"normal", moveVolume:70, musicOn:true, trackVolume:50, musicInGame:false, leavesOn:true, trackDelay:0, lichessTc:"10+0", lichessRated:true, slimV2837:true, pieces:"modern", character:"alien", moveSound:"chesscom", soundStyle:"chesscom", moveSoundAll:null, soundStyleWins:true, themeSounds:{}, boardFx:{}, playMode:"coach", sfLevel:"hard", botSide:"w", botElo:1000, timeControl:"10+0", userRating:1200, ratings:{rapid:null,blitz:null,bullet:null}, ratingStats:{rapid:{games:0,last:null},blitz:{games:0,last:null},bullet:{games:0,last:null}}, ratingHistory:{rapid:[],blitz:[],bullet:[]}, sfOn:true, autoHint:true, showEngine:false, showMarks:true, showArrows:true, pieceSpeed:"normal", moveFx:"theme", boardStyle:"theme", boardTexture:"keep", explainer:"classic", coachDelayMs:1000, piecesV2:true, piecesV3:true, piecesV4:true, piecesV289:true, soundV5:true, grassV6:true, soundV7:true, soundV8:true, miamiV28:true, forestV28:true, ogV283:true, themeDefaultV2815:true, coachDefaultV2816:true, alienDefaultV2820:true, engineDefaultV2820:true, coachDelayV2823:true, coachSizeDefaultV2827:true, ultraThemeV2829:true, slimV2832:true, helmet:false, coachSize:115, coachShiftX:0, coachShiftY:40, coachFreeSize:true, focusMode:false };
 try {
   var savedSettings = JSON.parse(localStorage.getItem("chessrank-settings") || "null");
   if (savedSettings){
@@ -9285,6 +9380,8 @@ try {
         }
       });
     }
+    /* v28.53: rating history — validated on load, capped at 20 per category. */
+    if (savedSettings.ratingHistory && typeof savedSettings.ratingHistory === "object") settings.ratingHistory = sanitizeRatingHistory(savedSettings.ratingHistory);
     if (typeof savedSettings.sfOn === "boolean") settings.sfOn = savedSettings.sfOn;
     if (typeof savedSettings.helmet === "boolean") settings.helmet = savedSettings.helmet;
     if (typeof savedSettings.coachSize === "number" && isFinite(savedSettings.coachSize)) settings.coachSize = Math.max(60, Math.min(160, Math.round(savedSettings.coachSize)));
@@ -11583,61 +11680,78 @@ function reviewExplainerText(ply){
   return explainDynamic(f, clsObj, "review");
 }
 /* ---- Review summary, eval graph, deep analysis, learn mode ---- */
-function reviewSummary(){
-  var human = "w"; try { human = botHumanColor(); } catch(e){}
-  var counts = { best: 0, brilliant: 0, good: 0, inaccuracy: 0, mistake: 0, blunder: 0 };
+/* v28.54: ONE shared Game Summary — the same analysis data feeds the
+   match-end card, the Stats modal and the Start Review screen, so the
+   counts can never disagree. Accuracy is the same 100*exp(-loss/300)
+   per-move formula reviewSummary always used. "Great" is counted from
+   the word (the explainer fork only); the judge itself never emits it. */
+var V28_SUM_CATS = [
+  { key: "brilliant", label: "Brilliant", glyph: "!!", cls: "brilliant" },
+  { key: "great", label: "Great", glyph: "!", cls: "great" },
+  { key: "best", label: "Best", glyph: "★", cls: "great" },
+  { key: "good", label: "Good", glyph: "✓", cls: "good" },
+  { key: "inaccuracy", label: "Inaccuracy", glyph: "?!", cls: "inaccuracy" },
+  { key: "mistake", label: "Mistake", glyph: "?", cls: "mistake" },
+  { key: "blunder", label: "Blunder", glyph: "??", cls: "blunder" }
+];
+function v28SumCountsFor(color){
+  var counts = { best: 0, brilliant: 0, great: 0, good: 0, inaccuracy: 0, mistake: 0, blunder: 0 };
   var accSum = 0, accN = 0;
   for (var i = 0; i < botSans.length; i++){
-    var isPlayer = (i % 2 === 0) === (human === "w");
+    var isPlayer = (i % 2 === 0) === (color === "w");
     if (!isPlayer) continue;
     var m = botMarks[i]; if (!m) continue;
     if (m.word === "Best move") counts.best++;
     else if (m.word === "Brilliant") counts.brilliant++;
+    else if (m.word === "Great") counts.great++;
     else if (m.cls === "good") counts.good++;
     else if (m.cls === "inaccuracy") counts.inaccuracy++;
     else if (m.cls === "mistake") counts.mistake++;
     else if (m.cls === "blunder") counts.blunder++;
     if (typeof m.loss === "number"){ accSum += 100 * Math.exp(-Math.max(0, m.loss) / 300); accN++; }
   }
-  return { counts: counts, acc: accN ? Math.round(accSum / accN) + "%" : "—", n: accN };
+  return { counts: counts, acc: accN ? Math.round(accSum / accN) : null, n: accN };
 }
-function renderReviewSummary(){
-  var el = $("rvSummary"); if (!el) return;
-  if (!botSans.length){ el.hidden = true; el.innerHTML = ""; return; }
-  var s = reviewSummary(), c = s.counts;
-  el.hidden = false;
-  el.innerHTML = '<span class="rvsum-acc">Accuracy <b>' + s.acc + '</b></span>'
-    + '<span>Best ' + c.best + '</span>'
-    + '<span>Brilliant ' + c.brilliant + '</span>'
-    + '<span>Good ' + c.good + '</span>'
-    + '<span class="rvsum-bad">Inaccuracies ' + c.inaccuracy + '</span>'
-    + '<span class="rvsum-bad">Mistakes ' + c.mistake + '</span>'
-    + '<span class="rvsum-bad">Blunders ' + c.blunder + '</span>';
+function gameSummaryData(){
+  var human = "w"; try { human = botHumanColor(); } catch(e){}
+  return { you: v28SumCountsFor(human), opp: v28SumCountsFor(opp(human)) };
 }
-/* v28.14: the Review graph + eval chip read the Stockfish eval when one
-   was stored for that ply, and the in-page heuristic otherwise. The
-   heuristic never pretends to be the engine: bars drawn from Stockfish
-   carry data-src="sf". */
+function summaryCardHTML(data, youName, oppName){
+  var h = '<div class="v28-scard"><h3>Game Summary</h3><div class="v28-accrow">'
+    + '<div class="v28-acc"><div class="a-lab">' + escHtml(youName || "You") + ' Accuracy</div><div class="a-val">' + (data.you.acc == null ? "—" : data.you.acc + "%") + '</div></div>'
+    + '<div class="v28-acc"><div class="a-lab">' + escHtml(oppName || "Opponent") + ' Accuracy</div><div class="a-val">' + (data.opp.acc == null ? "—" : data.opp.acc + "%") + '</div></div></div>';
+  V28_SUM_CATS.forEach(function(c){
+    var n = data.you.counts[c.key] || 0;
+    h += '<button type="button" class="v28-sumrow" data-sumcat="' + c.key + '"' + (n > 0 ? '' : ' disabled') + '><span class="rv-badge ' + c.cls + '">' + c.glyph + '</span><span class="s-lab">' + c.label + '</span><span class="s-cnt">' + n + '</span></button>';
+  });
+  h += '<div class="v28-sumnote">Tap a move type to review only those moves.</div></div>';
+  return h;
+}
+function renderGameSummaryCard(el, data, youName, oppName){
+  if (!el) return;
+  el.innerHTML = summaryCardHTML(data, youName, oppName);
+  Array.prototype.forEach.call(el.querySelectorAll("[data-sumcat]"), function(b){
+    b.addEventListener("click", function(){
+      var key = b.getAttribute("data-sumcat");
+      var n = data.you.counts[key] || 0;
+      if (!n) return;   // a 0-count category does nothing
+      reviewOpenCategory(key);
+    });
+  });
+}
+function reviewSummary(){
+  var s = gameSummaryData();
+  return { counts: s.you.counts, acc: s.you.acc == null ? "—" : s.you.acc + "%", n: s.you.n };
+}
+/* v28.14: the Review eval chip reads the Stockfish eval when one was
+   stored for that ply, and the in-page heuristic otherwise. The
+   heuristic never pretends to be the engine. (v28.54: the bar graph
+   that used this is deleted — the eval chip + accuracy still use it.) */
 function reviewEvalCp(ply){
   if (typeof botSfEvals[ply] === "number") return botSfEvals[ply];
   var sn = botSnaps[ply];
   if (!sn || !sn.state) return null;
   try { return heuristicEvalCp(sn.state); } catch(e){ return null; }
-}
-function renderReviewGraph(){
-  var g = $("rvGraph"); if (!g) return;
-  if (!botSans.length){ g.innerHTML = ""; return; }
-  var out = [];
-  for (var p = 1; p <= botSans.length; p++){
-    var cp = reviewEvalCp(p); if (cp == null) cp = 0;
-    var src = (typeof botSfEvals[p] === "number") ? " sf" : "";
-    var h = 8 + 84 / (1 + Math.exp(-cp / 300));
-    out.push('<button type="button" class="rv-gbar' + (p === reviewPly ? ' rv-gcur' : '') + '" data-ply="' + p + '"' + (src ? ' data-src="sf"' : '') + ' style="height:' + h.toFixed(0) + '%;background:' + (cp >= 0 ? '#e8e8e8' : '#55504a') + '" title="Move ' + p + ': ' + (cp >= 0 ? '+' : '-') + (Math.abs(cp) / 100).toFixed(1) + '"></button>');
-  }
-  g.innerHTML = out.join("");
-  Array.prototype.forEach.call(g.querySelectorAll(".rv-gbar"), function(b){
-    b.addEventListener("click", function(){ reviewGoTo(+b.getAttribute("data-ply")); });
-  });
 }
 function deepAnalysisText(ply){
   var before = botSnaps[ply - 1] ? botSnaps[ply - 1].state : null;
@@ -11698,82 +11812,73 @@ function deepRefreshEngine(ply){
   } catch(e){}
 }
 var reviewMode = "quick";
-var learnActive = false, learnPly = 0, learnBestUci = null, learnBestSan = null, learnOrigSan = "", learnWhy = "", learnTries = 0, learnPromptText = "";
+var learnActive = false, learnPly = 0, learnBestUci = null, learnBestSan = null, learnOrigSan = "", learnWhy = "", learnTries = 0, learnTopText = "", learnState = "waiting", learnViewPlayed = false, learnTryMark = null;
 function syncReviewModeUI(){
   [["rvModeQuick","quick"],["rvModeDeep","deep"],["rvModeLearn","learn"]].forEach(function(p){
     var b = $(p[0]); if (b) b.setAttribute("aria-pressed", reviewMode === p[1] ? "true" : "false");
   });
-  var rv = $("rvReveal"); if (rv) rv.hidden = !(reviewMode === "learn" && learnActive);
 }
 function setReviewMode(m){
   if (m === "learn"){ reviewMode = "learn"; learnStart(); if (!learnActive) updateReviewPanel(); return; }
-  reviewMode = m; learnActive = false;
+  reviewMode = m; learnActive = false; reviewClearFilter();
   updateReviewPanel();
   if (m === "deep") deepRefreshEngine(reviewPly);
 }
 function learnStart(){
+  /* v28.54: Learn From Mistakes is a real puzzle now — filter to MY
+     bad moves only (Mistakes (?), Blunders (??) AND Inaccuracies (?!)),
+     rewind to the position before each one, and let me play the better
+     move on the board. Inaccuracies are included because the in-page
+     judge marks the canonical bad move (2.g4, which allows Qh4#) as an
+     Inaccuracy, not a mistake — without them Learn finds nothing in
+     exactly the games it exists for. The game is NEVER truncated (the
+     old botBranch() cut the rest of the game off); the prompt lives in
+     the one review bubble, not a second botSay entry underneath it. */
+  try { reviewEnsureMarks(); } catch(e){}
   var human = "w"; try { human = botHumanColor(); } catch(e){}
-  var target = 0;
+  var plies = [];
   for (var i = 0; i < botSans.length; i++){
     var m = botMarks[i];
     if (!m) continue;
     var isPlayer = (i % 2 === 0) === (human === "w");
-    if (isPlayer && (m.cls === "inaccuracy" || m.cls === "mistake" || m.cls === "blunder")){ target = i + 1; break; }
+    if (isPlayer && (m.cls === "mistake" || m.cls === "blunder" || m.cls === "inaccuracy")) plies.push(i + 1);
   }
-  if (!target){ learnActive = false; learnPromptText = ""; return; }
-  var ply = target;
-  var before = botSnaps[ply - 1] ? botSnaps[ply - 1].state : null;
-  var mv = null; try { mv = uciMove(before, botUcis[ply - 1]); } catch(e){}
-  if (!before || !mv){ learnActive = false; return; }
-  var res = botMarks[ply - 1];
-  learnPly = ply; learnBestUci = (res && res.bestUci) || null; learnBestSan = (res && res.bestSan) || null;
-  if (!learnBestUci){ try { learnBestUci = bestUciOf(before); var bm = uciMove(before, learnBestUci); if (bm) learnBestSan = sanFor(before, bm); } catch(e){} }
-  learnOrigSan = botSans[ply - 1];
-  try { learnWhy = badReason(before, mv, true) || ""; } catch(e){ learnWhy = ""; }
-  if (!learnWhy && res && res.engReason) learnWhy = res.engReason;
-  learnTries = 0;
-  reviewPly = ply - 1;
-  botGoTo(ply - 1);
-  botBranch();
+  if (!plies.length){
+    learnActive = false; learnTopText = "";
+    reviewClearFilter();
+    updateReviewPanel();
+    return;
+  }
   learnActive = true;
-  var mode = explainerMode();
-  learnPromptText = mode === "human"
-    ? "Here's one from your game — you played " + learnOrigSan + ", and it didn't quite work. Can you spot something stronger here? Give it a try, and we'll talk through it."
-    : mode === "dynamic"
-    ? "Learn from your mistake — " + learnOrigSan + " was a " + (res ? res.word : "mistake") + ". The position is set up before it. Find the better move and play it — I'll tell you how it went."
-    : "Learn from your mistake — you played " + learnOrigSan + ". Find a better move here. Play it on the board.";
-  try { botSay(learnPromptText); } catch(e){}
-  try { botSetTurn("Your move — find something better than " + learnOrigSan + "."); } catch(e){}
-  try { updateReviewPanel(); } catch(e){}
+  reviewMode = "learn";
+  reviewSetFilter("learn", "mistake", plies);
 }
-function learnOnRetry(plyIndex, res, actor){
-  if (!learnActive || actor !== "you" || !res) return;
-  if (plyIndex !== learnPly - 1) return;
-  learnTries++;
-  var good = res.cls === "good" || res.cls === "great" || res.cls === "brilliant";
+function learnOnTry(before, mv, after, res, trySan){
+  /* v28.54: the puzzle verdict — judged by the same judge as a live
+     move (Stockfish when ready, else the coach check). A good/best move
+     solves it (green success in the one bubble, Next › moves on); a bad
+     move fails it (Retry, or Show Best for the arrow). The tried move
+     stays on the board either way — Retry rewinds to before it. */
+  if (!learnActive || learnState !== "waiting") return;
+  learnTryMark = res;
+  var good = res && (res.cls === "good" || res.cls === "great" || res.cls === "brilliant");
   var mode = explainerMode();
-  var playedSan = botSans[plyIndex] || "";
   var whyBit = learnWhy ? " Your " + learnOrigSan + " went wrong because " + learnWhy + "." : "";
   if (good){
-    learnActive = false;
-    var ok = mode === "human"
-      ? "Yes — " + playedSan + " is the idea!" + whyBit + " That's exactly the kind of move to look for."
+    learnState = "solved";
+    learnTopText = mode === "human"
+      ? "Yes — " + trySan + " is the idea!" + whyBit + " That's exactly the kind of move to look for."
       : mode === "dynamic"
-      ? "Well found — " + playedSan + " is " + res.word + "." + whyBit
-      : "Correct — " + playedSan + " is better." + whyBit;
-    try { botSay(ok); } catch(e){}
+      ? "Well found — " + trySan + " is " + (res.word || "a good move") + "." + whyBit
+      : "Correct — " + trySan + " is better." + whyBit;
+    try { botSetTurn("Nice — tap Next › for the next one."); } catch(e){}
   } else {
-    learnActive = false;
-    var ans = mode === "human"
-      ? "Not quite — the move to look for was " + (learnBestSan || "the engine's best") + "." + whyBit
-      : "Not quite — the engine's idea was " + (learnBestSan || "a better move") + "." + whyBit;
-    try { botSay(ans); } catch(e){}
-    try { botGoTo(learnPly - 1); } catch(e){}
-    try { if (learnBestUci){ var bm = uciMove(botState, learnBestUci); if (bm) drawBestArrow("bot", bm.from, bm.to); } } catch(e){}
+    learnState = "failed";
+    learnTries++;
+    learnTopText = "Not quite — " + trySan + " doesn't fix it." + (learnBestSan ? " Tap Show Best to see the idea (" + learnBestSan + "), or Retry to try again." : " Tap Retry to try again.");
   }
-  try { syncReviewModeUI(); } catch(e){}
+  try { updateReviewPanel(); } catch(e){}
 }
-
 function expectedWhy(before, plyIdx, uci){
   if (cur.notes && cur.notes[plyIdx]) return gstText(cur.notes[plyIdx][0], cur.notes[plyIdx][1], cur.notes[plyIdx][2]);
   if (!uci) return "";
@@ -15043,14 +15148,14 @@ function judgeBotMove(before, mv, after, plyIndex, actor){
     botMarks[plyIndex] = res;
     if (res && res.engine === "Stockfish" && typeof res.evalAfterCp === "number"){
       botSfEvals[plyIndex + 1] = res.evalAfterCp;   // v28.14: free — the judge already paid for this search
-      if (reviewActive){ try { renderReviewGraph(); } catch(e){} }
+      if (reviewActive){ try { updateReviewTopBubble(reviewPly, botMarks[reviewPly - 1] || null, reviewMoveLabel(reviewPly), reviewLineText(reviewPly)); } catch(e){} }
+      try { var _ro = $("botResultOverlay"); if (_ro && !_ro.hidden) renderEndSummaryCard(); } catch(e){}
     }
     try { updateReviewMark("bot", plyIndex, res); } catch(e){}
     if (actor === "you"){ try { saveError("bot", before, mv, after, res); } catch(e){} }
     try { renderBotInfo(); } catch(e){}
     try { renderBotSquares(); } catch(e){}
     if (token === botMarkToken) appendBubbleMark("botLine", res, actor);
-    try { learnOnRetry(plyIndex, res, actor); } catch(e){}
   }, useSf, actor === "you");
 }
 
@@ -15181,7 +15286,7 @@ function fbOnAuth(u){
   refreshAccountCard();
   if (u) fbDownloadProfile();
 }
-var CLOUD_SETTING_KEYS = ["board","sound","volume","moveVolume","pieces","character","moveSound","soundStyle","playMode","sfLevel","botSide","botElo","timeControl","userRating","ratings","ratingStats","sfOn","autoHint","showEngine","showMarks","showArrows","pieceSpeed","moveFx","boardStyle","boardTexture","explainer","coachDelayMs","coachSize","coachShiftX","coachShiftY","coachFreeSize","focusMode","settingsUpdatedAt","slimV2832","musicOn","trackVolume","musicInGame","leavesOn","trackDelay","lichessTc","lichessRated","slimV2837"];
+var CLOUD_SETTING_KEYS = ["board","sound","volume","moveVolume","pieces","character","moveSound","soundStyle","playMode","sfLevel","botSide","botElo","timeControl","userRating","ratings","ratingStats","ratingHistory","sfOn","autoHint","showEngine","showMarks","showArrows","pieceSpeed","moveFx","boardStyle","boardTexture","explainer","coachDelayMs","coachSize","coachShiftX","coachShiftY","coachFreeSize","focusMode","settingsUpdatedAt","slimV2832","musicOn","trackVolume","musicInGame","leavesOn","trackDelay","lichessTc","lichessRated","slimV2837"];
 function cloudSettingsSnapshot(){
   var out = {};
   CLOUD_SETTING_KEYS.forEach(function(k){ if (typeof settings[k] !== "undefined") out[k] = settings[k]; });
@@ -15349,6 +15454,8 @@ function cloudApplyProfile(p){
       var localTs = typeof settings.settingsUpdatedAt === "number" ? settings.settingsUpdatedAt : 0;
       if (cloudTs === 0 || cloudTs >= localTs){
         CLOUD_SETTING_KEYS.forEach(function(k){ if (typeof p.settings[k] !== "undefined") settings[k] = p.settings[k]; });
+        /* v28.53: a cloud doc's rating history is validated like the local one — never let a corrupt list back in. */
+        if (typeof p.settings.ratingHistory !== "undefined") settings.ratingHistory = sanitizeRatingHistory(p.settings.ratingHistory);
         /* v28.32: a cloud doc saved before the slim-down can still hold
            a removed theme or piece set — never let it back in.
            v28.33: a registered pack id passes the BOARD_THEMES check
@@ -16013,26 +16120,45 @@ function botGameScore(){
   return null;
 }
 /* v28.51: per-category ratings, like Chess.com — Rapid, Blitz and Bullet
-   are each their own number, starting at 1200 on the first rated game in
-   that category, and moving only on rated games in that category (K=32
-   Elo vs the bot's Elo, as before). A category with no rated game yet is
-   null and shows "—" — never a made-up number. settings.userRating is the
-   old single number, kept only as the migration source and the mirror of
-   the Rapid rating. */
+   are each their own number, moving only on rated games in that category
+   (Elo vs the bot's Elo). v28.54: new categories start at 1500 (was
+   1200); the first 10 rated games in a category are provisional (K=40)
+   and show with a "?" suffix, then K=24 once established. Existing
+   ratings keep their values — only a category with no rated game yet
+   starts at 1500. A category with no rated game yet is null and shows
+   "—" — never a made-up number. settings.userRating is the old single
+   number, kept only as the migration source and the mirror of the Rapid
+   rating. */
 function ratingCategoryForTc(tc){
   tc = String(tc || "");
   if (tc === "none") return null;   // No clock — unrated, like OG
   if (["10+0","15+10","10+5","30+0"].indexOf(tc) >= 0) return "rapid";
   if (["1+0","3+0","3+2","5+0"].indexOf(tc) >= 0) return "blitz";
-  return null;   // an unknown control never rates a game
+  /* v28.53: any other clocked M+I maps by total time (Lichess-style:
+     minutes + 40x the increment) — a stale or migrated control value
+     must never silently unrate a game again. "none" stays unrated. */
+  var p = tc.split("+");
+  var m = parseInt(p[0], 10), inc = parseInt(p[1], 10);
+  if (p.length !== 2 || !isFinite(m) || m < 0 || !isFinite(inc) || inc < 0) return null;
+  var total = m * 60 + inc * 40;
+  if (total < 180) return "bullet";
+  if (total < 480) return "blitz";
+  return "rapid";
 }
 function ratingFor(cat){
   var r = settings.ratings;
   return (r && typeof r[cat] === "number") ? r[cat] : null;
 }
+/* v28.54: a rating is provisional until 10 rated games in that
+   category — it shows with a "?" suffix, Lichess-style. */
+function isProvisional(cat){
+  var m = (settings.ratingStats && settings.ratingStats[cat]) || null;
+  return (typeof ratingFor(cat) === "number") && !(m && typeof m.games === "number" && m.games >= 10);
+}
 function ratingText(cat){
   var v = ratingFor(cat);
-  return (typeof v === "number") ? String(v) : "—";
+  if (typeof v !== "number") return "—";
+  return String(v) + (isProvisional(cat) ? "?" : "");
 }
 function setRating(cat, v){
   if (["rapid","blitz","bullet"].indexOf(cat) < 0) return;
@@ -16041,46 +16167,124 @@ function setRating(cat, v){
   if (cat === "rapid") settings.userRating = settings.ratings.rapid;   // mirror for the old single-number paths
   saveSettings();
 }
+/* v28.53: rating history — the last ~20 changes per category (date,
+   before → after, delta, result), so the rating can be tracked over time
+   like Chess.com. Persisted in settings + cloud-synced with the ratings. */
+function sanitizeRatingHistory(v){
+  var out = { rapid: [], blitz: [], bullet: [] };
+  if (!v || typeof v !== "object") return out;
+  ["rapid","blitz","bullet"].forEach(function(c){
+    var arr = v[c];
+    if (!Array.isArray(arr)) return;
+    arr.slice(0, 20).forEach(function(e){
+      if (!e || typeof e !== "object") return;
+      var b = e.before, a = e.after, d = e.delta;
+      if (typeof b !== "number" || !isFinite(b) || typeof a !== "number" || !isFinite(a) || typeof d !== "number" || !isFinite(d)) return;
+      var r = (e.result === "win" || e.result === "loss" || e.result === "draw" || e.result === "resign") ? e.result : "loss";
+      var dt = (typeof e.date === "string" && e.date) ? e.date : new Date().toISOString();
+      out[c].push({ date: dt, before: Math.round(b), after: Math.round(a), delta: Math.round(d), result: r });
+    });
+  });
+  return out;
+}
+function recordRatingHistory(cat, before, after, delta, result){
+  if (["rapid","blitz","bullet"].indexOf(cat) < 0) return;
+  if (!settings.ratingHistory) settings.ratingHistory = { rapid: [], blitz: [], bullet: [] };
+  if (!Array.isArray(settings.ratingHistory[cat])) settings.ratingHistory[cat] = [];
+  settings.ratingHistory[cat].unshift({ date: new Date().toISOString(), before: before, after: after, delta: delta, result: result });
+  settings.ratingHistory[cat] = settings.ratingHistory[cat].slice(0, 20);
+  saveSettings();
+}
+function ratingHistoryResultText(result){
+  if (result === "win") return "Win";
+  if (result === "draw") return "Draw";
+  if (result === "resign") return "Resigned";
+  return "Loss";
+}
+/* v28.53: when a finished game doesn't count, the result screen's rating
+   line says WHY instead of staying empty. */
+function botUnratedReasonText(kind){
+  if (kind === "noclock") return "No clock — unrated game, rating unchanged";
+  if (kind === "freemode") return (settings.playMode === "two" ? "Two players" : "Analysis") + " — unrated game, rating unchanged";
+  if (kind === "unknown") return "Unknown time control — unrated game, rating unchanged";
+  return "Game not finished — rating unchanged";
+}
 /* v28.51: the Ratings "View All ›" detail — one row per category with the
    real rating (or —), games played in that category, and the last change.
-   Reuses the Stats view; no new screen, no graph. */
+   v28.53: each row is followed by the recent rating history for that
+   category (last ~20: date, before → after, result). Reuses the Stats
+   view; no new screen, no graph. */
 function renderStatsRatings(){
   var box = $("statsRatings");
   if (!box) return;
   var cats = [["rapid","Rapid"],["blitz","Blitz"],["bullet","Bullet"]];
   var h = "";
   cats.forEach(function(c){
-    var v = ratingFor(c[0]);
     var m = (settings.ratingStats && settings.ratingStats[c[0]]) || { games: 0, last: null };
     var games = (typeof m.games === "number" && m.games > 0) ? m.games + (m.games === 1 ? " game" : " games") : "No rated games yet";
     var last = (typeof m.last === "number") ? " · last " + (m.last >= 0 ? "+" : "") + m.last : "";
-    h += '<div class="v28-rating-row"><span class="nm">' + c[1] + '</span><b>' + (typeof v === "number" ? v : "—") + '</b><span class="meta">' + games + last + '</span></div>';
+    h += '<div class="v28-rating-row"><span class="nm">' + c[1] + '</span><b>' + ratingText(c[0]) + '</b><span class="meta">' + games + last + '</span></div>';
+    var hist = (settings.ratingHistory && settings.ratingHistory[c[0]]) || [];
+    if (hist.length){
+      h += '<div class="v28-rating-hist">';
+      hist.forEach(function(e){
+        h += '<div class="v28-rating-hist-row"><span class="r-date">' + escHtml(savedDateText(e.date) || "") + '</span><span class="r-move">' + e.before + ' → ' + e.after + ' (' + (e.delta >= 0 ? "+" : "") + e.delta + ')</span><span class="r-res">' + ratingHistoryResultText(e.result) + '</span></div>';
+      });
+      h += '</div>';
+    }
   });
   box.innerHTML = h;
 }
 function botRatingChange(){
   if (lichessGame) return null;   // v28.42: Lichess rates online games — no local rating change
+  if (botFreeMode()) return { unrated: "freemode" };   // v28.53: two-player / analysis never rates — and now says so on the result screen
   var cat = ratingCategoryForTc(settings.timeControl);
-  if (!cat) return null;   // v28.51: No clock (and any unknown control) is unrated
-  // Simple Elo (K=32) against the bot's Elo, from your Chaturanga
-  // rating in this category (starts at 1200 on the first rated game).
+  if (!cat){   // v28.53: No clock (and any unparseable control) is unrated — with the reason, not a blank line
+    return { unrated: (String(settings.timeControl || "") === "none") ? "noclock" : "unknown" };
+  }
+  /* v28.54: Lichess-style — new categories start at 1500, and the
+     first 10 rated games in a category are provisional (K=40, bigger
+     swings); after that K=24. Existing ratings keep their values. */
   var score = botGameScore();
-  if (score === null) return null;
+  if (score === null) return { unrated: "nofinish" };
   var before = ratingFor(cat);
-  if (before === null) before = 1200;
+  if (before === null) before = 1500;
+  var gamesBefore = (settings.ratingStats && settings.ratingStats[cat] && typeof settings.ratingStats[cat].games === "number") ? settings.ratingStats[cat].games : 0;
+  var kFactor = gamesBefore < 10 ? 40 : 24;
   var opp = effectiveBotElo();
   var expected = 1 / (1 + Math.pow(10, (opp - before) / 400));
-  var after = Math.round(before + 32 * (score - expected));
+  var after = Math.round(before + kFactor * (score - expected));
   setRating(cat, after);
   var st = settings.ratingStats && settings.ratingStats[cat];
   if (st){ st.games = (typeof st.games === "number" ? st.games : 0) + 1; st.last = after - before; saveSettings(); }
+  /* v28.53: the change joins the per-category history (last ~20), so the
+     rating can be tracked over time like OG. A resignation is recorded
+     as one, not as a plain loss. */
+  var result = (score === 1) ? "win" : (score === 0.5) ? "draw" : (botResignedByHuman ? "resign" : "loss");
+  recordRatingHistory(cat, before, after, after - before, result);
   return { cat: cat, before: before, after: after, delta: after - before };
 }
 var botResultRated = false;   // one rating change per finished game
+var botResignedByHuman = false;   // v28.53: the human resigned this game — history records "resign", not a plain loss
+function renderEndSummaryCard(){
+  var el = $("botResultSummary"); if (!el) return;
+  if (!botSans.length){ el.hidden = true; el.innerHTML = ""; return; }
+  var oppName = "Opponent";
+  try {
+    if (lichessGame && lichessGame.opponent && lichessGame.opponent.name) oppName = lichessGame.opponent.name;
+    else if (typeof currentCoach === "function") oppName = currentCoach().name;
+  } catch(e){}
+  try { renderGameSummaryCard(el, gameSummaryData(), "You", oppName); } catch(e){ el.hidden = true; return; }
+  el.hidden = false;
+}
 function showBotResult(title, sub){
   var o = $("botResultOverlay");
   if (!o) return;
   saveLiveGame();
+  /* v28.54: the end screen shows the Game Summary card — make sure the
+     analysis exists first (it only ran when Review opened before), so
+     the card never shows stale or empty numbers. */
+  try { reviewEnsureMarks(); } catch(e){}
   var t = $("botResultTitle"), s = $("botResultSub"), r = $("botResultRating");
   if (t) t.textContent = title;
   if (s) s.textContent = sub || "";
@@ -16088,10 +16292,13 @@ function showBotResult(title, sub){
     if (!botResultRated){
       botResultRated = true;
       var ch = botRatingChange();
-      r.textContent = ch ? (ch.cat.charAt(0).toUpperCase() + ch.cat.slice(1)) + " " + ch.before + " \u2192 " + ch.after + " (" + (ch.delta >= 0 ? "+" : "") + ch.delta + ")" : "";
+      if (ch && ch.cat){ var q = isProvisional(ch.cat) ? "?" : ""; r.textContent = (ch.cat.charAt(0).toUpperCase() + ch.cat.slice(1)) + " " + ch.before + q + " \u2192 " + ch.after + q + " (" + (ch.delta >= 0 ? "+" : "") + ch.delta + ")"; }
+      else if (ch && ch.unrated) r.textContent = botUnratedReasonText(ch.unrated);   // v28.53: an unrated finish says why instead of leaving a blank line
+      else r.textContent = "";   // Lichess games: the perfs refetch writes the before → after below, once it answers
     } else r.textContent = "";
   }
   o.hidden = false;
+  renderEndSummaryCard();
 }
 function hideBotResult(){ var o = $("botResultOverlay"); if (o) o.hidden = true; }
 /* ================= v28 E3: Game Review =================
@@ -16140,11 +16347,12 @@ function reviewEnsureMarks(){
     })(i);
   }
 }
-/* v28.14: fill the graph's missing plies from Stockfish when Review
-   opens. Sequential depth-10 searches (sfEvalFen caches by FEN, so a
-   position judged live is never searched twice); each landing eval
-   re-renders the graph + eval chip at once. No-op when Stockfish is
-   off / not ready / failed — the heuristic graph stays as before. */
+/* v28.14 (v28.54: the graph is gone, but the evals still feed the
+   review bubble's eval chip): fill the missing plies from Stockfish
+   when Review opens. Sequential depth-10 searches (sfEvalFen caches by
+   FEN, so a position judged live is never searched twice); each landing
+   eval refreshes the eval chip at once. No-op when Stockfish is off /
+   not ready / failed — the heuristic eval stays as before. */
 function reviewEnsureSfEvals(){
   if (sfState !== "ready" || !settings.sfOn) return;
   var tok = ++reviewSfToken;
@@ -16161,8 +16369,7 @@ function reviewEnsureSfEvals(){
       if (r && typeof r.cp === "number"){
         botSfEvals[ply] = sn.state.turn === "w" ? r.cp : -r.cp;
         if (reviewActive){
-          try { renderReviewGraph(); } catch(e){}
-          try { if (reviewActive) updateReviewTopBubble(reviewPly, botMarks[reviewPly - 1] || null, reviewMoveLabel(reviewPly), reviewLineText(reviewPly)); } catch(e){}
+          try { updateReviewTopBubble(reviewPly, botMarks[reviewPly - 1] || null, reviewMoveLabel(reviewPly), reviewLineText(reviewPly)); } catch(e){}
         }
       }
       p = ply + 1; next();
@@ -16187,7 +16394,11 @@ function reviewMoveLabel(ply){
 }
 function reviewLineText(ply){
   if (reviewMode === "deep") return deepAnalysisText(ply);
-  if (reviewMode === "learn") return learnActive ? learnPromptText : "No mistakes, blunders or inaccuracies in this game yet — nothing to learn from here. Play a few more moves, then come back.";
+  if (reviewMode === "learn"){
+    if (!learnActive) return "No mistakes or blunders in this game yet — nothing to learn from here. Play a few more moves, then come back.";
+    if (learnViewPlayed && reviewPly === learnPly) return reviewTextFor(learnPly);   // Show: the played mistake's own review line
+    return learnTopText;
+  }
   if (settings.explainer && settings.explainer !== "classic") return reviewExplainerText(ply);
   return reviewTextFor(ply);
 }
@@ -16254,17 +16465,137 @@ function updateReviewPanel(){
   /* v28.17 FIX 3: the top coach bubble IS the review line — classification
      badge + move + eval + the Explainer-aware explanation, updated on
      every step. The duplicate commentary card / marks bar are gone. */
-  updateReviewTopBubble(ply, mk, reviewMoveLabel(ply), reviewLineText(ply));
+  if (reviewMode === "learn" && learnActive){
+    /* v28.54: the puzzle bubble labels the mistake being solved (not the
+       position being shown) and carries the prompt / result text. */
+    updateReviewTopBubble(learnPly, botMarks[learnPly - 1] || null, reviewMoveLabel(learnPly), reviewLineText(learnPly));
+  } else {
+    updateReviewTopBubble(ply, mk, reviewMoveLabel(ply), reviewLineText(ply));
+  }
   var nx = $("rvNext");
-  if (nx) nx.textContent = ply >= n ? "Done \u2713" : "Next \u203a";
-  try { renderReviewSummary(); } catch(e){}
-  try { renderReviewGraph(); } catch(e){}
+  if (nx) nx.textContent = (reviewFilter && reviewFilter.idx >= reviewFilter.plies.length - 1) ? "Done \u2713" : (ply >= n ? "Done \u2713" : "Next \u203a");
+  try { renderReviewFilterBar(); } catch(e){}
   try { syncReviewModeUI(); } catch(e){}
   if (reviewMode === "deep"){ try { deepRefreshEngine(ply); } catch(e){} }
+}
+/* v28.54: review filters — the summary card's categories and Learn From
+   Mistakes both narrow Review to a list of plies, with a Prev / "X of N"
+   / Next bar. "cat" filters step through them with reviewGoTo; "learn"
+   filters run the puzzle. */
+var reviewFilter = null;
+function reviewFilterPliesForCat(key){
+  var human = "w"; try { human = botHumanColor(); } catch(e){}
+  var out = [];
+  for (var i = 0; i < botSans.length; i++){
+    var m = botMarks[i]; if (!m) continue;
+    var isPlayer = (i % 2 === 0) === (human === "w");
+    if (!isPlayer) continue;
+    var hit = false;
+    if (key === "best") hit = (m.word === "Best move");
+    else if (key === "brilliant") hit = (m.word === "Brilliant");
+    else if (key === "great") hit = (m.word === "Great");
+    else hit = (m.cls === key);
+    if (hit) out.push(i + 1);
+  }
+  return out;
+}
+function reviewFilterLabelText(){
+  if (!reviewFilter) return "";
+  var cat = null;
+  for (var i = 0; i < V28_SUM_CATS.length; i++) if (V28_SUM_CATS[i].key === reviewFilter.key) cat = V28_SUM_CATS[i];
+  var name = reviewFilter.kind === "learn" ? "Mistake" : (cat ? cat.label : reviewFilter.key);
+  return name + " " + (reviewFilter.idx + 1) + " of " + reviewFilter.plies.length;
+}
+function renderReviewFilterBar(){
+  var bar = $("rvFilterBar"); if (!bar) return;
+  if (!reviewFilter){ bar.hidden = true; return; }
+  bar.hidden = false;
+  var lab = $("rvFilterLabel"); if (lab) lab.textContent = reviewFilterLabelText();
+  var pv = $("rvFilterPrev"); if (pv) pv.disabled = reviewFilter.idx <= 0;
+  var nx = $("rvFilterNext"); if (nx) nx.textContent = (reviewFilter.idx >= reviewFilter.plies.length - 1) ? "Done ✓" : "Next ›";
+}
+function reviewSetFilter(kind, key, plies){
+  if (!plies || !plies.length){ reviewFilter = null; renderReviewFilterBar(); return false; }
+  reviewFilter = { kind: kind, key: key, plies: plies, idx: 0 };
+  reviewApplyFilter();
+  return true;
+}
+function reviewApplyFilter(){
+  if (!reviewFilter) return;
+  if (reviewFilter.kind === "learn"){ learnSetupIdx(reviewFilter.idx); return; }
+  reviewGoTo(reviewFilter.plies[reviewFilter.idx]);
+  renderReviewFilterBar();
+}
+function reviewFilterGo(dir){
+  if (!reviewFilter) return false;
+  var next = reviewFilter.idx + dir;
+  if (next < 0) return false;
+  if (next >= reviewFilter.plies.length){ reviewClearFilter(); exitBotReview(); return true; }
+  reviewFilter.idx = next;
+  reviewApplyFilter();
+  return true;
+}
+function reviewClearFilter(){
+  reviewFilter = null;
+  try { renderReviewFilterBar(); } catch(e){}
+}
+function learnSetupIdx(idx){
+  var plies = (reviewFilter && reviewFilter.kind === "learn") ? reviewFilter.plies : null;
+  if (!plies || idx < 0 || idx >= plies.length) return;
+  reviewFilter.idx = idx;
+  learnPly = plies[idx];
+  learnState = "waiting";
+  learnViewPlayed = false;
+  learnTryMark = null;
+  var before = botSnaps[learnPly - 1] ? botSnaps[learnPly - 1].state : null;
+  var res = botMarks[learnPly - 1] || null;
+  learnBestUci = (res && res.bestUci) || null; learnBestSan = (res && res.bestSan) || null;
+  if (!learnBestUci && before){
+    try { learnBestUci = bestUciOf(before); var bm = uciMove(before, learnBestUci); if (bm) learnBestSan = sanFor(before, bm); } catch(e){}
+  }
+  learnOrigSan = botSans[learnPly - 1] || "";
+  learnWhy = "";
+  try {
+    var mv = (before && botUcis[learnPly - 1]) ? uciMove(before, botUcis[learnPly - 1]) : null;
+    if (mv) learnWhy = badReason(before, mv, true) || "";
+  } catch(e){}
+  if (!learnWhy && res && res.engReason) learnWhy = res.engReason;
+  learnTries = 0;
+  learnTopText = "You played " + learnOrigSan + " here. Can you find a better move?";
+  try { clearBestArrow("bot"); } catch(e){}
+  botGoTo(learnPly - 1);   // rewind to the position BEFORE the bad move — no truncation
+  try { botSetTurn("Your move — find something better than " + learnOrigSan + "."); } catch(e){}
+  updateReviewPanel();
+}
+function reviewOpenCategory(key){
+  /* From the summary card (end screen, Stats modal, Start Review):
+     open Review filtered to MY moves in that category only. */
+  try { reviewEnsureMarks(); } catch(e){}
+  var plies = reviewFilterPliesForCat(key);
+  if (!plies.length) return false;
+  var st = $("rvStats"); if (st) st.hidden = true;
+  var sb = $("rvStatsBtn"); if (sb) sb.setAttribute("aria-pressed", "false");
+  if (!reviewActive){
+    if (!enterBotReview()) return false;
+  }
+  reviewMode = "quick"; learnActive = false;
+  try { syncReviewModeUI(); } catch(e){}
+  reviewSetFilter("cat", key, plies);
+  return true;
 }
 function reviewGoTo(ply){
   if (!botSans.length) return;
   rvTopNote = "";
+  if (reviewMode === "learn" && learnActive){
+    /* v28.54: in the puzzle the board only shows the position before the
+       mistake (learnPly-1) or the played mistake itself (learnPly, via
+       Show) — browsing anywhere else would leave the puzzle. */
+    if (ply !== learnPly && ply !== learnPly - 1) return;
+    learnViewPlayed = (ply === learnPly);
+  } else if (reviewFilter && reviewFilter.kind === "cat"){
+    var cur = reviewFilter.plies[reviewFilter.idx];
+    if (ply !== cur) reviewClearFilter();   // browsed away from the filter — drop it
+  }
   if (ply < 1) ply = 1;
   if (ply > botSans.length) ply = botSans.length;
   reviewPly = ply;
@@ -16282,7 +16613,7 @@ function enterBotReview(){
   reviewActive = true;
   document.body.classList.add("rv-mode");
   rvTopNote = ""; rvDeepLine = { ply: 0, text: "" };
-  reviewMode = "quick"; learnActive = false;
+  reviewMode = "quick"; learnActive = false; reviewFilter = null; learnState = "waiting"; learnViewPlayed = false;
   /* Start on the first shaky move, like Chess.com — else move 1. */
   var start = 1;
   for (var i = 0; i < botSans.length; i++){
@@ -16295,6 +16626,8 @@ function enterBotReview(){
 }
 function exitBotReview(){
   reviewActive = false; reviewPly = 0; learnActive = false;
+  reviewFilter = null; learnState = "waiting"; learnViewPlayed = false; learnTryMark = null;
+  try { renderReviewFilterBar(); } catch(e){}
   document.body.classList.remove("rv-mode");
   removeReviewTopEntry();
   var st = $("rvStats"); if (st) st.hidden = true;
@@ -16310,14 +16643,46 @@ $("rvStatsBtn").addEventListener("click", function(){
   var st = $("rvStats"); if (!st) return;
   st.hidden = !st.hidden;
   var b = $("rvStatsBtn"); if (b) b.setAttribute("aria-pressed", st.hidden ? "false" : "true");
+  /* v28.54: the Stats modal shows the same shared Game Summary card as
+     the end screen — rendered fresh on every open, so the counts can
+     never be stale. No graph, no transparent overlay. */
+  if (!st.hidden){
+    try { reviewEnsureMarks(); } catch(e){}
+    var oppName = "Opponent";
+    try {
+      if (lichessGame && lichessGame.opponent && lichessGame.opponent.name) oppName = lichessGame.opponent.name;
+      else if (typeof currentCoach === "function") oppName = currentCoach().name;
+    } catch(e){}
+    try { renderGameSummaryCard($("rvStatsSummary"), gameSummaryData(), "You", oppName); } catch(e){}
+  }
 });
 $("rvStatsClose").addEventListener("click", function(){
   var st = $("rvStats"); if (st) st.hidden = true;
   var b = $("rvStatsBtn"); if (b) b.setAttribute("aria-pressed", "false");
 });
-$("rvShow").addEventListener("click", function(){ if (reviewActive) reviewGoTo(reviewPly); });
+$("rvShow").addEventListener("click", function(){
+  if (!reviewActive) return;
+  if (reviewMode === "learn" && learnActive){ learnViewPlayed = true; reviewGoTo(learnPly); return; }
+  reviewGoTo(reviewPly);
+});
 $("rvBest").addEventListener("click", function(){
   if (!reviewActive || reviewPly < 1) return;
+  if (reviewMode === "learn" && learnActive){
+    /* v28.54: Show Best in the puzzle — the best move from the position
+       BEFORE the mistake, with the arrow on that board. */
+    learnState = "failed";
+    learnViewPlayed = false;
+    learnTopText = "The move to look for was " + (learnBestSan || "the engine's best") + (learnWhy ? " — your " + learnOrigSan + " went wrong because " + learnWhy + "." : ".") + " Tap Retry to try again, or Next › for the next one.";
+    try { clearBestArrow("bot"); } catch(e){}
+    botGoTo(learnPly - 1);
+    if (learnBestUci){
+      var lbm = null;
+      try { lbm = uciMove(botState, learnBestUci); } catch(e){}
+      if (lbm){ try { drawBestArrow("bot", lbm.from, lbm.to); } catch(e){} }
+    }
+    updateReviewPanel();
+    return;
+  }
   var mk = botMarks[reviewPly - 1];
   var before = botSnaps[reviewPly - 1] ? botSnaps[reviewPly - 1].state : null;
   var bestUci = (mk && mk.bestUci) || (before ? bestUciOf(before) : null);
@@ -16336,7 +16701,20 @@ $("rvBest").addEventListener("click", function(){
   updateReviewTopBubble(reviewPly, botMarks[reviewPly - 1] || null, reviewMoveLabel(reviewPly), reviewLineText(reviewPly));
 });
 $("rvRetry").addEventListener("click", function(){
-  if (!reviewActive || reviewPly < 1) return;
+  if (!reviewActive) return;
+  if (reviewMode === "learn" && learnActive){
+    /* v28.54: Retry in the puzzle — back to the position before the
+       mistake, same prompt, no truncation (the game stays intact). */
+    learnState = "waiting";
+    learnViewPlayed = false;
+    learnTryMark = null;
+    learnTopText = "You played " + learnOrigSan + " here. Can you find a better move?";
+    try { clearBestArrow("bot"); } catch(e){}
+    botGoTo(learnPly - 1);
+    updateReviewPanel();
+    return;
+  }
+  if (reviewPly < 1) return;
   var ply = reviewPly;
   exitBotReview();
   botGoTo(ply - 1);
@@ -16344,22 +16722,21 @@ $("rvRetry").addEventListener("click", function(){
 });
 $("rvNext").addEventListener("click", function(){
   if (!reviewActive) return;
+  if (reviewFilter){ reviewFilterGo(1); return; }
   if (reviewPly >= botSans.length){ exitBotReview(); return; }
   reviewGoTo(reviewPly + 1);
+});
+$("rvFilterPrev").addEventListener("click", function(){ if (reviewActive) reviewFilterGo(-1); });
+$("rvFilterNext").addEventListener("click", function(){ if (reviewActive) reviewFilterGo(1); });
+$("rvFilterClear").addEventListener("click", function(){
+  if (!reviewActive) return;
+  reviewClearFilter();
+  if (reviewMode === "learn"){ reviewMode = "quick"; learnActive = false; }
+  updateReviewPanel();
 });
 $("rvModeQuick").addEventListener("click", function(){ if (reviewActive) setReviewMode("quick"); });
 $("rvModeDeep").addEventListener("click", function(){ if (reviewActive) setReviewMode("deep"); });
 $("rvModeLearn").addEventListener("click", function(){ if (reviewActive) setReviewMode("learn"); });
-$("rvReveal").addEventListener("click", function(){
-  if (!learnActive) return;
-  var ply = learnPly;
-  learnActive = false;
-  try { botGoTo(ply - 1); } catch(e){}
-  try { if (learnBestUci){ var bm = uciMove(botState, learnBestUci); if (bm) drawBestArrow("bot", bm.from, bm.to); } } catch(e){}
-  try { botSay("The move to look for was " + (learnBestSan || "the engine's best") + (learnWhy ? " — your " + learnOrigSan + " went wrong because " + learnWhy + "." : ".")); } catch(e){}
-  try { syncReviewModeUI(); } catch(e){}
-});
-
 function updateSavedGameResult(){
   // A game already saved keeps its real result: resign, mate, stalemate
   // or flag fall updates the saved row instead of leaving "Not finished".
@@ -16564,6 +16941,34 @@ function botReply(){
 }
 function attemptBotUserMove(from, to, promoChoice){
   if (lichessGame && lichessGame.over) return;   // v28.42: a finished online game is a record — it can't be played on
+  /* v28.54: Learn puzzle — play the try on the board from the position
+     before the mistake. The try is shown on the board and judged by the
+     same judge as a live move; the game history is never touched (no
+     botSans / botMarks append, no bot reply, no branch). */
+  if (reviewActive && reviewMode === "learn" && learnActive && learnState === "waiting" && !lichessGame){
+    if (!botState) return;
+    var llegal = legalMoves(botState, from), lmatches = [], li;
+    for (li = 0; li < llegal.length; li++) if (llegal[li].to === to) lmatches.push(llegal[li]);
+    if (!lmatches.length){ botSelected = null; botLegalSel = []; syncBotViewToState(); renderBotSquares(); playSound("wrong"); return; }
+    var lmv = lmatches[0];
+    if (lmatches.length > 1){
+      if (!promoChoice){
+        botSelected = from; botLegalSel = llegal; renderBotSquares();
+        showPromoPicker("bot", botBoardEl, from, to, botState.b[from][0], botDispPos(to), function(pc){ attemptBotUserMove(from, to, pc); });
+        return;
+      }
+      for (var lj = 0; lj < lmatches.length; lj++) if (lmatches[lj].promo === promoChoice) lmv = lmatches[lj];
+    }
+    var lbefore = botState;
+    var lafter = applyMove(lbefore, lmv);
+    var ltrySan = "";
+    try { ltrySan = sanFor(lbefore, lmv); } catch(e){}
+    botState = lafter;
+    botSelected = null; botLegalSel = [];
+    syncBotViewToState(); renderBotSquares();
+    judgeMoveCommon(lbefore, lmv, lafter, function(res){ learnOnTry(lbefore, lmv, lafter, res, ltrySan); }, undefined, true);
+    return;
+  }
   if (botBrowse >= 0) return;   // v28.6: reviewing — moves are ignored; only Live returns to live
   if (botBusy || botOver || !botState || !botHumanTurn()) return;
   botMarkToken++;
@@ -16659,7 +17064,7 @@ function startBotGame(){
   saveLiveGame();
   $("botResignLabel").textContent = "Resign";
   renderBotSquares(); resetBotView(); renderBotInfo(); botNavUI();
-  botResultRated = false; botClockStart();
+  botResultRated = false; botResignedByHuman = false; botClockStart();
   if (botFreeMode()){
     botSay(settings.playMode === "analysis" ? "Analysis mode — play both sides. White first." : "Two people — White first, then take turns.");
     botSetTurn("White to move.");
@@ -16720,15 +17125,20 @@ botBoardEl.addEventListener("pointerdown", function(e){
   // first, so the board looked frozen. A board tap now jumps back to
   // live and the tap proceeds (the line-14571 design). Game Review
   // stays view-only: its own panel owns navigation there.
+  // v28.54: in the Learn puzzle the review board takes moves — the
+  // position before the mistake is the human's turn, and the finished
+  // game behind it is over, so the browse / over / turn guards below
+  // must not veto the puzzle try.
+  var learnPuzzle = reviewActive && reviewMode === "learn" && learnActive && learnState === "waiting";
   if (botBrowse >= 0 && !reviewActive){ try { botExitBrowse(); } catch(e){} }
-  else if (botBrowse >= 0) return;
+  else if (botBrowse >= 0 && !learnPuzzle) return;
   // v28.48 safety net: a lock on the HUMAN's turn can only be stale —
   // no reply can legitimately be pending while it is your move (the
   // reply timer only ever runs on the bot's turn, and a live Lichess
   // game's unconfirmed-move lock is never touched here). Free it on
   // the tap itself instead of leaving the piece dead for a watchdog.
   if (botBusy && !botOver && botState && botHumanTurn() && !lichessLiveGame()){ botBusy = false; try { syncBotViewToState(); } catch(e){} }
-  if (botBusy || botOver || !botState || !botHumanTurn()) return;
+  if (!learnPuzzle && (botBusy || botOver || !botState || !botHumanTurn())) return;
   var idx = botSquareAt(e.clientX, e.clientY);
   if (idx === null) return;
   e.preventDefault();
@@ -17122,6 +17532,7 @@ $("botResignConfirm").addEventListener("click", function(){
   var o = $("botResignOverlay");
   if (o) o.hidden = true;
   if (lichessGame){ lichessResign(); return; }   // v28.42: resign (or abort before the first move) on Lichess; the result comes back on the stream
+  botResignedByHuman = true;   // v28.53: history records this as a resignation
   botClockStop();
   botOver = true;
   botResult = botHumanColor() === "w" ? "0-1" : "1-0";
@@ -17340,9 +17751,9 @@ function botExitBrowse(){
   /* A reply cancelled by stepping back is owed again at live. */
   try { ensureBotReplyIfOwed(); } catch(e){}
 }
-$("botMvBack").addEventListener("click", function(){ if (reviewActive) reviewGoTo(reviewPly - 1); else botGoTo(botBrowse >= 0 ? botBrowse - 1 : botSans.length - 1); });
+$("botMvBack").addEventListener("click", function(){ if (reviewActive){ if (reviewFilter){ reviewFilterGo(-1); return; } reviewGoTo(reviewPly - 1); } else botGoTo(botBrowse >= 0 ? botBrowse - 1 : botSans.length - 1); });
 $("botMvFwd").addEventListener("click", function(){
-  if (reviewActive){ reviewGoTo(reviewPly + 1); return; }
+  if (reviewActive){ if (reviewFilter){ reviewFilterGo(1); return; } reviewGoTo(reviewPly + 1); return; }
   if (botBrowse >= 0){ botGoTo(botBrowse + 1); return; }
   var ml = $("botMoveList");
   if (ml) ml.scrollBy({ left: Math.max(60, Math.round(ml.clientWidth * 0.8)), behavior: "smooth" });
@@ -17420,6 +17831,15 @@ function capCoachEntries(kind){
   if (!entries.length) return;
   var viewed = sc.querySelector(".ch-entry.v28-viewed");
   var last = entries[entries.length - 1];
+  /* v28.54: in Game Review only ONE bubble is ever visible — the top
+     review entry. The old two-bubble cap let a second entry (e.g. the
+     learn prompt) sit sliced under the review entry. */
+  if (reviewActive){
+    var top = $("rvTopEntry");
+    var keepOne = top ? [top] : [last];
+    for (var i = 0; i < entries.length; i++) entries[i].style.display = (keepOne.indexOf(entries[i]) >= 0) ? "" : "none";
+    return;
+  }
   var keep = (viewed && viewed !== last) ? [viewed, last] : [entries[entries.length - 2], last].filter(Boolean);
   for (var i = 0; i < entries.length; i++) entries[i].style.display = (keep.indexOf(entries[i]) >= 0) ? "" : "none";
 }
