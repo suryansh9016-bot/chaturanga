@@ -4736,6 +4736,34 @@ body.theme-bamboo .set-group .set-opt:last-child{border-bottom:none}
 /* 4) Settings scroll container keeps 16px left/right breathing room. */
 body[data-view="settings"] .scroll-area{padding:8px 16px 24px}
 </style>
+<style id="v28-47">
+/* ===== v28.47 — Bug 1: the Play setup is a docked bar, not a full-screen window.
+   Token-driven (no hard-coded hex) so Default / Bamboo / Green Wind inherit it.
+   (1) While collapsed the overlay is fully transparent and click-through, so
+   the board shows through and only the small 2-row bar is visible; the sheet
+   itself keeps pointer events. While the drawer is open the overlay gets the
+   translucent scrim again (dims the board, tap outside collapses the drawer).
+   Scoped to #playSetupOverlay — the result / resign / onboard dialogs keep
+   their solid background.
+   (2) One lift only: the sheet's own 66px margin clears the tab bar. The
+   overlay's bottom padding (v28-navfix: 66px + safe-area) is forced to 0
+   here — on a real phone env(safe-area-inset-bottom) IS defined, so the
+   overlay padding applied AND the sheet margin applied, double-lifting the
+   bar and leaving the dead strip below Play.
+   (3) The tab bar stays visible while the setup is open — a pre-game lobby,
+   not a match in progress. body.ps-open is set by openPlaySetup and cleared
+   by closePlaySetup; (0,3,1) beats line 3566's (0,2,1) hide rule. */
+#playSetupOverlay{background:transparent;padding-bottom:0}
+#playSetupOverlay.ps-docked{background:transparent;pointer-events:none}
+#playSetupOverlay.ps-docked .play-setup-sheet{pointer-events:auto}
+#playSetupOverlay.ps-drawer-open{background:rgba(8,8,6,.62)}
+body.ps-open[data-view="bot"] .tabbar,body.ps-open[data-view="play"] .tabbar{display:flex!important}
+/* The docked sheet ends 9.2px above the tab bar; the in-game action row
+   (.bot-controls) sits behind that slit and its clipped labels showed
+   through it. While the lobby is open those actions are meaningless
+   anyway (the sheet covers them), so hide the row — it returns on close. */
+body.ps-open .bot-controls{display:none}
+</style>
 </head>
 <body data-view="home">
   <div id="splashOverlay" aria-hidden="true">
@@ -8548,11 +8576,12 @@ function lichessSetupBoard(full){
   var fen = (full.initialFen && full.initialFen !== "startpos") ? full.initialFen : START_FEN;
   botState = parseFEN(fen);
   botFlipped = (g.myColor === "b");
-  botSnaps = [{ state: cloneState(botState), capW: [], capB: [], last: null }]; botBrowse = -1; botLive = null;
+  botSnaps = [{ state: cloneState(botState), capW: [], capB: [], last: null }]; botBrowse = -1; botLive = null; botLiveLen = -1;
   botStarted = true; botOver = false; botSelected = null; botLegalSel = []; botHintSq = []; botLastMove = null;
   botSans = []; botHistory = []; botCaptured = { w: [], b: [] };
   botMarks = []; botMarkToken++; botSfEvals = []; reviewSfToken++;
   botUcis = []; botResult = "*"; botLoadedSaveId = null; botResultRated = false;
+  lichessPendingMove = null;   // v28.47: a fresh board has no unconfirmed move
   try { clearReviewLog("bot"); } catch(e){}
   try { hideBotResult(); } catch(e){}
   try { exitBotReview(); } catch(e){}
@@ -8568,6 +8597,7 @@ function lichessSetupBoard(full){
   botSetTurn(g.myColor === "w" ? "Your move." : oppName + " to move.");
   applyFairPlayLock();
   setupSheetOpen = false;
+  try { document.body.classList.remove("ps-open"); } catch(e){}   // v28.47: the game started — the tab bar hides again during the match
   var o = $("playSetupOverlay"); if (o) o.hidden = true;
   showView("bot");
   playSound("start");
@@ -8575,12 +8605,21 @@ function lichessSetupBoard(full){
 function lichessApplyGameState(st){
   if (!lichessGame || lichessGame.over || !botState) return;
   var g = lichessGame;
+  // v28.47: a server move arriving while browsing must land on the LIVE
+  // position, not the browsed one — exit browse first, then apply.
+  if (botBrowse >= 0){ try { botExitBrowse(); } catch(e){} }
   var list = (st.moves || "").trim() ? st.moves.trim().split(/\s+/) : [];
   for (var i = botUcis.length; i < list.length; i++){
     var mv = null;
     try { mv = uciMove(botState, list[i]); } catch(e){}
     if (!mv) break;   // an unknown move must never corrupt the board — stop here
     applyBotPly(mv, "lichess");
+  }
+  g.serverMoves = list;   // v28.47: the server's full move list is the reconcile source of truth
+  // v28.47: the stream just confirmed a move that was pending after a failed
+  // POST — it landed, so keep it (the pending timer/reconcile will no-op).
+  if (lichessPendingMove && list[lichessPendingMove.sansLen - 1] === lichessPendingMove.uci){
+    lichessPendingMove = null; botBusy = false;
   }
   if (typeof st.wtime === "number"){ g.clockW = st.wtime; botClock.w = st.wtime; }
   if (typeof st.btime === "number"){ g.clockB = st.btime; botClock.b = st.btime; }
@@ -8602,6 +8641,7 @@ function lichessEndGame(status, winner){
   if (!lichessGame || lichessGame.over) return;
   var g = lichessGame;
   g.over = true;
+  lichessPendingMove = null;   // v28.47: no move can be pending once the game is over
   botOver = true;
   botClockStop();
   var oppName = (g.opponent && g.opponent.name) || "Opponent";
@@ -8628,23 +8668,129 @@ function lichessEndGame(status, winner){
   try { runEnginePanel("bot"); } catch(e){}
   showBotResult(title, sub);
 }
+/* v28.47 Bug 2: the 10s abort was too tight for slow phone internet, and a
+   failed POST blindly rolled the move back — even when the POST had already
+   landed on Lichess and only the response was lost. Now: 30s timeout, one
+   retry on timeout/network error, and on failure RECONCILE with the server
+   before rolling back. The message says the real reason (status / timeout /
+   sign-in) instead of the generic line. While a move is unconfirmed,
+   botBusy stays true so no second move can be played on top of it. */
+var lichessPendingMove = null;   // { uci, sansLen, at } — a move the server may or may not have
 function lichessSendMove(uci){
   if (!lichessGame || lichessGame.over) return;
   var id = lichessGame.gameId;
   botBusy = true;
+  lichessPostMove(id, uci, 0, botUcis.length);
+}function lichessPostMove(id, uci, attempt, sansLen){
+  // v28.47: the move is unconfirmed from the moment it is SENT, not from
+  // the first failure — the game stream can confirm it early (see
+  // lichessApplyGameState) and the rescue machinery can see it is owed
+  // to the server, not to the local bot.
+  if (attempt === 0) lichessPendingMove = { uci: uci, sansLen: sansLen, at: Date.now(), gameId: id };
   var ctrl = new AbortController();
-  var timer = setTimeout(function(){ try { ctrl.abort(); } catch(e){} }, 10000);
+  var timedOut = false;
+  var timer = setTimeout(function(){ timedOut = true; try { ctrl.abort(); } catch(e){} }, 30000);
   lichessApi("/board/game/" + encodeURIComponent(id) + "/move/" + encodeURIComponent(uci), { method: "POST", signal: ctrl.signal }).then(function(r){
     clearTimeout(timer);
-    botBusy = false;
-    if (!r.ok){ lichessRollbackLastMove(); try { botSay("That move didn't reach Lichess — try it again."); } catch(e){} return; }
-    if (lichessGame && !lichessGame.over) botSetTurn(((lichessGame.opponent || {}).name || "Opponent") + " to move.");
-  }).catch(function(){
+    if (r.ok){
+      lichessConfirmMove(uci);
+      if (lichessGame && !lichessGame.over) botSetTurn(((lichessGame.opponent || {}).name || "Opponent") + " to move.");
+      return;
+    }
+    // Any HTTP error (400 illegal, 401 sign-in, 429, 500) is a real answer
+    // from the server — but a 400 on a RETRY can also mean "already played",
+    // so even errors go through reconcile instead of a blind rollback.
+    // Only a 401 is definitive without asking: a rejected token never lands.
+    if (r.status === 401){ lichessFailMoveAuth(uci, sansLen); return; }
+    lichessFailMove(id, uci, sansLen, r.status);
+  }).catch(function(err){
     clearTimeout(timer);
-    botBusy = false;
-    lichessRollbackLastMove();
-    try { botSay("That move didn't reach Lichess — try it again."); } catch(e){}
+    if (attempt < 1){ lichessPostMove(id, uci, attempt + 1, sansLen); return; }
+    lichessFailMove(id, uci, sansLen, (timedOut || (err && err.name === "AbortError")) ? "timeout" : "network");
   });
+}
+function lichessConfirmMove(uci){
+  if (lichessPendingMove && lichessPendingMove.uci === uci) lichessPendingMove = null;
+  botBusy = false;
+}
+function lichessMoveFailText(reason){
+  if (reason === 400) return "Lichess refused that move (400) — it isn't legal in the server's position. The board is back to before your move; try again.";
+  if (reason === 401) return "Lichess didn't accept your sign-in (401) — reconnect in Settings, then play the move again.";
+  if (reason === "timeout") return "Lichess didn't answer in 30 seconds, and the server doesn't have your move — try it again.";
+  if (reason === "network") return "No connection to Lichess, and the server doesn't have your move — try it again when you're back online.";
+  return "That move didn't reach Lichess (error " + reason + ") — try it again.";
+}
+function lichessFailMoveAuth(uci, sansLen){
+  // A 401 means the sign-in is dead — the move cannot have landed under a
+  // rejected token, so rolling back is safe here.
+  lichessPendingMove = null;
+  botBusy = false;
+  lichessRollbackLastMove();
+  try { botSay("Lichess didn't accept your sign-in (401) — reconnect in Settings, then play the move again."); } catch(e){}
+}
+function lichessFailMove(id, uci, sansLen, reason){
+  // The move may have landed and only the answer was lost. Hold the local
+  // move and ask the server what it has — never roll back blind. The game
+  // stream usually confirms within a second; the /account/playing check
+  // below is the backstop. botBusy stays true until the move is settled.
+  lichessPendingMove = { uci: uci, sansLen: sansLen, at: Date.now(), gameId: id };
+  try { botSay("Checking with Lichess whether that move landed…"); } catch(e){}
+  try { botSetTurn("Checking with Lichess…"); } catch(e){}
+  setTimeout(function(){ lichessReconcileMove(uci, sansLen, reason); }, 2500);
+}
+function lichessReconcileMove(uci, sansLen, reason){
+  if (!lichessPendingMove || lichessPendingMove.uci !== uci) return;   // already confirmed by the stream
+  if (!lichessGame || lichessGame.over || lichessGame.gameId !== lichessPendingMove.gameId){ lichessPendingMove = null; botBusy = false; return; }   // game ended or a new game started — the old move is moot
+  // (1) The live stream may already have the answer.
+  if (lichessGame.serverMoves && lichessGame.serverMoves[sansLen - 1] === uci){
+    lichessConfirmMove(uci);
+    if (!lichessGame.over) botSetTurn(((lichessGame.opponent || {}).name || "Opponent") + " to move.");
+    return;
+  }
+  // (2) Ask the server directly: /account/playing tells us whose turn it
+  // is and what the last move was.
+  var ctrl = new AbortController();
+  var timer = setTimeout(function(){ try { ctrl.abort(); } catch(e){} }, 10000);
+  lichessApi("/account/playing", { signal: ctrl.signal }).then(function(r){
+    clearTimeout(timer);
+    if (!r.ok) throw new Error("playing " + r.status);
+    return r.json();
+  }).then(function(data){
+    if (!lichessPendingMove || lichessPendingMove.uci !== uci) return;
+    var games = (data && data.nowPlaying) || [], g = null;
+    for (var i = 0; i < games.length; i++) if (games[i].gameId === lichessGame.gameId) g = games[i];
+    if (!g){ lichessKeepUnconfirmed(uci, reason); return; }
+    var landed = (g.lastMove === uci) || (g.isMyTurn === false) ||
+      (g.lastMove && botUcis.indexOf(g.lastMove) < 0 && g.lastMove !== uci);
+    // lastMove is a UCI the app never sent and isn't ours: it must be the
+    // opponent's reply — which can only exist if our move landed first.
+    if (landed){
+      lichessConfirmMove(uci);
+      if (!lichessGame.over) botSetTurn(g.isMyTurn ? "Your move." : ((lichessGame.opponent || {}).name || "Opponent") + " to move.");
+    } else {
+      lichessPendingMove = null;
+      botBusy = false;
+      lichessRollbackLastMove();
+      try { botSay(lichessMoveFailText(reason)); } catch(e){}
+    }
+  }).catch(function(){
+    // The check itself failed — do NOT roll back on a guess. Keep the move
+    // locally; the game stream will correct the board when it delivers the
+    // next server state. Tell the user plainly.
+    if (!lichessPendingMove || lichessPendingMove.uci !== uci) return;
+    lichessPendingMove = null;
+    botBusy = false;
+    try { botSay("Couldn't reach Lichess to confirm that move — it may have landed. Check the game on lichess.org before playing on."); } catch(e){}
+    try { botSetTurn("Your move? — unconfirmed."); } catch(e){}
+  });
+}
+function lichessKeepUnconfirmed(uci, reason){
+  // The game is no longer listed as playing — it most likely ended (the
+  // event stream will deliver the result). Rolling back a finished game
+  // would corrupt it, so the move stays and the user is told plainly.
+  lichessPendingMove = null;
+  botBusy = false;
+  try { botSay("Lichess doesn't list that game as playing any more — it may have ended. The move stays on the board; check lichess.org."); } catch(e){}
 }
 function lichessRollbackLastMove(){
   if (!botHistory.length) return;
@@ -8656,7 +8802,8 @@ function lichessRollbackLastMove(){
   botSfEvals = botSfEvals.slice(0, entry.sansLen + 1);
   botMarkToken++;
   botUcis = botUcis.slice(0, entry.sansLen);
-  botSnaps = botSnaps.slice(0, entry.sansLen + 1); botBrowse = -1; botLive = null;
+  botSnaps = botSnaps.slice(0, entry.sansLen + 1); botBrowse = -1; botLive = null; botLiveLen = -1;
+  clampBrowseState();   // v28.47: a review pointing past the new end must land on the last move, not a ghost ply
   botLastMove = entry.lastMove;
   renderBotSquares(); resetBotView(); renderBotInfo(); botNavUI();
   botSetTurn("Your move.");
@@ -12277,6 +12424,13 @@ function showView(name){
     try { if (typeof history !== "undefined" && history.pushState) history.pushState({ v28nav: "view", view: name }, ""); } catch(e){} }
   if (name !== "play") viewerAutoStop();   /* v18: leaving the puzzle screen stops a game auto-play */
   document.body.setAttribute("data-view", name);
+  /* v28.47: the setup sheet is a pre-game lobby, not a game — while it
+     is open the tab bar stays visible (body.ps-open). Leaving the bot
+     view must drop that flag, or the tab bar would stay forced visible
+     in the puzzle view; entering the bot view re-syncs it from the
+     overlay, so a still-open sheet keeps the tab bar on return. */
+  if (name === "bot"){ try { if (typeof syncPsOverlayMode === "function") syncPsOverlayMode(); } catch(e){} }
+  else document.body.classList.remove("ps-open");
   /* v28.37: the theme track follows the view — a puzzle ("play") or a
      game ("bot") fades it out and stops it unless "Play music even in
      game" is on; leaving the game fades it back in. A track preview
@@ -13679,6 +13833,7 @@ function armBotBusyGuard(){
   botGuardTimer = setTimeout(function(){
     botGuardTimer = null;
     if (seq !== botSeq || !botBusy) return;
+    if (lichessLock()) return;   // v28.47: a live Lichess game never gets a local bot reply — botBusy belongs to the unconfirmed-move flow
     if (!botOver && botState && !botFreeMode() && botState.turn !== botHumanColor()){
       try { playBotReply(); } catch(e){ botBusy = false; }
     } else {
@@ -13704,6 +13859,7 @@ function armBotBusyGuard(){
    reply is harmless — every reply path re-checks the turn before it
    moves, so a late twin returns without moving twice. */
 function ensureBotReplyIfOwed(){
+  if (lichessLock()) return;   // v28.47: a live Lichess game never owes the local bot a reply — the opponent moves on Lichess
   if (!botState || botOver || botFreeMode() || botRetryActive || botBrowse >= 0) return;
   if (botHumanTurn()){ if (botBusy) botBusy = false; return; }
   if (botBusy){ armBotBusyGuard(); return; }
@@ -13771,7 +13927,11 @@ setInterval(function(){
       botStuckTicks++; botOwedTicks = 0;
       if (botStuckTicks >= 5){   // v28.13: was 3 (~6s) — the 5s reply + engine search needs the room
         botStuckTicks = 0;
-        if (!botOver && botState && !botFreeMode() && botState.turn !== botHumanColor()){
+        // v28.47: a live Lichess game never gets a local bot reply, and
+        // botBusy there belongs to the unconfirmed-move flow — leave it
+        // alone instead of freeing it or moving the bot.
+        if (lichessLock()){ /* no-op */ }
+        else if (!botOver && botState && !botFreeMode() && botState.turn !== botHumanColor()){
           try { playBotReply(); } catch(e){ botBusy = false; }
         } else botBusy = false;
         try { if (botState) renderBotSquares(); } catch(e){}
@@ -13784,7 +13944,7 @@ setInterval(function(){
       // and the reply is scheduled from here, so the board frees
       // itself even if the strand happens without any tab switch.
       try {
-        if (document.body.getAttribute("data-view") === "bot" && botState && !botOver && !botFreeMode() && !botRetryActive && botState.turn !== botHumanColor()){
+        if (document.body.getAttribute("data-view") === "bot" && botState && !botOver && !botFreeMode() && !botRetryActive && !lichessLock() && botState.turn !== botHumanColor()){
           botOwedTicks++;
           if (botOwedTicks >= 2){ botOwedTicks = 0; ensureBotReplyIfOwed(); }
         } else botOwedTicks = 0;
@@ -14570,6 +14730,7 @@ var botUcis = [];            // same game as UCIs — what Save / reopen / PGN r
 var botSnaps = [];           // one position snapshot per ply (index 0 = the start) — powers the ‹ › move arrows on the Play screen, same as the puzzle board
 var botBrowse = -1;          // >= 0 while viewing an old Play position with the arrows (a board tap jumps back to live, like the puzzle board)
 var botLive = null;          // the live Play position, kept aside while browsing
+var botLiveLen = -1;         // v28.47: botSans.length when botLive was captured — if history changed since, botLive is stale and must not be restored
 var botResult = "*";         // "1-0" / "0-1" / "1/2-1/2" once the game ends, "*" while it runs
 var botLoadedSaveId = null;  // id of the saved game on the board (Save updates it instead of duplicating)
 var botView = new Array(64).fill(null);
@@ -15872,6 +16033,7 @@ function botHumanTurn(){
   return botState.turn === botHumanColor();
 }
 function playBotReply(){
+  if (lichessLock()) return;   // v28.47: never move the local bot in a live Lichess game — the opponent is the Lichess player
   if (settings.playMode === "stockfish") sfBotReply();
   else botReply();
 }
@@ -16073,12 +16235,13 @@ function startBotGame(){
   hidePromoPicker();
   clearBotDragVisual();
   botState = parseFEN(START_FEN);
-  botSnaps = [{ state: cloneState(botState), capW: [], capB: [], last: null }]; botBrowse = -1; botLive = null;
+  botSnaps = [{ state: cloneState(botState), capW: [], capB: [], last: null }]; botBrowse = -1; botLive = null; botLiveLen = -1;
   botStarted = true; botBusy = false; botOver = false;
   botSelected = null; botLegalSel = []; botHintSq = []; botLastMove = null;
   botSans = []; botHistory = []; botCaptured = { w: [], b: [] };
   botMarks = []; botMarkToken++; botSfEvals = []; reviewSfToken++;
   botUcis = []; botResult = "*"; botLoadedSaveId = null;
+  clampBrowseState();   // v28.47: a new game has no history — no review pointer may survive it
   saveLiveGame();
   $("botResignLabel").textContent = "Resign";
   renderBotSquares(); resetBotView(); renderBotInfo(); botNavUI();
@@ -16229,18 +16392,31 @@ var setupSheetOpen = false;
    (closePlaySetup and the engine toggle) keep working untouched. The
    top eval bar is driven by runEnginePanel / applyEngineVisibility. */
 function syncBotEngPanel(){}
+/* v28.47 Bug 1: the setup is a docked bar while collapsed (board visible,
+   taps pass through to the board) and a scrimmed sheet while the drawer is
+   open. body.ps-open keeps the tab bar visible while the setup is up. */
+function syncPsOverlayMode(){
+  var o = $("playSetupOverlay"); if (!o) return;
+  var d = $("psOptionsDrawer");
+  var docked = !d || d.hidden;
+  o.classList.toggle("ps-docked", docked);
+  o.classList.toggle("ps-drawer-open", !docked);
+}
 function openPlaySetup(){
   try { closePsDrawer(); } catch(e){}
   setupSheetOpen = true;
   try { renderPlayModeUI(); } catch(e){}
   var o = $("playSetupOverlay");
   if (o) o.hidden = false;
+  try { document.body.classList.add("ps-open"); } catch(e){}
+  try { syncPsOverlayMode(); } catch(e){}
   try { syncResumeBtn(); } catch(e){}
 }
 function closePlaySetup(start){
   setupSheetOpen = false;
+  try { document.body.classList.remove("ps-open"); } catch(e){}
   var o = $("playSetupOverlay");
-  if (o) o.hidden = true;
+  if (o){ o.hidden = true; o.classList.remove("ps-docked"); o.classList.remove("ps-drawer-open"); }
   if (start){ if (settings.playMode === "online"){ lichessToggleSeekOrCancel(); return; } startBotGame(); return; }
   if (!botStarted){
     if (settings.playMode === "online") return;   // v28.42: Online has no bot game to start — the sheet is where games start
@@ -16370,7 +16546,15 @@ if (playSetupResumeEl) playSetupResumeEl.addEventListener("click", function(){
   resumeLiveGame();
 });
 $("playSetupKeep").addEventListener("click", function(){ closePlaySetup(false); });
-$("playSetupOverlay").addEventListener("click", function(e){ if (e.target === this) closePlaySetup(false); });
+$("playSetupOverlay").addEventListener("click", function(e){
+  if (e.target === this){
+    // v28.47: drawer-open = collapse back to the docked bar; collapsed = close the setup.
+    // (Docked, the overlay is pointer-events:none, so board taps never reach here.)
+    var d = $("psOptionsDrawer");
+    if (d && !d.hidden) closePsDrawer();
+    else closePlaySetup(false);
+  }
+});
 /* v28.4 — docked 2-row Play bar: Options drawer + side tiles.
    The tiles carry data-bot-side, so the existing renderPlayModeUI /
    click handlers sync them for free; the drawer holds Mode, Elo,
@@ -16382,6 +16566,7 @@ function closePsDrawer(){
   if (d) d.hidden = true;
   if (b) b.setAttribute("aria-expanded", "false");
   if (s) s.classList.add("ps-collapsed");
+  try { syncPsOverlayMode(); } catch(e){}
 }
 function togglePsDrawer(){
   var d = $("psOptionsDrawer"), b = $("psOptionsBtn"), s = document.querySelector("#playSetupOverlay .play-setup-sheet");
@@ -16390,6 +16575,7 @@ function togglePsDrawer(){
   d.hidden = !open;
   if (b) b.setAttribute("aria-expanded", open ? "true" : "false");
   if (s) s.classList.toggle("ps-collapsed", !open);
+  try { syncPsOverlayMode(); } catch(e){}
 }
 var psOptBtn = $("psOptionsBtn");
 if (psOptBtn) psOptBtn.addEventListener("click", function(){ togglePsDrawer(); });
@@ -16444,7 +16630,8 @@ $("botUndoBtn").addEventListener("click", function(){
   botSfEvals = botSfEvals.slice(0, entry.sansLen + 1);
   botMarkToken++;
   botUcis = botUcis.slice(0, entry.sansLen);
-  botSnaps = botSnaps.slice(0, entry.sansLen + 1); botBrowse = -1; botLive = null;
+  botSnaps = botSnaps.slice(0, entry.sansLen + 1); botBrowse = -1; botLive = null; botLiveLen = -1;
+  clampBrowseState();   // v28.47: a review pointing past the new end must land on the last move, not a ghost ply
   botResult = "*";
   saveLiveGame();
   botLastMove = entry.lastMove;
@@ -16546,10 +16733,37 @@ function botNavUI(){
   var chip = $("botReviewChip");
   if (chip && browsing) chip.textContent = "Reviewing move " + botBrowse + " of " + n;
 }
+/* v28.47 Bug 3: one source of truth for the displayed ply. Whenever history
+   shrinks (rollback, undo, branch, new game) the browse/review pointers must
+   be clamped so they can never point past the end — otherwise the board shows
+   one position while the chip, bubble and move list claim another. */
+function clampBrowseState(){
+  var n = botSans.length;
+  if (!n){ botBrowse = -1; botLive = null; botLiveLen = -1; if (reviewActive) reviewPly = 0; return; }
+  var moved = false;
+  if (botBrowse >= n){ botBrowse = -1; botLive = null; botLiveLen = -1; moved = true; }
+  if (reviewActive){
+    if (reviewPly > n){ reviewPly = n; moved = true; }
+    if (reviewPly < 1){ reviewPly = 1; moved = true; }
+  }
+  // v28.47 (Bug 3): the panel must re-render when the numbers move — a
+  // rollback below the reviewed ply left the bubble/panel naming the old
+  // move while reviewPly pointed at the clamped one.
+  if (moved && reviewActive){ try { updateReviewPanel(); } catch(e){} }
+}
+var botGoToLastMs = 0;   // v28.47: rapid back/forward taps skip the piece glide (see botGoTo)
 function botGoTo(k){
   if (!botState || !botSnaps.length) return;
   var n = botSans.length;
-  if (k >= n){ botExitBrowse(); return; }
+  if (k >= n){
+    // Past the end (history shrank under a review, or the last move): land
+    // on the live end and SYNC the labels — never return with the review
+    // panel claiming a move the board doesn't show.
+    if (reviewActive) reviewPly = n;
+    botExitBrowse();
+    if (reviewActive){ try { updateReviewPanel(); } catch(e){} }
+    return;
+  }
   if (k < 0) k = 0;
   /* Same fix as the puzzle board: stepping back works even while a
      bot reply is on its way — the pending reply is cancelled
@@ -16562,9 +16776,16 @@ function botGoTo(k){
     var liveSnap = botSnaps[n];
     if (liveSnap) botLive = { state: liveSnap.state, captured: { w: liveSnap.capW.slice(), b: liveSnap.capB.slice() }, lastMove: liveSnap.last ? { from: liveSnap.last.from, to: liveSnap.last.to } : null };
     else botLive = { state: botState, captured: botCaptured, lastMove: botLastMove };
+    botLiveLen = n;   // v28.47: remember how long history was when this was captured
   }
   var s = botSnaps[k];
-  if (!s){ botExitBrowse(); return; }
+  if (!s){
+    // Snapshot missing — clamp to the last valid ply and keep going, so the
+    // labels always match the board instead of exiting with stale state.
+    k = Math.max(reviewActive ? 1 : 0, n - 1);
+    s = botSnaps[k];
+    if (!s){ if (reviewActive) reviewPly = n; botExitBrowse(); if (reviewActive){ try { updateReviewPanel(); } catch(e){} } return; }
+  }
   var fromK = botBrowse >= 0 ? botBrowse : n;
   botBrowse = k;
   hidePromoPicker();
@@ -16578,7 +16799,9 @@ function botGoTo(k){
   if (k === fromK - 1 && botSnaps[fromK] && botSnaps[fromK].last) glide = { elIdx: botSnaps[fromK].last.from, fromIdx: botSnaps[fromK].last.to };
   else if (k === fromK + 1 && s.last) glide = { elIdx: s.last.to, fromIdx: s.last.from };
   resetBotView();
-  if (glide && !reducedMotion()){
+  // v28.47: rapid back/forward taps skip the glide — a piece mid-slide from
+  // the previous step is what left pieces on wrong squares. Slow steps keep it.
+  if (glide && !reducedMotion() && (Date.now() - botGoToLastMs > 120)){
     var gv = botView[glide.elIdx];
     if (gv && gv.el){
       gv.el.style.transition = "none";
@@ -16593,6 +16816,8 @@ function botGoTo(k){
   botSetTurn("");  // v28.2 Phase 4: no message while reviewing — the review-bar chip says where you are
   botNavUI();
   scrollMvIntoView($("botMoveList"));
+  if (reviewActive) reviewPly = botBrowse;   // v28.47: the displayed ply IS the review ply — chip, bubble, move list and board always agree
+  botGoToLastMs = Date.now();
 }
 /* v28.6: Branch mode removed from the review bar. This cut-to-ply
    helper survives ONLY for Game Review Retry (rvRetry): mid-game,
@@ -16603,7 +16828,7 @@ function botBranch(){
   if (k >= botSans.length){ botExitBrowse(); return false; }
   var s = botSnaps[k];
   if (!s){ botExitBrowse(); return false; }
-  botBrowse = -1; botLive = null;
+  botBrowse = -1; botLive = null; botLiveLen = -1;
   botState = s.state;
   botCaptured = { w: s.capW.slice(), b: s.capB.slice() };
   botLastMove = s.last ? { from: s.last.from, to: s.last.to } : null;
@@ -16611,6 +16836,7 @@ function botBranch(){
   botUcis = botUcis.slice(0, k);
   botMarks = botMarks.slice(0, k); botMarkToken++; botSfEvals = botSfEvals.slice(0, k + 1);
   botSnaps = botSnaps.slice(0, k + 1);
+  clampBrowseState();   // v28.47: the review pointer must follow the cut, not the old end
   botHistory = botHistory.filter(function(h){ return h.sansLen < k; });
   Object.keys(botLogEls).forEach(function(key){
     if (+key >= k){ var e2 = botLogEls[key]; if (e2 && e2.parentNode) e2.parentNode.removeChild(e2); delete botLogEls[key]; }
@@ -16646,12 +16872,19 @@ function botBranch(){
 function botExitBrowse(){
   if (botBrowse < 0){ botNavUI(); return; }
   botBrowse = -1;
-  if (botLive){ botState = botLive.state; botCaptured = botLive.captured; botLastMove = botLive.lastMove; botLive = null; }
+  // v28.47: restore the kept-aside live position ONLY if history is exactly
+  // as long as when it was captured. If a move arrived (Lichess opponent)
+  // or history shrank (rollback/undo) mid-browse, botLive is stale — the
+  // last snapshot IS the live end, so use that instead.
+  if (botLive && botLiveLen === botSans.length){ botState = botLive.state; botCaptured = botLive.captured; botLastMove = botLive.lastMove; }
+  else if (botSnaps[botSans.length]){ var ls = botSnaps[botSans.length]; botState = ls.state; botCaptured = { w: ls.capW.slice(), b: ls.capB.slice() }; botLastMove = ls.last ? { from: ls.last.from, to: ls.last.to } : null; }
+  botLive = null; botLiveLen = -1;
   botSelected = null; botLegalSel = []; botHintSq = [];
   resetBotView(); renderBotSquares(); renderBotInfo();
   restoreBubbleLive("bot");
   botSetTurn(botOver ? "Game over." : botBusy ? "Bot is thinking…" : botFreeMode() ? (botState.turn === "w" ? "White to move." : "Black to move.") : "Your move.");
   botNavUI();
+  if (reviewActive){ reviewPly = botSans.length; try { updateReviewPanel(); } catch(e){} }   // v28.47: live == the last move — the panel must say so
   try { runEnginePanel("bot"); } catch(e){}
   /* A reply cancelled by stepping back is owed again at live. */
   try { ensureBotReplyIfOwed(); } catch(e){}
@@ -17178,7 +17411,8 @@ function openErrorRetry(id){
   botLoadedSaveId = null;
   botState = parseFEN(rec.fen);
   botSans = []; botUcis = []; botMarks = []; botSfEvals = []; botHistory = []; botCaptured = { w: [], b: [] };
-  botSnaps = [{ state: cloneState(botState), capW: [], capB: [], last: null }]; botBrowse = -1; botLive = null;
+  botSnaps = [{ state: cloneState(botState), capW: [], capB: [], last: null }]; botBrowse = -1; botLive = null; botLiveLen = -1;
+  clampBrowseState();   // v28.47: the retry board has no history — no review pointer may survive it
   botLastMove = null; botSelected = null; botLegalSel = []; botHintSq = [];
   botOver = false; botBusy = false; botResult = "*";
   clearReviewLog("bot");
