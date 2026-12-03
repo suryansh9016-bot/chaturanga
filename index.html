@@ -4826,6 +4826,33 @@ body[data-view="opp"] .js-home,body[data-view="opp"] .js-play,body[data-view="op
 .v28-rating-row b{font-size:18px}
 .v28-rating-row .meta{color:var(--ink-soft);font-size:13px}
 </style>
+<style id="v28-52">
+/* ===== v28.52 — Game Review must fit AND scroll; owner unlock drives the coach in live Lichess games ===== */
+/* Bug 1 (his phone, live v28.51): the review column overflowed the
+   viewport on short screens and could not scroll. The board slot was
+   flex:none with a fixed width (min(100%, calc(100dvh - 320px))), so the
+   board stayed a full-width square and never shrank when the coach
+   bubble grew tall (a long explainer is ~164-190px), while the
+   scroll-area was overflow:hidden — the clipped move bar and the
+   Show/Best/Retry/Next actions fell below the fold and were
+   unreachable (reproduced at 360x800: scrollHeight 815 vs clientHeight
+   776, touch drag leaves scrollTop at 0). Fix: the review column is a
+   real flex column with a definite height again on mobile too — the
+   mobile block layout (display:block on .scroll-area/.js-bot,
+   height:auto on .bot-wrap, container-type:normal on the slot) made
+   the wrap content-sized, so height:100% never constrained it and the
+   board could never shrink. Now .scroll-area/.js-bot flex, the slot
+   flexes to the remaining space and is a size container again, and the
+   board is container-sized to the smaller of the slot width and the
+   slot height minus the 26px captured tray, so the whole review fits
+   on one screen; the scroll-area scrolls as a fallback for very short
+   screens. Token-driven, no layout change. */
+body.rv-mode[data-view="bot"] .scroll-area{overflow-y:auto !important;overflow-x:hidden !important}
+body.rv-mode[data-view="bot"] .scroll-area{display:flex !important;flex-direction:column !important}
+body.rv-mode[data-view="bot"] .js-bot{display:flex !important;flex-direction:column !important;flex:1 1 auto !important;min-height:0 !important}
+body.rv-mode .bot-board-slot{flex:1 1 auto !important;min-height:180px !important;container-type:size !important}
+body.rv-mode[data-view="bot"] .bot-wrap>.bot-board-slot .board{min-width:0 !important;width:min(100cqw,calc(100cqh - 28px)) !important;margin-top:0 !important}
+</style>
 </head>
 <body data-view="home">
   <div id="splashOverlay" aria-hidden="true">
@@ -8364,7 +8391,7 @@ function lichessReadNdjson(resp, onLine){
   }
   return resp.text().then(function(t){ t.split("\n").forEach(function(line){ if (line.trim()) lichessHandleNdjsonLine(line, onLine); }); });
 }
-var ownerUnlock = false;   // v28.49: session-only owner unlock — set by the unlabelled box at the bottom of the Lichess settings fold. Never persisted, never synced, never logged. While set, the Fair Play UI lock opens (hints, coach, eval bar, arrows, Undo, mid-game Review) for testing the next features; the live-game integrity guards keep using lichessLiveGame() so no local bot move can ever land on a Lichess board.
+var ownerUnlock = false;   // v28.49: session-only owner unlock — set by the unlabelled box at the bottom of the Lichess settings fold. Never persisted, never synced, never logged. While set, the Fair Play UI lock opens (hints, coach, eval bar, arrows, mid-game Review) for testing the next features; the live-game integrity guards keep using lichessLiveGame() so no local bot move can ever land on a Lichess board. Undo stays closed even unlocked (v28.52): a confirmed server move can't be taken back locally.
 function lichessLiveGame(){ return !!(lichessGame && !lichessGame.over); }
 function lichessLock(){ return lichessLiveGame() && !ownerUnlock; }
 function applyFairPlayLock(){
@@ -8373,6 +8400,12 @@ function applyFairPlayLock(){
   try { applyEngineVisibility(); } catch(e){}
   if (locked){ try { clearBestArrow("bot"); } catch(e){} }
   ["botHintBtn","botUndoBtn","tglAutoHint","tglEngine","optAutoHint","optEngine","optMarks","optArrows","botNewBtn","optNew","botMenuNew","botSfToggle"].forEach(function(id){ var el = $(id); if (el) el.disabled = locked; });
+  /* v28.52: Undo stays disabled for ANY Lichess game (live or finished,
+     locked or unlocked) — its handler refuses lichessGame outright, and
+     rewinding a confirmed server move locally would desync the board
+     from Lichess. An enabled-but-dead Undo is the same class of bug as
+     the dead Hint was. */
+  var ub = $("botUndoBtn"); if (ub && lichessGame) ub.disabled = true;
   lichessSyncDrawUI();
 }
 function lichessParseTc(tc){ var p = String(tc || "10+0").split("+"); return { min: parseInt(p[0], 10) || 10, inc: parseInt(p[1], 10) || 0 }; }
@@ -8655,6 +8688,10 @@ function lichessSetupBoard(full){
   botSans = []; botHistory = []; botCaptured = { w: [], b: [] };
   botMarks = []; botMarkToken++; botSfEvals = []; reviewSfToken++;
   botUcis = []; botResult = "*"; botLoadedSaveId = null; botResultRated = false;
+  // v28.52: a new online game must not inherit the last eval on screen —
+  // a Review of a lost game left "-7.85" in #botEvalScore, and the locked
+  // bar never re-runs the engine to overwrite it.
+  try { syncTopEvalBar("bot", null); } catch(e){}
   lichessPendingMove = null;   // v28.47: a fresh board has no unconfirmed move
   try { clearReviewLog("bot"); } catch(e){}
   try { hideBotResult(); } catch(e){}
@@ -8683,6 +8720,7 @@ function lichessApplyGameState(st){
   // position, not the browsed one — exit browse first, then apply.
   if (botBrowse >= 0){ try { botExitBrowse(); } catch(e){} }
   var list = (st.moves || "").trim() ? st.moves.trim().split(/\s+/) : [];
+  var appliedBefore = botUcis.length;   // v28.52: how many fresh moves this state brings
   for (var i = botUcis.length; i < list.length; i++){
     var mv = null;
     try { mv = uciMove(botState, list[i]); } catch(e){}
@@ -8690,6 +8728,28 @@ function lichessApplyGameState(st){
     applyBotPly(mv, "lichess");
   }
   g.serverMoves = list;   // v28.47: the server's full move list is the reconcile source of truth
+  /* v28.52: owner unlock — the engine runs for every new position (eval
+     bar + best-move arrow, like coach mode), and a single live opponent
+     move gets the coach's short review line. A bulk load (resume /
+     initial state) runs the engine for the final position but stays
+     silent — no burst of commentary. Locked games stay silent:
+     runEnginePanel itself refuses while locked, and the comment is
+     gated on !lichessLock(). */
+  var applied = botUcis.length - appliedBefore;
+  if (applied > 0 && !lichessGame.over){ try { runEnginePanel("bot"); } catch(e){} }
+  if (applied === 1 && !lichessLock() && !lichessGame.over){
+    try {
+      var j = botUcis.length - 1;
+      var b4 = botSnaps[j] ? botSnaps[j].state : null;
+      var mv2 = b4 ? uciMove(b4, list[j]) : null;
+      if (b4 && mv2){
+        var oPart = shortMoveLine("Opponent played", b4, mv2, quickVerdict(b4, mv2));
+        try { addReviewEntry("bot", "opp", botSans[j], oPart, j); } catch(e){}
+        try { botSay(oPart); } catch(e){}
+        try { judgeBotMove(b4, mv2, botState, j, "bot"); } catch(e){}
+      }
+    } catch(e){}
+  }
   // v28.47: the stream just confirmed a move that was pending after a failed
   // POST — it landed, so keep it (the pending timer/reconcile will no-op).
   if (lichessPendingMove && list[lichessPendingMove.sansLen - 1] === lichessPendingMove.uci){
@@ -14311,7 +14371,11 @@ var engToken = { bot: 0, pz: 0 };
    or re-styled the bar (engine updates via syncTopEvalBar) could leave
    the visible +0.15 bar on screen while the toggle said Hidden. */
 function applyEngineVisibility(){
-  var off = settings.showEngine === false || lichessLock();   // v28.42: Fair Play — no eval bar during a live Lichess game
+  /* v28.42: Fair Play — no eval bar during a live Lichess game. v28.52:
+     the owner unlock opens the bar mid-game (the unlock is the explicit
+     opt-in); the bar still stays hidden while locked, and outside a live
+     Lichess game the user's showEngine setting rules as before. */
+  var off = lichessLock() || (settings.showEngine === false && !lichessLiveGame());
   document.body.classList.toggle("engine-off", off);
   ["botEvalBar", "pzEvalBar"].forEach(function(id){
     var bar = $(id);
@@ -16524,6 +16588,16 @@ function attemptBotUserMove(from, to, promoChoice){
   if (lichessGame && !lichessGame.over){   // v28.42: send the move to Lichess — no bot reply, no coach analysis
     lichessSendMove(botUcis[botUcis.length - 1]);
     botSetTurn(((lichessGame.opponent || {}).name || "Opponent") + " to move.");
+    /* v28.52: owner unlock — the coach reviews MY move like coach mode
+       (judge + bubble line) and the engine runs for the new position, so
+       the eval bar + best-move arrow update. Locked games stay silent. */
+    if (!lichessLock()){
+      var uPart = shortMoveLine("You played", before, mv, quickVerdict(before, mv));
+      try { addReviewEntry("bot", "you", info.san, uPart, botSans.length - 1); } catch(e){}
+      try { botSay(uPart); } catch(e){}
+      try { judgeBotMove(before, mv, botState, botSans.length - 1, "you"); } catch(e){}
+      try { runEnginePanel("bot"); } catch(e){}
+    }
     return;
   }
   if (botFreeMode() || botRetryActive){
