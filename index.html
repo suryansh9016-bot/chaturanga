@@ -5012,6 +5012,22 @@ body.rv-mode .rv-top-entry{min-height:64px !important;padding-top:10px !importan
 .rv-actions button:disabled{opacity:.45 !important}
 .v28-sumfull .v28-acc .a-lab{white-space:normal !important;line-height:1.3 !important}
 </style>
+<style id="v28-57">
+/* ===== v28.57 — Firebase push notifications (FAST LANE) =====
+   Settings → Notifications card. Theme-aware via the existing
+   --surface/--ink/--line tokens (no hard-coded colours), so it reads
+   in Default, Bamboo and Green Wind. */
+#notifCard .notif-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px 2px}
+#notifCard .notif-head .nm{font-size:15.5px;font-weight:800;color:var(--ink)}
+#notifCard .notif-status{flex:none;font-size:12px;font-weight:800;padding:3px 10px;border-radius:999px;background:var(--surface2);color:var(--ink-soft);border:1px solid var(--line)}
+#notifCard .notif-status.on{background:#81B64C;color:#fff;border-color:#81B64C}
+#notifCard .notif-status.off{background:#7A2E2E;color:#fff;border-color:#7A2E2E}
+#notifCard .notif-vapid{padding:8px 14px 12px;border-top:1px solid var(--line)}
+#notifCard .notif-vapid label{display:block;font-size:12.5px;font-weight:700;color:var(--ink-soft);margin-bottom:6px}
+#notifCard .notif-vapid input{width:100%;box-sizing:border-box;padding:10px 12px;border-radius:10px;border:1px solid var(--line-strong);background:var(--surface2);color:var(--ink);font:inherit;font-size:13px}
+#notifCard .notif-vapid button{margin-top:8px;border:1px solid var(--line-strong);background:var(--surface2);color:var(--ink);border-radius:999px;padding:8px 16px;font-weight:700;min-height:38px}
+#notifCard #notifMsg{color:var(--ink)}
+</style>
 
 </head>
 <body data-view="home">
@@ -5607,6 +5623,26 @@ body.rv-mode .rv-top-entry{min-height:64px !important;padding-top:10px !importan
     </div>
 
     <div id="acctCard"></div>
+
+    <div class="set-sec">Notifications</div>
+    <div class="set-card" id="notifCard">
+      <div class="notif-head"><span class="nm">Push notifications</span><span class="notif-status" id="notifStatus">Not asked</span></div>
+      <div class="set-hint">Puzzle ready, player challenges, your turn and streak reminders — even when the app is closed.</div>
+      <button class="set-opt" type="button" id="notifEnableBtn" aria-pressed="false"><span class="main"><span class="nm">Enable notifications</span><span class="sub" id="notifEnableSub">Ask for permission and register this device.</span></span><span class="set-check"></span></button>
+      <button class="set-opt" type="button" data-notif="puzzle" aria-pressed="true"><span class="main"><span class="nm">Next puzzle ready</span><span class="sub">“Keep building your skills” when your next puzzle is ready.</span></span><span class="set-check"></span></button>
+      <button class="set-opt" type="button" data-notif="challenge" aria-pressed="true"><span class="main"><span class="nm">Player challenge</span><span class="sub">Someone challenges you to a game — Accept or Decline from the notification.</span></span><span class="set-check"></span></button>
+      <button class="set-opt" type="button" data-notif="turn" aria-pressed="true"><span class="main"><span class="nm">Your turn</span><span class="sub">Your Lichess opponent moved — it’s your turn.</span></span><span class="set-check"></span></button>
+      <button class="set-opt" type="button" data-notif="streak" aria-pressed="true"><span class="main"><span class="nm">Streak reminder</span><span class="sub">A nudge so you don’t lose your streak.</span></span><span class="set-check"></span></button>
+      <div class="notif-vapid">
+        <label for="notifVapidInput">VAPID key (Web Push certificate)</label>
+        <input id="notifVapidInput" type="text" placeholder="Paste your VAPID key here" autocomplete="off" autocapitalize="off" spellcheck="false">
+        <button type="button" id="notifVapidSaveBtn">Save key</button>
+        <div class="set-hint">Firebase Console → Project settings → Cloud Messaging → Web Push certificates → Generate key pair. The key stays on this device only — it is never sent to the cloud and never goes into the app’s code.</div>
+      </div>
+      <button class="set-opt" type="button" id="notifTestBtn"><span class="main"><span class="nm">Send test notification</span><span class="sub">Shows the puzzle-ready notification on this device (local test).</span></span><span class="set-check"></span></button>
+      <div class="set-hint" id="notifMsg" role="status"></div>
+      <div class="set-hint" id="notifApkNote" hidden>Push works in the installed PWA / browser. In the APK, web push does not work inside the WebView — notifications there need the native app update.</div>
+    </div>
 
     <div class="set-sec">Online</div>
     <div class="set-fold" data-fold="lichess">
@@ -9276,7 +9312,7 @@ function ownerUnlockTry(){
   if (btn) btn.addEventListener("click", function(){ ownerUnlockTry(); });
 })();
 /* ================= end v28.42 ================= */
-var settings = { board:"green", sound:true, volume:"normal", moveVolume:70, musicOn:true, trackVolume:50, musicInGame:false, leavesOn:true, trackDelay:0, lichessTc:"10+0", lichessRated:true, slimV2837:true, pieces:"modern", character:"alien", moveSound:"chesscom", soundStyle:"chesscom", moveSoundAll:null, soundStyleWins:true, themeSounds:{}, boardFx:{}, playMode:"coach", sfLevel:"hard", botSide:"w", botElo:1000, timeControl:"10+0", userRating:1200, ratings:{rapid:null,blitz:null,bullet:null}, ratingStats:{rapid:{games:0,last:null},blitz:{games:0,last:null},bullet:{games:0,last:null}}, ratingHistory:{rapid:[],blitz:[],bullet:[]}, sfOn:true, autoHint:true, showEngine:false, showMarks:true, showArrows:true, pieceSpeed:"normal", moveFx:"theme", boardStyle:"theme", boardTexture:"keep", explainer:"classic", coachDelayMs:1000, piecesV2:true, piecesV3:true, piecesV4:true, piecesV289:true, soundV5:true, grassV6:true, soundV7:true, soundV8:true, miamiV28:true, forestV28:true, ogV283:true, themeDefaultV2815:true, coachDefaultV2816:true, alienDefaultV2820:true, engineDefaultV2820:true, coachDelayV2823:true, coachSizeDefaultV2827:true, ultraThemeV2829:true, slimV2832:true, helmet:false, coachSize:115, coachShiftX:0, coachShiftY:40, coachFreeSize:true, focusMode:false };
+var settings = { board:"green", sound:true, volume:"normal", moveVolume:70, musicOn:true, trackVolume:50, musicInGame:false, leavesOn:true, trackDelay:0, lichessTc:"10+0", lichessRated:true, slimV2837:true, pieces:"modern", character:"alien", moveSound:"chesscom", soundStyle:"chesscom", moveSoundAll:null, soundStyleWins:true, themeSounds:{}, boardFx:{}, playMode:"coach", sfLevel:"hard", botSide:"w", botElo:1000, timeControl:"10+0", userRating:1200, ratings:{rapid:null,blitz:null,bullet:null}, ratingStats:{rapid:{games:0,last:null},blitz:{games:0,last:null},bullet:{games:0,last:null}}, ratingHistory:{rapid:[],blitz:[],bullet:[]}, sfOn:true, autoHint:true, showEngine:false, showMarks:true, showArrows:true, pieceSpeed:"normal", moveFx:"theme", boardStyle:"theme", boardTexture:"keep", explainer:"classic", coachDelayMs:1000, piecesV2:true, piecesV3:true, piecesV4:true, piecesV289:true, soundV5:true, grassV6:true, soundV7:true, soundV8:true, miamiV28:true, forestV28:true, ogV283:true, themeDefaultV2815:true, coachDefaultV2816:true, alienDefaultV2820:true, engineDefaultV2820:true, coachDelayV2823:true, coachSizeDefaultV2827:true, ultraThemeV2829:true, slimV2832:true, helmet:false, coachSize:115, coachShiftX:0, coachShiftY:40, coachFreeSize:true, focusMode:false, notifications:{puzzle:true,challenge:true,turn:true,streak:true} };
 try {
   var savedSettings = JSON.parse(localStorage.getItem("chessrank-settings") || "null");
   if (savedSettings){
@@ -9506,6 +9542,7 @@ try {
     // simply never read.
     if (typeof savedSettings.coachFreeSize === "boolean") settings.coachFreeSize = savedSettings.coachFreeSize;
     if (typeof savedSettings.focusMode === "boolean") settings.focusMode = savedSettings.focusMode;
+    if (savedSettings.notifications && typeof savedSettings.notifications === "object") ["puzzle","challenge","turn","streak"].forEach(function(k){ if (typeof savedSettings.notifications[k] === "boolean") settings.notifications[k] = savedSettings.notifications[k]; });
     if (typeof savedSettings.autoHint === "boolean") settings.autoHint = savedSettings.autoHint;
     if (typeof savedSettings.showEngine === "boolean") settings.showEngine = savedSettings.showEngine;
     // One-time fix (Dec 2026, v28.24 merge of Suryansh's hand edits):
@@ -15462,9 +15499,10 @@ function fbInit(){
 function fbOnAuth(u){
   fbState.user = u || null;
   refreshAccountCard();
+  try { notifMaybeRegister(); } catch(e){}
   if (u) fbDownloadProfile();
 }
-var CLOUD_SETTING_KEYS = ["board","sound","volume","moveVolume","pieces","character","moveSound","soundStyle","playMode","sfLevel","botSide","botElo","timeControl","userRating","ratings","ratingStats","ratingHistory","sfOn","autoHint","showEngine","showMarks","showArrows","pieceSpeed","moveFx","boardStyle","boardTexture","explainer","coachDelayMs","coachSize","coachShiftX","coachShiftY","coachFreeSize","focusMode","settingsUpdatedAt","slimV2832","musicOn","trackVolume","musicInGame","leavesOn","trackDelay","lichessTc","lichessRated","slimV2837"];
+var CLOUD_SETTING_KEYS = ["board","sound","volume","moveVolume","pieces","character","moveSound","soundStyle","playMode","sfLevel","botSide","botElo","timeControl","userRating","ratings","ratingStats","ratingHistory","sfOn","autoHint","showEngine","showMarks","showArrows","pieceSpeed","moveFx","boardStyle","boardTexture","explainer","coachDelayMs","coachSize","coachShiftX","coachShiftY","coachFreeSize","focusMode","notifications","settingsUpdatedAt","slimV2832","musicOn","trackVolume","musicInGame","leavesOn","trackDelay","lichessTc","lichessRated","slimV2837"];
 function cloudSettingsSnapshot(){
   var out = {};
   CLOUD_SETTING_KEYS.forEach(function(k){ if (typeof settings[k] !== "undefined") out[k] = settings[k]; });
@@ -15706,6 +15744,7 @@ function fbSignIn(email, pw){
   });
 }
 function fbSignOut(){
+  try { notifUnregister(); } catch(e){}
   var p = (fbState.ready && fbState.auth) ? fbState.auth.signOut().catch(function(){}) : Promise.resolve();
   return p.then(function(){ fbState.user = null; fbState.lastSyncOk = false; refreshAccountCard(); });
 }
@@ -15820,7 +15859,235 @@ window.fbForgotPassword = fbForgotPassword; window.fbFriendlyError = fbFriendlyE
 window.cloudProfileFromLocal = cloudProfileFromLocal; window.cloudApplyProfile = cloudApplyProfile;
 window.fbCleanForCloud = fbCleanForCloud; window.fbPuzzleNotesForCloud = fbPuzzleNotesForCloud; window.fbPuzzleNotesFromCloud = fbPuzzleNotesFromCloud; window.fbPuzzleFromCloud = fbPuzzleFromCloud;
 window.cloudSyncNow = cloudSyncNow; window.cloudScheduleSync = cloudScheduleSync; window.fbDownloadProfile = fbDownloadProfile;
-window.refreshAccountCard = refreshAccountCard;
+
+/* ================= v28.57: Firebase push notifications =================
+   Real FCM web push, same lazy compat pattern as Auth/Firestore
+   (10.12.2, classic script tags, guarded — no SDK, no VAPID key,
+   permission denied or APK WebView never crashes the app).
+   Project: chaturanga-e90de (messagingSenderId 819876383529).
+   VAPID KEY IS NOT IN THIS FILE: there is no key in the repo, and
+   none is invented here. The owner pastes it in Settings →
+   Notifications (Firebase Console → Project settings → Cloud
+   Messaging → Web Push certificates → Generate key pair); it is
+   stored in localStorage on that device only. getToken is NEVER
+   called with an empty key. Tokens live at
+   users/{uid}/fcmTokens/{token} in Firestore (signed in only).
+   Sending needs a server — see functions/ (Cloud Functions draft,
+   not deployed): the client only registers and receives.
+   Web push does NOT work inside the APK WebView; the card says so. */
+var notifState = { ready:false, messaging:null, token:null, _init:null, _fgWired:false, lastShown:null };
+window.notifState = notifState;
+function notifUsername(){
+  var u = fbState.user;
+  if (u && u.displayName) return String(u.displayName);
+  if (u && u.email) return String(u.email).split("@")[0];
+  return "Player";
+}
+function notifIsApk(ua){
+  var s = ua || (typeof navigator !== "undefined" ? navigator.userAgent || "" : "");
+  return /Android/i.test(s) && /wv/i.test(s);
+}
+function notifPermission(){
+  try { if (typeof Notification === "undefined") return "unsupported"; return Notification.permission || "default"; } catch(e){ return "unsupported"; }
+}
+function notifVapidKey(){
+  try { return (localStorage.getItem("chaturanga-fcm-vapid") || "").trim(); } catch(e){ return ""; }
+}
+function notifTypeEnabled(type){ return !!(settings.notifications && settings.notifications[type] !== false); }
+function notifCopy(type, data){
+  data = data || {};
+  var name = notifUsername();
+  if (type === "challenge") return { title:"You have a challenge!", body:(data.from || "A player") + " challenged you to a game.", icon:"icon-192.png", badge:"icon-192.png", tag:"challenge", url:"./index.html?notif=challenge", actions:[{action:"accept",title:"Accept"},{action:"decline",title:"Decline"}] };
+  if (type === "turn") return { title:"Your turn", body:(data.from || "Your opponent") + " moved — it's your turn.", icon:"icon-192.png", badge:"icon-192.png", tag:"turn", url:"./index.html?notif=turn" };
+  if (type === "streak") return { title:"Don't lose your streak \uD83D\uDD25", body:"Play a puzzle today to keep your streak going, " + name + ".", icon:"icon-192.png", badge:"icon-192.png", tag:"streak", url:"./index.html?notif=streak" };
+  return { title:"Keep building your skills \uD83D\uDE01", body:"Your next puzzle is ready, " + name + ".", icon:"icon-192.png", badge:"icon-192.png", tag:"puzzle", url:"./index.html?notif=puzzle" };
+}
+function notifRoute(type){
+  try {
+    if (type === "puzzle") showView("play");
+    else if (type === "challenge" || type === "turn") showView("bot");
+    else showView("home");
+  } catch(e){}
+}
+function notifMsg(m){ var el = $("notifMsg"); if (el) el.textContent = m || ""; }
+function notifRefreshUI(){
+  var card = $("notifCard"); if (!card) return;
+  var perm = notifPermission();
+  var st = $("notifStatus");
+  var label = perm === "granted" ? (notifState.token ? "On" : "Allowed") : perm === "denied" ? "Blocked" : perm === "unsupported" ? "Not supported" : "Not asked";
+  if (st){ st.textContent = label; st.classList.toggle("on", perm === "granted" && !!notifState.token); st.classList.toggle("off", perm === "denied"); }
+  var apk = $("notifApkNote"); if (apk) apk.hidden = !notifIsApk();
+  var inp = $("notifVapidInput"); if (inp && document.activeElement !== inp) inp.value = notifVapidKey();
+  ["puzzle","challenge","turn","streak"].forEach(function(k){
+    var b = card.querySelector('[data-notif="' + k + '"]');
+    if (b) b.setAttribute("aria-pressed", notifTypeEnabled(k) ? "true" : "false");
+  });
+  var en = $("notifEnableBtn");
+  if (en) en.setAttribute("aria-pressed", perm === "granted" && !!notifState.token ? "true" : "false");
+}
+function notifLoadMessaging(){
+  if (notifState.messaging) return Promise.resolve(notifState.messaging);
+  if (notifState._init) return notifState._init;
+  var p;
+  if (window.__fbMockMessaging) p = Promise.resolve(window.__fbMockMessaging);
+  else p = fbInit().then(function(ok){
+    if (!ok) throw new Error("Firebase unavailable");
+    if (window.firebase && typeof window.firebase.messaging === "function") return window.firebase.messaging();
+    return fbLoadScript("https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging-compat.js").then(function(){
+      if (!window.firebase || typeof window.firebase.messaging !== "function") throw new Error("Firebase Messaging unavailable");
+      return window.firebase.messaging();
+    });
+  });
+  notifState._init = p.then(function(m){
+    notifState.messaging = m;
+    if (m && typeof m.onMessage === "function" && !notifState._fgWired){
+      notifState._fgWired = true;
+      try { m.onMessage(function(payload){ notifHandleForeground(payload); }); } catch(e){}
+    }
+    return m;
+  }).catch(function(err){ notifState._init = null; throw err; });
+  return notifState._init;
+}
+function notifSaveToken(token){
+  if (!token) return Promise.resolve(false);
+  notifState.token = token;
+  window.__notifTokenSave = { path:"users/" + (fbState.user ? fbState.user.uid : "guest") + "/fcmTokens", token:token };
+  if (!fbState.ready || !fbState.user || !fbState.db) return Promise.resolve(true);
+  var docRef = fbState.db.collection("users").doc(fbState.user.uid);
+  var payload = { token:token, platform:"web", createdAt: Date.now() };
+  try {
+    if (docRef && typeof docRef.collection === "function"){
+      return docRef.collection("fcmTokens").doc(token).set(payload).then(function(){ return true; }).catch(function(){ return false; });
+    }
+  } catch(e){}
+  // Fallback (older SDK / test mock without subcollections): keep the
+  // token on the user doc itself, merged, never overwriting the rest.
+  return docRef.set({ fcmTokens:[token] }, { merge:true }).then(function(){ return true; }).catch(function(){ return false; });
+}
+function notifRegister(){
+  var vapid = notifVapidKey();
+  if (!vapid){ notifMsg("Push not set up yet — paste your VAPID key below first (Firebase Console → Project settings → Cloud Messaging → Web Push certificates)."); return Promise.resolve(false); }
+  if (notifPermission() !== "granted"){ notifMsg("Notifications are not allowed yet — tap Enable notifications first."); return Promise.resolve(false); }
+  return notifLoadMessaging().then(function(messaging){
+    if (!messaging || typeof messaging.getToken !== "function") throw new Error("Messaging unavailable");
+    return messaging.getToken({ vapidKey: vapid });
+  }).then(function(token){
+    if (!token) throw new Error("No token returned");
+    return notifSaveToken(token);
+  }).then(function(){
+    notifState.ready = true;
+    notifMsg("Notifications are on for this device ✓");
+    notifRefreshUI();
+    return true;
+  }).catch(function(err){
+    notifMsg("Couldn't register for push (" + (err && (err.code || err.message) || "unknown") + ") — check the VAPID key and try again.");
+    notifRefreshUI();
+    return false;
+  });
+}
+function notifMaybeRegister(){
+  // Sign-in only, never prompts: re-register only when permission is
+  // already granted and a VAPID key is saved on this device.
+  try { if (notifPermission() === "granted" && notifVapidKey() && fbState.user) notifRegister().catch(function(){}); } catch(e){}
+}
+function notifUnregister(){
+  var token = notifState.token; notifState.token = null; notifState.ready = false;
+  if (!token || !fbState.ready || !fbState.user || !fbState.db) return Promise.resolve(false);
+  try {
+    var docRef = fbState.db.collection("users").doc(fbState.user.uid);
+    if (docRef && typeof docRef.collection === "function") return docRef.collection("fcmTokens").doc(token).delete().then(function(){ return true; }).catch(function(){ return false; });
+  } catch(e){}
+  return Promise.resolve(false);
+}
+function notifHandleForeground(payload){
+  var d = (payload && payload.data) || {};
+  var n = (payload && payload.notification) || {};
+  var type = d.type || "puzzle";
+  var copy = notifCopy(type, { from: d.from });
+  if (n.title) copy.title = n.title;
+  if (n.body) copy.body = n.body;
+  if (!notifTypeEnabled(type)) return copy;
+  notifShowLocal(copy);
+  return copy;
+}
+function notifShowLocal(copy){
+  notifState.lastShown = copy; window.__notifLast = copy;
+  var opts = { body:copy.body, icon:copy.icon || "icon-192.png", badge:copy.badge || "icon-192.png", tag:copy.tag || "chaturanga", data:{ url:copy.url || "./index.html", type:copy.tag || "" } };
+  if (copy.actions) opts.actions = copy.actions;
+  try {
+    if (typeof navigator !== "undefined" && navigator.serviceWorker && typeof navigator.serviceWorker.getRegistration === "function"){
+      return navigator.serviceWorker.getRegistration().then(function(reg){
+        if (reg && typeof reg.showNotification === "function") return reg.showNotification(copy.title, opts);
+        return notifShowLocalFallback(copy, opts);
+      }).catch(function(){ return notifShowLocalFallback(copy, opts); });
+    }
+  } catch(e){}
+  return Promise.resolve(notifShowLocalFallback(copy, opts));
+}
+function notifShowLocalFallback(copy, opts){
+  try {
+    if (typeof Notification !== "undefined" && Notification.permission === "granted"){ new Notification(copy.title, opts); return true; }
+  } catch(e){}
+  notifMsg(copy.title + " — " + copy.body);
+  return false;
+}
+function notifTest(){
+  var copy = notifCopy("puzzle");
+  if (!notifTypeEnabled("puzzle")){ notifMsg("Puzzle notifications are off — turn the toggle on first."); return Promise.resolve(false); }
+  var perm = notifPermission();
+  if (perm === "unsupported"){ notifMsg("This browser can't show notifications — try the installed PWA in Chrome."); return Promise.resolve(false); }
+  if (perm === "denied"){ notifMsg("Notifications are blocked for this site — allow them in your browser's site settings, then try again."); return Promise.resolve(false); }
+  var show = function(){ notifShowLocal(copy); notifMsg("Test notification shown — this is a local test on this device, not a real push from Firebase."); return true; };
+  if (perm === "granted") return Promise.resolve(show());
+  return Notification.requestPermission().then(function(p){
+    notifRefreshUI();
+    if (p === "granted") return show();
+    notifMsg("Notifications are off — allow them to see the test."); return false;
+  }).catch(function(){ return false; });
+}
+function notifEnable(){
+  if (notifIsApk()){ notifMsg("Push does not work inside the APK WebView — use the installed PWA / browser for notifications. (Native APK notifications need the native app update.)"); notifRefreshUI(); return Promise.resolve(false); }
+  var perm = notifPermission();
+  if (perm === "unsupported"){ notifMsg("This browser can't show notifications — try the installed PWA in Chrome."); return Promise.resolve(false); }
+  if (perm === "denied"){ notifMsg("Notifications are blocked for this site — allow them in your browser's site settings (padlock → Site settings → Notifications), then tap Enable again."); return Promise.resolve(false); }
+  if (!notifVapidKey()){ notifMsg("Push not set up yet — paste your VAPID key below first (Firebase Console → Project settings → Cloud Messaging → Web Push certificates → Generate key pair)."); var inp = $("notifVapidInput"); if (inp) inp.focus(); return Promise.resolve(false); }
+  if (perm === "granted") return notifRegister();
+  return Notification.requestPermission().then(function(p){
+    notifRefreshUI();
+    if (p === "granted") return notifRegister();
+    notifMsg("Notifications are off — allow them to turn push on."); return false;
+  }).catch(function(){ return false; });
+}
+function notifWire(){
+  var b;
+  b = $("notifEnableBtn"); if (b) b.addEventListener("click", function(){ notifEnable(); });
+  b = $("notifTestBtn"); if (b) b.addEventListener("click", function(){ notifTest(); });
+  b = $("notifVapidSaveBtn"); if (b) b.addEventListener("click", function(){
+    var inp = $("notifVapidInput"); var v = inp ? inp.value.trim() : "";
+    try { if (v) localStorage.setItem("chaturanga-fcm-vapid", v); else localStorage.removeItem("chaturanga-fcm-vapid"); } catch(e){}
+    notifMsg(v ? "VAPID key saved on this device — now tap Enable notifications." : "VAPID key cleared.");
+    notifRefreshUI();
+  });
+  var card = $("notifCard");
+  if (card) card.querySelectorAll("[data-notif]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var k = btn.getAttribute("data-notif");
+      if (!settings.notifications) settings.notifications = { puzzle:true, challenge:true, turn:true, streak:true };
+      settings.notifications[k] = !settings.notifications[k];
+      try { saveSettings(); } catch(e){}
+      notifRefreshUI();
+    });
+  });
+  notifRefreshUI();
+  // A notification tap opened the app via ?notif= / #notif= — route it.
+  try {
+    var q = new URLSearchParams(window.location.search || "");
+    var t = q.get("notif") || (window.location.hash || "").replace(/^#notif=/, "");
+    if (t && ["puzzle","challenge","turn","streak"].indexOf(t) >= 0) setTimeout(function(){ notifRoute(t); }, 900);
+  } catch(e){}
+}
+notifWire();
+window.notifEnable = notifEnable; window.notifTest = notifTest; window.notifRegister = notifRegister; window.notifRefreshUI = notifRefreshUI; window.notifCopy = notifCopy; window.notifRoute = notifRoute; window.notifHandleForeground = notifHandleForeground; window.notifShowLocal = notifShowLocal; window.notifIsApk = notifIsApk; window.notifVapidKey = notifVapidKey; window.notifSaveToken = notifSaveToken; window.notifUsername = notifUsername; window.notifMaybeRegister = notifMaybeRegister; window.notifUnregister = notifUnregister;
 
 var botFlipped = false;      // Play board orientation: true = seen from Black's side (Black's pieces at the bottom). Set at every game start from the side pick — play Black and the board turns around — and the Flip board button turns it by hand at any time.
 function clearBotDragVisual(){
@@ -20026,7 +20293,7 @@ document.addEventListener("pointerdown", function(e){
 });
 
 /* ================= settings wiring ================= */
-function openSettings(){ refreshCoachUI(); showView("settings"); }
+function openSettings(){ refreshCoachUI(); showView("settings"); try { notifRefreshUI(); } catch(e){} }
 $("homeSettingsBtn").addEventListener("click", openSettings);
 $("charCloseBtn").addEventListener("click", closeCharPicker);
 $("charOverlay").addEventListener("click", function(e){ if (e.target === this) closeCharPicker(); });

@@ -3,7 +3,7 @@
 A chess app that runs as a single-page web app — play against a bot, solve puzzles, and replay legendary matches, with a coach that explains your moves.
 
 **Live site:** https://suryansh9016-bot.github.io/chaturanga/
-**Latest version:** v28.56 — 3 Dec 2026, Game Review only: theme-solid Skills sheet, filtered Next/Prev navigation from Summary/Skills rows, Show renamed Play (coach game from review position), coach bubble unclipped, short opponent label (see below)
+**Latest version:** v28.57 — 5 Dec 2026, Firebase push notifications: Settings → Notifications card (Puzzle ready / Player challenge / Your turn / Streak reminder toggles), VAPID key field, FCM token stored at users/{uid}/fcmTokens, firebase-messaging-sw.js background handler, draft Cloud Functions sender (not deployed). Puzzle-ready copy matches OG: "Keep building your skills 😁 / Your next puzzle is ready, Suryansh_sharma05." Real delivery needs the VAPID key pasted + functions deployed; APK WebView push needs native work.
 
 ## What it does
 
