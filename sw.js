@@ -1,7 +1,8 @@
 /* Chaturanga service worker: cache the site's own files so the installed
    app opens fast and works offline. Only same-origin files listed below are
-   cached; Lichess/Stockfish requests always go to the network. */
-var CACHE = 'chaturanga-v28-59';
+   cached; Lichess requests always go to the network, and the Stockfish
+   engine is one of the cached same-origin files (local-only, no CDN). */
+var CACHE = 'chaturanga-v28-59-1';
 var FILES = [
   "index.html",
   "manifest.json",
@@ -181,11 +182,10 @@ self.addEventListener('activate', function (e) {
 });
 self.addEventListener('fetch', function (e) {
   if (e.request.method !== 'GET') return;
-  /* v28.4: Stockfish JS from the CDN is runtime-cached (network-first,
-     cache fallback) so the bot keeps working offline after one online
-     load; everything else is cache-first as before. v28.59: the same
-     rule now covers the vendored engine files (stockfish-17.1 js/wasm,
-     stockfish-10 js) — any stockfish request is network-first. */
+  /* v28.59 patch 1: the vendored engine files (stockfish-17.1 js/wasm,
+     stockfish-10 js) are precached same-origin and local-only — no CDN
+     is involved anywhere. This network-first rule covers any stockfish
+     request with cache fallback; everything else is cache-first. */
   if (e.request.url.indexOf('stockfish') !== -1) {
     e.respondWith(fetch(e.request).then(function (res) {
       try {
