@@ -3273,7 +3273,7 @@
   .rv-mk.inaccuracy{color:#f0b429}
   .rv-mk.great,.rv-mk.brilliant{color:#2fd4a7}
   .rv-mk.rv-cur{text-decoration:underline;text-underline-offset:3px;font-weight:800;border-color:var(--accent)}
-  .rv-actions{display:grid;grid-template-columns:1fr 1fr 1fr 1.4fr;gap:8px}
+  .rv-actions{display:grid;grid-template-columns:1fr 1fr 1fr 1fr 1.4fr;gap:8px}
   .rv-actions button{min-height:44px;border-radius:12px;border:1px solid var(--line-strong);background:var(--surface2);color:var(--ink);font-size:14px;font-weight:800}
   .rv-actions .rv-next{background:var(--accent);background-image:linear-gradient(180deg,#8abe53,#70a74a);border-color:var(--accent-deep);color:#fff;box-shadow:0 3px 0 var(--accent-deep)}
   /* While browsing an old move, the bubble spotlights that move's entry
@@ -3915,7 +3915,7 @@ body.rv-mode .rv-top{order:-2;flex:none}
 body.rv-mode .bot-coach{order:-1;flex:none}
 body.rv-mode .bot-board-slot{order:0;flex:none;width:min(100%,calc(100dvh - 320px)) !important;max-width:100% !important;margin:0 auto !important}
 body.rv-mode .bot-moves{order:1;flex:none}
-body.rv-mode .rv-actions{order:2;flex:none;margin-top:auto;display:grid;grid-template-columns:1fr 1fr 1fr 1.4fr;gap:8px;padding:10px 0 calc(10px + env(safe-area-inset-bottom))}
+body.rv-mode .rv-actions{order:2;flex:none;margin-top:auto;display:grid;grid-template-columns:1fr 1fr 1fr 1fr 1.4fr;gap:8px;padding:10px 0 calc(10px + env(safe-area-inset-bottom))}
 body.rv-mode .screen-top1,body.rv-mode .bot-topbar,body.rv-mode .player-bar,body.rv-mode .eng-panel,body.rv-mode .bot-matrow,body.rv-mode .bot-turn,body.rv-mode .bot-controls,body.rv-mode .bot-reviewbar{display:none !important}
 /* FIX 4 — review top bar buttons */
 .rv-top .rv-back,.rv-top .rv-stats,.rv-top .rv-gear,.rv-top .rv-exit{flex:none;min-height:36px;padding:0 10px;border-radius:9px;border:1px solid rgba(255,255,255,.12);background:var(--surface);color:var(--ink);font-size:13px;font-weight:700;cursor:pointer}
@@ -4919,7 +4919,7 @@ body.rv-mode .v28-evalbar{display:none !important}
 /* Review board: full edge-to-edge square (reaffirms v28.54). */
 body.rv-mode[data-view="bot"] .bot-wrap>.bot-board-slot .board{width:100%!important;max-width:100vw!important;aspect-ratio:1/1!important;margin:0!important;padding:0!important;min-width:0!important;flex:none!important;flex-shrink:0!important}
 /* Footer: EXACTLY Show / Best / Skills / wide green Next. */
-body.rv-mode .rv-actions{grid-template-columns:1fr 1fr 1fr 1.6fr !important}
+body.rv-mode .rv-actions{grid-template-columns:1fr 1fr 1fr 1fr 1.6fr !important}
 #rvNext{background:#81B64C !important;border-bottom:4px solid #5E8A33 !important;color:#fff !important}
 #rvSkills{background:var(--surface2);border:1px solid var(--line-strong);color:var(--ink)}
 /* Coach bubble in Review: white bubble, dark text, badge + bold title
@@ -5012,21 +5012,27 @@ body.rv-mode .rv-top-entry{min-height:64px !important;padding-top:10px !importan
 .rv-actions button:disabled{opacity:.45 !important}
 .v28-sumfull .v28-acc .a-lab{white-space:normal !important;line-height:1.3 !important}
 </style>
-<style id="v28-57">
-/* ===== v28.57 — Firebase push notifications (FAST LANE) =====
-   Settings → Notifications card. Theme-aware via the existing
-   --surface/--ink/--line tokens (no hard-coded colours), so it reads
-   in Default, Bamboo and Green Wind. */
-#notifCard .notif-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px 2px}
-#notifCard .notif-head .nm{font-size:15.5px;font-weight:800;color:var(--ink)}
-#notifCard .notif-status{flex:none;font-size:12px;font-weight:800;padding:3px 10px;border-radius:999px;background:var(--surface2);color:var(--ink-soft);border:1px solid var(--line)}
-#notifCard .notif-status.on{background:#81B64C;color:#fff;border-color:#81B64C}
-#notifCard .notif-status.off{background:#7A2E2E;color:#fff;border-color:#7A2E2E}
-#notifCard .notif-vapid{padding:8px 14px 12px;border-top:1px solid var(--line)}
-#notifCard .notif-vapid label{display:block;font-size:12.5px;font-weight:700;color:var(--ink-soft);margin-bottom:6px}
-#notifCard .notif-vapid input{width:100%;box-sizing:border-box;padding:10px 12px;border-radius:10px;border:1px solid var(--line-strong);background:var(--surface2);color:var(--ink);font:inherit;font-size:13px}
-#notifCard .notif-vapid button{margin-top:8px;border:1px solid var(--line-strong);background:var(--surface2);color:var(--ink);border-radius:999px;padding:8px 16px;font-weight:700;min-height:38px}
-#notifCard #notifMsg{color:var(--ink)}
+<style id="v28-59">
+/* ===== v28.59 — notifications UI removed; toast, updater, games box, branch =====
+   The v28.57 Notifications card is gone (no toggles, no VAPID field).
+   This block holds the v28.59 UI only: the global toast, the offline
+   pill, the Home update banner, the Games-box expand state, the Coach
+   tag and the Game Review branch bar. Theme-aware via the existing
+   --surface/--ink/--line tokens, so it reads in Default, Bamboo and
+   Green Wind. */
+#appToast{position:fixed;left:50%;bottom:88px;transform:translateX(-50%) translateY(10px);background:var(--surface);color:var(--ink);border:1px solid var(--line-strong);font-size:14px;font-weight:700;padding:11px 18px;border-radius:999px;box-shadow:0 6px 24px rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:9999;max-width:86vw;text-align:center}
+#appToast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+#offlinePill{position:fixed;top:10px;left:50%;transform:translateX(-50%);background:#7A2E2E;color:#fff;font-size:12.5px;font-weight:800;padding:6px 14px;border-radius:999px;z-index:9999;box-shadow:0 4px 16px rgba(0,0,0,.3)}
+.app-update-banner{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--surface);border:1px solid var(--line-strong);border-radius:14px;padding:11px 13px;margin-bottom:10px;color:var(--ink);font-size:14px;font-weight:700}
+.app-update-banner .app-update-btns{display:flex;gap:8px;flex:none}
+.app-update-banner button{min-height:38px;border-radius:999px;border:1px solid var(--line-strong);background:var(--surface2);color:var(--ink);font-weight:800;padding:6px 14px}
+.app-update-banner #appUpdateBannerGo{background:var(--accent);border-color:var(--accent-deep);color:#fff}
+.v28-sec-actions{display:flex;gap:14px;align-items:baseline}
+#v28ChalList.v28-chal-expanded{max-height:340px!important}
+.v28-coach-tag{flex:none;font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:999px;background:var(--surface2);color:var(--ink-soft);border:1px solid var(--line)}
+.rv-branchbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;padding:9px 11px;border:1px solid var(--line-strong);border-radius:12px;background:var(--surface2);color:var(--ink);font-size:13px;font-weight:700}
+.rv-branchbar button{flex:none;min-height:38px;border-radius:999px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);font-weight:800;padding:6px 14px}
+#appUpdateBanner[hidden],#rvBranchBar[hidden]{display:none !important}   /* v28.59 fix: display:flex above would otherwise override [hidden] and show an empty banner/bar */
 </style>
 
 </head>
@@ -5058,6 +5064,7 @@ body.rv-mode .rv-top-entry{min-height:64px !important;padding-top:10px !importan
     </div>
     <button id="heroStart" type="button" hidden>Start Playing</button>
     <div class="v28-home js-home">
+      <div class="app-update-banner" id="appUpdateBanner" hidden><span id="appUpdateBannerText"></span><span class="app-update-btns"><button type="button" id="appUpdateBannerGo">Update</button><button type="button" id="appUpdateBannerLater">Later</button></span></div>
       <button class="v28-playbig" id="homePlayBig" type="button"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.8v14.4L19 12z"/></svg>Play</button>
       <div class="v28-cards">
         <button class="v28-card" id="homeLearnCard" type="button">
@@ -5078,7 +5085,7 @@ body.rv-mode .rv-top-entry{min-height:64px !important;padding-top:10px !importan
         <div class="v28-rate"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z"/></svg><b id="v28Blitz">&mdash;</b><span>Blitz</span></div>
       </div>
       <div class="v28-chal">
-        <div class="v28-sec-head"><h3>Game Review</h3><button class="v28-viewall" id="v28ChalMore" type="button">View more ›</button></div>
+        <div class="v28-sec-head"><h3>Game Review</h3><span class="v28-sec-actions"><button class="v28-viewall" id="v28OppMore" type="button">Opponents ›</button><button class="v28-viewall" id="v28ChalMore" type="button">View all ›</button></span></div>
         <div id="v28ChalList"></div>
       </div>
     </div>
@@ -5157,8 +5164,6 @@ body.rv-mode .rv-top-entry{min-height:64px !important;padding-top:10px !importan
       <div class="set-sec">Notes</div>
       <div id="oppNotes"></div>
     </div>
-    <div class="set-sec">Games</div>
-    <div id="oppGamesList"></div>
     <div class="set-sec">Opponents</div>
     <p class="opp-empty" id="oppEmpty" hidden>No past opponents yet — finish a game and save it, and the people you played will show up here.</p>
     <div id="oppList"></div>
@@ -5322,7 +5327,8 @@ body.rv-mode .rv-top-entry{min-height:64px !important;padding-top:10px !importan
             <div class="rv-sum-foot"><button class="rv-sum-start" id="rvSummaryStart" type="button">Start Review</button></div>
           </div>
         </div>
-        <div class="rv-actions"><button id="rvShow" type="button">Play</button><button id="rvBest" type="button">Best</button><button id="rvSkills" type="button">&#9733; Skills</button><button id="rvNext" type="button" class="rv-next">Next &rsaquo;</button></div>
+        <div class="rv-actions"><button id="rvShow" type="button">Play</button><button id="rvBest" type="button">Best</button><button id="rvSkills" type="button">&#9733; Skills</button><button id="rvBranch" type="button" aria-pressed="false">Branch</button><button id="rvNext" type="button" class="rv-next">Next &rsaquo;</button></div>
+        <div class="rv-branchbar" id="rvBranchBar" hidden><span id="rvBranchLabel"></span><button id="rvBranchMain" type="button">Main line</button></div>
         <div class="v28-filterbar" id="rvFilterBar" hidden><button id="rvFilterPrev" type="button" aria-label="Previous in filter">&#8249; Prev</button><span class="f-lab" id="rvFilterLabel"></span><button id="rvFilterNext" type="button" aria-label="Next in filter">Next &rsaquo;</button><button id="rvFilterClear" type="button" class="f-x" aria-label="Clear filter">&#10005;</button></div>
         <div class="rv-skills-sheet" id="rvSkillsSheet" hidden role="dialog" aria-modal="true" aria-labelledby="rvSkillsTitle">
           <div class="rv-skills-card">
@@ -5624,30 +5630,11 @@ body.rv-mode .rv-top-entry{min-height:64px !important;padding-top:10px !importan
 
     <div id="acctCard"></div>
 
-    <div class="set-sec">Notifications</div>
-    <div class="set-card" id="notifCard">
-      <div class="notif-head"><span class="nm">Push notifications</span><span class="notif-status" id="notifStatus">Not asked</span></div>
-      <div class="set-hint">Puzzle ready, player challenges, your turn and streak reminders — even when the app is closed.</div>
-      <button class="set-opt" type="button" id="notifEnableBtn" aria-pressed="false"><span class="main"><span class="nm">Enable notifications</span><span class="sub" id="notifEnableSub">Ask for permission and register this device.</span></span><span class="set-check"></span></button>
-      <button class="set-opt" type="button" data-notif="puzzle" aria-pressed="true"><span class="main"><span class="nm">Next puzzle ready</span><span class="sub">“Keep building your skills” when your next puzzle is ready.</span></span><span class="set-check"></span></button>
-      <button class="set-opt" type="button" data-notif="challenge" aria-pressed="true"><span class="main"><span class="nm">Player challenge</span><span class="sub">Someone challenges you to a game — Accept or Decline from the notification.</span></span><span class="set-check"></span></button>
-      <button class="set-opt" type="button" data-notif="turn" aria-pressed="true"><span class="main"><span class="nm">Your turn</span><span class="sub">Your Lichess opponent moved — it’s your turn.</span></span><span class="set-check"></span></button>
-      <button class="set-opt" type="button" data-notif="streak" aria-pressed="true"><span class="main"><span class="nm">Streak reminder</span><span class="sub">A nudge so you don’t lose your streak.</span></span><span class="set-check"></span></button>
-      <div class="notif-vapid">
-        <label for="notifVapidInput">VAPID key (Web Push certificate)</label>
-        <input id="notifVapidInput" type="text" placeholder="Paste your VAPID key here" autocomplete="off" autocapitalize="off" spellcheck="false">
-        <button type="button" id="notifVapidSaveBtn">Save key</button>
-        <div class="set-hint">Firebase Console → Project settings → Cloud Messaging → Web Push certificates → Generate key pair. The key stays on this device only — it is never sent to the cloud and never goes into the app’s code.</div>
-      </div>
-      <button class="set-opt" type="button" id="notifTestBtn"><span class="main"><span class="nm">Send test notification</span><span class="sub">Shows the puzzle-ready notification on this device (local test).</span></span><span class="set-check"></span></button>
-      <div class="set-hint" id="notifMsg" role="status"></div>
-      <div class="set-hint" id="notifApkNote" hidden>Push works in the installed PWA / browser. In the APK, web push does not work inside the WebView — notifications there need the native app update.</div>
-    </div>
-
     <div class="set-sec">Online</div>
     <div class="set-fold" data-fold="lichess">
       <button class="set-fold-head" type="button" data-fold-head aria-expanded="false"><span class="fh-nm">Lichess</span><span class="fh-cur" id="foldLichessCur">Not connected</span><span class="fh-chev" aria-hidden="true">›</span></button>
       <div class="set-fold-body">
+        <button class="set-opt" type="button" id="lichessOnToggle" aria-pressed="true" style="border-bottom:1px solid var(--line)"><span class="main"><span class="nm">Lichess</span><span class="sub">On: play online, see your Lichess ratings and challenge Lichess players. Off: every Lichess screen stays closed.</span></span><span class="set-check"></span></button>
         <div id="lichessCard"></div>
         <div class="owner-unlock"><input type="text" id="ownerUnlockInput" autocomplete="off" autocapitalize="off" spellcheck="false"><button type="button" id="ownerUnlockBtn">✓</button></div>
       </div>
@@ -5659,6 +5646,14 @@ body.rv-mode .rv-top-entry{min-height:64px !important;padding-top:10px !importan
         <span aria-hidden="true" style="flex:none;font-size:24px;font-weight:400;line-height:1;color:var(--ink-soft)">+</span>
       </button>
       <div class="set-hint" id="installSteps" hidden style="border-top:1px solid var(--line)"></div>
+    </div>
+
+    <div class="set-sec">App updates</div>
+    <div class="set-card" id="appUpdateCard" style="margin-bottom:12px">
+      <div style="padding:12px 14px 2px;font-size:15.5px;font-weight:800;color:var(--ink)">App updates <span id="appUpdateCurrent" style="float:right;font-size:12px;font-weight:800;color:var(--ink-soft)">v28.59</span></div>
+      <div class="set-hint" id="appUpdateStatus">You're on the latest version.</div>
+      <button class="set-opt" type="button" id="appUpdateCheckBtn"><span class="main"><span class="nm">Check for updates</span><span class="sub">Checks for a newer app version. Nothing downloads until you say so.</span></span><span class="set-check"></span></button>
+      <button class="set-opt" type="button" id="appUpdateActionBtn" hidden><span class="main"><span class="nm" id="appUpdateActionLabel">Download &amp; install update</span><span class="sub" id="appUpdateActionSub"></span></span><span class="set-check"></span></button>
     </div>
 
         <div class="set-sec">Appearance</div>
@@ -5888,6 +5883,7 @@ body.rv-mode .rv-top-entry{min-height:64px !important;padding-top:10px !importan
           <button class="set-opt" type="button" data-piece-set="simple" aria-pressed="false"><span class="set-pieces-prev"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHN0eWxlPSJjb2xvci1zY2hlbWU6bGlnaHQgb25seSIgd2lkdGg9IjQ1IiBoZWlnaHQ9IjQ1IiB2aWV3Qm94PSIwIDAgNDUgNDUiPjxnIGZpbGw9Im5vbmUiIGZpbGwtcnVsZT0iZXZlbm9kZCIgc3Ryb2tlPSIjMDAwIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS13aWR0aD0iMS41Ij48cGF0aCBmaWxsPSIjZmZmIiBkPSJNMjIgMTBjMTAuNSAxIDE2LjUgOCAxNiAyOUgxNWMwLTkgMTAtNi41IDgtMjEiLz48cGF0aCBmaWxsPSIjZmZmIiBkPSJNMjQgMThjLjM4IDIuOTEtNS41NSA3LjM3LTggOS0zIDItMi44MiA0LjM0LTUgNC0xLjA0Mi0uOTQgMS40MS0zLjA0IDAtMy0xIDAgLjE5IDEuMjMtMSAyLTEgMC00LjAwMyAxLTQtNCAwLTIgNi0xMiA2LTEyczEuODktMS45IDItMy41Yy0uNzMtLjk5NC0uNS0yLS41LTMgMS0xIDMgMi41IDMgMi41aDJzLjc4LTEuOTkyIDIuNS0zYzEgMCAxIDMgMSAzIi8+PHBhdGggZmlsbD0iIzAwMCIgZD0iTTkuNSAyNS41YS41LjUgMCAxIDEtMSAwIC41LjUgMCAxIDEgMSAwbTUuNDMzLTkuNzVhLjUgMS41IDMwIDEgMS0uODY2LS41LjUgMS41IDMwIDEgMSAuODY2LjUiLz48L2c+PC9zdmc+" alt=""><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHN0eWxlPSJjb2xvci1zY2hlbWU6bGlnaHQgb25seSIgd2lkdGg9IjQ1IiBoZWlnaHQ9IjQ1IiB2aWV3Qm94PSIwIDAgNDUgNDUiPjxnIGZpbGwtcnVsZT0iZXZlbm9kZCIgc3Ryb2tlPSIjMDAwIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS13aWR0aD0iMS41Ij48ZyBzdHJva2U9Im5vbmUiPjxjaXJjbGUgY3g9IjYiIGN5PSIxMiIgcj0iMi43NSIvPjxjaXJjbGUgY3g9IjE0IiBjeT0iOSIgcj0iMi43NSIvPjxjaXJjbGUgY3g9IjIyLjUiIGN5PSI4IiByPSIyLjc1Ii8+PGNpcmNsZSBjeD0iMzEiIGN5PSI5IiByPSIyLjc1Ii8+PGNpcmNsZSBjeD0iMzkiIGN5PSIxMiIgcj0iMi43NSIvPjwvZz48cGF0aCBzdHJva2UtbGluZWNhcD0iYnV0dCIgZD0iTTkgMjZjOC41LTEuNSAyMS0xLjUgMjcgMGwyLjUtMTIuNUwzMSAyNWwtLjMtMTQuMS01LjIgMTMuNi0zLTE0LjUtMyAxNC41LTUuMi0xMy42TDE0IDI1IDYuNSAxMy41eiIvPjxwYXRoIHN0cm9rZS1saW5lY2FwPSJidXR0IiBkPSJNOSAyNmMwIDIgMS41IDIgMi41IDQgMSAxLjUgMSAxIC41IDMuNS0xLjUgMS0xLjUgMi41LTEuNSAyLjUtMS41IDEuNS41IDIuNS41IDIuNSA2LjUgMSAxNi41IDEgMjMgMCAwIDAgMS41LTEgMC0yLjUgMCAwIC41LTEuNS0xLTIuNS0uNS0yLjUtLjUtMiAuNS0zLjUgMS0yIDIuNS0yIDIuNS00LTguNS0xLjUtMTguNS0xLjUtMjcgMHoiLz48cGF0aCBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0iYnV0dCIgZD0iTTExIDM4LjVhMzUgMzUgMSAwIDAgMjMgMCIvPjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2VjZWNlYyIgZD0iTTExIDI5YTM1IDM1IDEgMCAxIDIzIDBtLTIxLjUgMi41aDIwbS0yMSAzYTM1IDM1IDEgMCAwIDIyIDBtLTIzIDNhMzUgMzUgMSAwIDAgMjQgMCIvPjwvZz48L3N2Zz4=" alt=""></span><span class="main"><span class="nm">Classic outline</span><span class="sub">The drawn outline pieces (Cburnett).</span></span><span class="set-check"></span></button>
           <button class="set-opt" type="button" data-piece-set="jungle" aria-pressed="false"><span class="set-pieces-prev"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0NSA0NSI+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMy4yLDAuNikgc2NhbGUoMC4wMTg2KSI+PHBhdGggZmlsbD0iI2ZmZjZlMCIgZD0ibTM1MiA4NjEgNzg3LTU2OSA5NCAxNDhzMzM2IDEwMyAzOTggMzg4YzYzIDI4NiA1MSA5NzQgNTEgOTc0bC0xMDg4IDlzLTM3LTI5MCAxODQtNDYwYzIyMS0xNzEgMjIxLTIxMiAyMjEtMjEycy0yMjYtNzEtMjk1LTE2LTExNyAxMzgtMTE3IDEzOGwtMTI5LTY3IDc0LTg1LTg4LTk3LTk0IDU2eiIvPjxwYXRoIGZpbGw9IiM0MzM1MWQiIGQ9Im0xMTUxIDE3OC0xMTUgMTU0Yy03NCA1MC0xNDcgOTgtMjIwIDE0NC03MyA0NS0xMTIgODEtMTE2IDEwN0wzMDQgODQ2bDEyIDI5NyAxMjItODYgNTEgNTAtMTE1IDgyIDIxNyAxMjEgNTYtMTAyYzM3LTY4IDEzNS04OCAyOTItNjBsLTU1IDg1Yy0yNSAzNy02MyA2MC0xMTUgNzFhNjA4IDYwOCAwIDAgMC0xODMgMjM4Yy0zMiA4Mi00NSAxODItMzkgMzAxaDEyNDJjLTIzLTU1LTQyLTExOC01Ny0xOTAtMTUtNzMtMTctMTUyLTUtMjM3IDI5LTIzOSAxMy00NDAtNDctNjAzLTYxLTE2NC0yMDUtMzAzLTQzMy00MTh6bS0xNyAxNDUgNTkgMTMzYTY2NCA2NjQgMCAwIDEgMjYyIDE4OGM1NSA3MiAxMDAgMTUwIDEzNCAyMzQgMjcgOTcgNDAgMTgxIDQxIDI1MyAwIDcxLTMgMTQwLTkgMjA1LTcgNjUtMTEgMTMxLTEzIDE5OS0yIDY3IDkgMTQ1IDMyIDIzNEg2MjFjLTQtODQgMTItMTU4IDQ4LTIyM3M4NS0xMjQgMTQ2LTE3N2M3OC0yMiAxMjktNTYgMTUyLTEwMnM1My05MCA5MC0xMzFjMTMtMTAgMjctMTUgMzgtMTUgMTAtMSAyMSAwIDMzLTIgNTItNyA5NS0zNiAxMjktODUgMzMtNDkgNTEtMTA0IDUyLTE2NWwtMTktNjdjLTM3IDE1OS05OSAyNDUtMTg4IDI1N2wtNDUgNmMtMTYgMS0zMyAxMC01MiAyNi00MS0yNS04Ny0zNS0xMzgtMzFxLTExMSA5LTE2NSAyN2wtMTA4IDczLTM5IDQ1LTQ3LTI4IDc4LTY1LTEzOC0xNDQtNjQgNDEtNC0xMjUgMzY2LTI0MWMxNS0zNCA1OC03NCAxMzEtMTIwbDIwOC0xMzF6TTk2MCA1NjRjLTYgMC0xMiAyLTE4IDdMODI2IDY3MWwyMTIgMmMyMyAwIDE3LTIxLTE2LTYzLTI0LTMxLTQ0LTQ2LTYyLTQ2TTUwMiA4NjhsLTMzIDQtMzMgNTYgNTcgMjYgNDYtNTV6Ii8+PC9nPjxnIGZpbGw9IiM1OGIzNjgiPjxlbGxpcHNlIGN4PSIzMC41IiBjeT0iOC42IiByeD0iNSIgcnk9IjIuMyIgdHJhbnNmb3JtPSJyb3RhdGUoLTM4IDMwLjUgOC42KSIvPjxlbGxpcHNlIGN4PSIzNC42IiBjeT0iMTUuNiIgcng9IjUuNCIgcnk9IjIuNCIgdHJhbnNmb3JtPSJyb3RhdGUoLTE2IDM0LjYgMTUuNikiLz48L2c+PGcgZmlsbD0iIzc5Y2M4NSI+PGVsbGlwc2UgY3g9IjM0LjIiIGN5PSIyMi42IiByeD0iNSIgcnk9IjIuMiIgdHJhbnNmb3JtPSJyb3RhdGUoOCAzNC4yIDIyLjYpIi8+PGVsbGlwc2UgY3g9IjI3LjYiIGN5PSI1LjQiIHJ4PSI0LjIiIHJ5PSIyIiB0cmFuc2Zvcm09InJvdGF0ZSgtNTIgMjcuNiA1LjQpIi8+PC9nPjxlbGxpcHNlIGN4PSIyMi41IiBjeT0iNDAuNiIgcng9IjEzLjUiIHJ5PSIzLjIiIGZpbGw9IiMzZTdkMzMiLz48ZWxsaXBzZSBjeD0iMjIuNSIgY3k9IjM5LjYiIHJ4PSIxMy41IiByeT0iMy4yIiBmaWxsPSIjNjNiNDU1Ii8+PC9zdmc+" alt=""><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0NSA0NSI+PHBhdGggZD0iTTIyLjUgMTQgQzMyIDE0IDM3LjUgMjEgMzcuNSAyOCBDMzcuNSAzNSAzMSAzOSAyMi41IDM5IEMxNCAzOSA3LjUgMzUgNy41IDI4IEM3LjUgMjEgMTMgMTQgMjIuNSAxNFoiIGZpbGw9IiMzYjMzNTAiIHN0cm9rZT0iIzFlMTgzMCIgc3Ryb2tlLXdpZHRoPSIxLjUiLz48cGF0aCBkPSJNMTMgMTUgTDExIDQuNSBMMTggMTAuNSBMMjIuNSAzLjUgTDI3IDEwLjUgTDM0IDQuNSBMMzIgMTVaIiBmaWxsPSIjOGI1Y2Y2IiBzdHJva2U9IiM1YjIxYjYiIHN0cm9rZS13aWR0aD0iMS40IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PGNpcmNsZSBjeD0iMTEiIGN5PSI0IiByPSIyIiBmaWxsPSIjOGI1Y2Y2IiBzdHJva2U9IiM1YjIxYjYiLz48Y2lyY2xlIGN4PSIyMi41IiBjeT0iMyIgcj0iMiIgZmlsbD0iIzhiNWNmNiIgc3Ryb2tlPSIjNWIyMWI2Ii8+PGNpcmNsZSBjeD0iMzQiIGN5PSI0IiByPSIyIiBmaWxsPSIjOGI1Y2Y2IiBzdHJva2U9IiM1YjIxYjYiLz48Y2lyY2xlIGN4PSIyMi41IiBjeT0iMTEiIHI9IjEuOCIgZmlsbD0iI2Q4YjRmZSIvPjxjaXJjbGUgY3g9IjE3IiBjeT0iMjgiIHI9IjMuNCIgZmlsbD0iI2ZmZmZmZiIvPjxjaXJjbGUgY3g9IjI4IiBjeT0iMjgiIHI9IjMuNCIgZmlsbD0iI2ZmZmZmZiIvPjxjaXJjbGUgY3g9IjE3LjQiIGN5PSIyOCIgcj0iMS44IiBmaWxsPSIjMjQxYTM4Ii8+PGNpcmNsZSBjeD0iMjguNCIgY3k9IjI4IiByPSIxLjgiIGZpbGw9IiMyNDFhMzgiLz48Y2lyY2xlIGN4PSIxOC4xIiBjeT0iMjYiIHI9Ii43IiBmaWxsPSIjZmZmZmZmIi8+PGNpcmNsZSBjeD0iMjkuMSIgY3k9IjI2IiByPSIuNyIgZmlsbD0iI2ZmZmZmZiIvPjxwYXRoIGQ9Ik0yMC44IDMxIEMyMS42IDMyIDIzLjQgMzIgMjQuMiAzMSIgc3Ryb2tlPSIjZTllMmZmIiBzdHJva2Utd2lkdGg9IjEuMSIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGVsbGlwc2UgY3g9IjIyLjUiIGN5PSI0MCIgcng9IjEzLjUiIHJ5PSIzLjQiIGZpbGw9IiMzZTdkMzMiLz48ZWxsaXBzZSBjeD0iMjIuNSIgY3k9IjM5IiByeD0iMTMuNSIgcnk9IjMuNCIgZmlsbD0iIzYzYjQ1NSIvPjwvc3ZnPg==" alt=""></span><span class="main"><span class="nm">Jungle creatures</span><span class="sub">Cute sprout creatures from the jungle — cream pieces with green leaves, dark pieces with purple sprouts, all standing on grass.</span></span><span class="set-check"></span></button>
           <button class="set-opt" type="button" data-piece-set="space" aria-pressed="false"><span class="set-pieces-prev"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0NSA0NSI+PHBhdGggZD0iTTE0LjUgMzUuNSBMMTQuNSAyOCBDMTQuNSAyMC41IDE3LjUgMTQuNSAyNCAxMCBMMjUuNSA0LjUgTDI5IDguNSBDMzQuNSAxMC41IDM3LjUgMTUgMzcgMjAgTDM2LjQgMjQuNSBMMjguOCAyMi44IEMyOC40IDI2LjUgMjkuMiAzMCAzMS4yIDMzLjUgTDMyIDM1LjVaIiBmaWxsPSIjZjhmNmZmIiBzdHJva2U9IiM0NjNhOGMiIHN0cm9rZS13aWR0aD0iMS44IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PGNpcmNsZSBjeD0iMjEiIGN5PSIxOC41IiByPSIxLjkiIGZpbGw9IiM0NjNhOGMiLz48cmVjdCB4PSIxMSIgeT0iMzYiIHdpZHRoPSIyMyIgaGVpZ2h0PSI0LjYiIHJ4PSIyLjMiIGZpbGw9IiNmOGY2ZmYiIHN0cm9rZT0iIzQ2M2E4YyIgc3Ryb2tlLXdpZHRoPSIxLjciLz48L3N2Zz4=" alt=""><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0NSA0NSI+PGNpcmNsZSBjeD0iMTAuNSIgY3k9IjkiIHI9IjIuNSIgZmlsbD0iIzI1MWI0NSIgc3Ryb2tlPSIjMGYwYTI0IiBzdHJva2Utd2lkdGg9IjEuNSIvPjxjaXJjbGUgY3g9IjIyLjUiIGN5PSI2LjUiIHI9IjIuNSIgZmlsbD0iIzI1MWI0NSIgc3Ryb2tlPSIjMGYwYTI0IiBzdHJva2Utd2lkdGg9IjEuNSIvPjxjaXJjbGUgY3g9IjM0LjUiIGN5PSI5IiByPSIyLjUiIGZpbGw9IiMyNTFiNDUiIHN0cm9rZT0iIzBmMGEyNCIgc3Ryb2tlLXdpZHRoPSIxLjUiLz48cGF0aCBkPSJNMTEuNSAyNi41IEw5LjggMTEuNSBMMTYuNSAxOC41IEwyMi41IDkuNSBMMjguNSAxOC41IEwzNS4yIDExLjUgTDMzLjUgMjYuNVoiIGZpbGw9IiMyNTFiNDUiIHN0cm9rZT0iIzBmMGEyNCIgc3Ryb2tlLXdpZHRoPSIxLjgiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48Y2lyY2xlIGN4PSIyMi41IiBjeT0iMjEiIHI9IjIuMiIgZmlsbD0iIzY3ZThmOSIvPjxwYXRoIGQ9Ik0xMy41IDMxIEMxNi41IDI4LjggMjguNSAyOC44IDMxLjUgMzEgTDMyLjMgMzUuNSBMMTIuNyAzNS41WiIgZmlsbD0iIzI1MWI0NSIgc3Ryb2tlPSIjMGYwYTI0IiBzdHJva2Utd2lkdGg9IjEuNiIvPjxyZWN0IHg9IjExIiB5PSIzNiIgd2lkdGg9IjIzIiBoZWlnaHQ9IjQuNiIgcng9IjIuMyIgZmlsbD0iIzI1MWI0NSIgc3Ryb2tlPSIjMGYwYTI0IiBzdHJva2Utd2lkdGg9IjEuNyIvPjwvc3ZnPg==" alt=""></span><span class="main"><span class="nm">Space cuties</span><span class="sub">Soft rounded pieces — glossy white for one side, deep space purple for the other.</span></span><span class="set-check"></span></button>
+          <button class="set-opt" type="button" data-piece-set="twelve" aria-pressed="false"><span class="set-pieces-prev"><img src="assets/pieces-twelve/wK.svg" alt=""><img src="assets/pieces-twelve/wQ.svg" alt=""></span><span class="main"><span class="nm">Twelve</span><span class="sub">Fantasy warrior pieces — ivory + gold vs dark green + emerald.</span></span><span class="set-check"></span></button>
         </div>
         <div class="set-card">
           <div class="set-subhead">Movement sound — one sound in every theme</div>
@@ -7722,7 +7718,7 @@ var BOARD_THEMES = {
   green: { light:"#eeeed2", dark:"#769656" },
   bamboo:{ light:"#f0e4c3", dark:"#dcc79c" }
 };
-var PIECE_DIRS = { classic:"pieces", modern:"pieces-modern", simple:"pieces-simple", jungle:"pieces-jungle", space:"pieces-space" };
+var PIECE_DIRS = { classic:"pieces", modern:"pieces-modern", simple:"pieces-simple", jungle:"pieces-jungle", space:"pieces-space", twelve:"pieces-twelve" };
 /* ================= v28.33: Theme Packs ("texture packs") =================
    A pack is ONE plain object — colours + background + pieces + board —
    and adding a new theme means appending one object and nothing else:
@@ -7812,7 +7808,7 @@ var PIECE_DIRS = { classic:"pieces", modern:"pieces-modern", simple:"pieces-simp
    change; body keeps only the fallback colour. */
 var THEME_PACKS = [];
 var PIECE_SVG_MAPS = {};   // inline pack piece sets: setId -> { code: data-URI }
-var PIECE_SET_NAMES = { classic:"Normal", modern:"Merida", simple:"Classic outline", jungle:"Jungle creatures", space:"Space cuties" };
+var PIECE_SET_NAMES = { classic:"Normal", modern:"Merida", simple:"Classic outline", jungle:"Jungle creatures", space:"Space cuties", twelve:"Twelve" };
 var PACK_COLOR_DEFAULTS = { orange:"#ffb03a", gold:"#e0b95e", "gold-soft":"#38300f", red:"#ff8d7a", "red-soft":"#40231c", "accent-deep":"#5E8A33", "hl-last":"rgba(246,246,105,.42)", "hl-sel":"rgba(106,170,64,.5)", "hl-hint":"rgba(246,246,105,.55)", "nav-bg":"#161513", "nav-bg-deep":"#0F0E0D", "on-accent":"#FFFFFF", "tile-light":"#F5F2EE", "tile-dark":"#262421" };
 var PACK_ID_RE = /^[a-z][a-z0-9-]*$/;
 var PACK_COLOR_RE = /^(#[0-9a-fA-F]{3}|#[0-9a-fA-F]{6}|#[0-9a-fA-F]{8}|rgba?\([^)]*\)|hsla?\([^)]*\))$/;
@@ -8427,6 +8423,8 @@ function lichessClearToken(){ try { localStorage.removeItem(LICHESS_TOKEN_KEY); 
 function lichessSaveTokenExpiry(ms){ try { localStorage.setItem(LICHESS_TOKEN_EXPIRY_KEY, String(ms)); } catch(e){} }
 function lichessTokenExpiry(){ try { var v = parseInt(localStorage.getItem(LICHESS_TOKEN_EXPIRY_KEY) || "", 10); return isFinite(v) ? v : 0; } catch(e){ return 0; } }
 function lichessTokenExpired(){ var e = lichessTokenExpiry(); return e > 0 && Date.now() >= e; }
+function lichessOn(){ return settings.lichessOn !== false; }   // v28.59: the one Lichess gate — every Lichess entry point checks this
+function lichessGateNote(){ try { showToast("Lichess is off in Settings"); } catch(e){} }
 function lichessApi(path, opts){
   var token = lichessToken();
   if (!token) return Promise.reject(new Error("Lichess token missing"));
@@ -8456,6 +8454,44 @@ function lichessVerifyToken(token){
     lichessAccount = { id: data.id, username: data.username, perfs: data.perfs || {} };
     try { localStorage.setItem(LICHESS_ACCOUNT_KEY, JSON.stringify(lichessAccount)); } catch(e){}
     return lichessAccount;
+  });
+}
+/* v28.59: Lichess ratings refresh — the old code only fetched /api/account
+   at connect time, so the Settings card kept the stale pre-game number
+   forever. Now Home open and the post-game refetch share this helper:
+   a timestamped cache (fetchedAt) throttled to one fetch per minute, and
+   a stale flag — a cached number is NEVER shown as if fresh when the
+   fetch failed; the card says when it was last updated. */
+var lichessRatingsStale = false;
+var lichessRatingsLastAttempt = 0;
+function lichessRatingsFreshness(){
+  if (!lichessAccount) return "";
+  var at = lichessAccount.fetchedAt || 0;
+  if (!at) return "";
+  var t = "";
+  try { t = new Date(at).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" }); } catch(e){}
+  if (!t) return "";
+  return lichessRatingsStale ? (" · last updated " + t + " — couldn't refresh") : (" · updated " + t);
+}
+function lichessRefreshAccount(opts){
+  opts = opts || {};
+  var token = lichessToken();
+  if (!lichessOn() || !token || !lichessAccount) return Promise.resolve(null);
+  var now = Date.now();
+  if (!opts.force && (now - lichessRatingsLastAttempt) < 60000) return Promise.resolve(lichessAccount);
+  lichessRatingsLastAttempt = now;
+  return lichessVerifyToken(token).then(function(acc){
+    acc.fetchedAt = Date.now();
+    lichessAccount = acc;
+    try { localStorage.setItem(LICHESS_ACCOUNT_KEY, JSON.stringify(lichessAccount)); } catch(e){}
+    lichessRatingsStale = false;
+    try { renderLichessCard(); } catch(e){}
+    try { renderLichessPanel(); } catch(e){}
+    return acc;
+  }).catch(function(){
+    lichessRatingsStale = true;
+    try { renderLichessCard(); } catch(e){}
+    return null;
   });
 }
 // --- v28.42 OAuth: in-app "Connect with Lichess" (PKCE, S256) — the primary sign-in; paste-a-token stays as fallback ---
@@ -8622,6 +8658,15 @@ function renderLichessPanel(){
   panel.hidden = !online;
   var st = $("lichessPanelStatus"); if (st) st.textContent = lichessStatusText;
   if (!online) return;
+  if (!lichessOn()){
+    lichessStatusText = "Lichess is off in Settings";
+    if (st) st.textContent = lichessStatusText;
+    var need2 = $("lichessNeedToken"); if (need2) need2.hidden = true;
+    Array.prototype.forEach.call(document.querySelectorAll("[data-lichess-tc],[data-lichess-rated]"), function(b){ b.disabled = true; });
+    var cu2 = $("lichessChallengeUser"); if (cu2) cu2.disabled = true;
+    var cb2 = $("lichessChallengeBtn"); if (cb2) cb2.disabled = true;
+    return;
+  }
   var hasToken = !!lichessToken();
   var seeking = !!(lichessSeek || lichessChallenge);
   var need = $("lichessNeedToken"); if (need) need.hidden = hasToken;
@@ -8665,11 +8710,30 @@ function lichessRatingsText(){
   if (classical != null) bits.push("Classical " + classical);
   return bits.join(" · ");
 }
+function renderLichessToggle(){
+  var t = $("lichessOnToggle");
+  if (!t) return;
+  t.setAttribute("aria-pressed", lichessOn() ? "true" : "false");
+  t.onclick = function(){
+    settings.lichessOn = !lichessOn();
+    try { saveSettings(); } catch(e){}
+    if (settings.lichessOn){ try { lichessBoot(); } catch(e){} try { lichessRefreshAccount({ force:true }); } catch(e){} }
+    else {
+      try { lichessMaybeCloseEventStream(); } catch(e){}
+      try { if (lichessSeek && lichessSeek.abort) lichessSeek.abort.abort(); } catch(e){}
+      try { if (lichessChallenge && lichessChallenge.abort) lichessChallenge.abort.abort(); } catch(e){}
+    }
+    try { renderLichessCard(); } catch(e){}
+    try { renderLichessPanel(); } catch(e){}
+  };
+}
 function renderLichessCard(){
   var card = $("lichessCard"); if (!card) return;
+  try { renderLichessToggle(); } catch(e){}
   var fc = $("foldLichessCur");   // v28.43: the Settings fold summary — short, like every other fold
   if (fc){
-    if (lichessAccount){
+    if (!lichessOn()) fc.textContent = "Off";
+    else if (lichessAccount){
       var _p = lichessAccount.perfs || {};
       var _rb = [];
       if (_p.rapid && typeof _p.rapid.rating === "number") _rb.push("Rapid " + _p.rapid.rating);
@@ -8677,10 +8741,16 @@ function renderLichessCard(){
       fc.textContent = "Connected as " + lichessAccount.username + (_rb.length ? " · " + _rb.join(" · ") : "");
     } else fc.textContent = "Not connected";
   }
+  if (!lichessOn()){
+    card.innerHTML = '<div class="set-card" style="margin-bottom:12px;padding:12px 14px">'
+      + '<div class="lz-connected">Lichess is off in Settings</div>'
+      + '<div class="set-hint" style="padding-top:6px">Turn Lichess on above to connect, play online and see your ratings.</div></div>';
+    return;
+  }
   if (lichessAccount){
     var ratings = lichessRatingsText();
     card.innerHTML = '<div class="set-card" style="margin-bottom:12px;padding:12px 14px">'
-      + '<div class="lz-connected">Connected as <b>' + escHtml(lichessAccount.username) + '</b>' + (ratings ? ' · ' + escHtml(ratings) : '') + '</div>'
+      + '<div class="lz-connected">Connected as <b>' + escHtml(lichessAccount.username) + '</b>' + (ratings ? ' · ' + escHtml(ratings) : '') + escHtml(lichessRatingsFreshness()) + '</div>'
       + '<button class="lz-btn-ghost" id="lichessDisconnectBtn" type="button">Disconnect</button>'
       + '<div class="lz-status" id="lichessCardStatus"></div></div>';
     var d = $("lichessDisconnectBtn");
@@ -8756,6 +8826,7 @@ function lichessOnEventLine(obj){
   // An incoming "challenge" (someone challenging me) is ignored in v28.42 — only my own games are tracked.
 }
 function lichessStartSeek(){
+  if (!lichessOn()){ lichessSetStatus("Lichess is off in Settings"); renderLichessPanel(); return; }
   if (!lichessToken()){ lichessSetStatus("Connect your Lichess account in Settings first."); renderLichessPanel(); return; }
   if (lichessSeek || lichessChallenge) return;
   if (lichessGame && !lichessGame.over) return;   // already in a game
@@ -8788,6 +8859,7 @@ function lichessStartSeek(){
 }
 function lichessStartChallenge(username){
   username = (username || "").trim();
+  if (!lichessOn()){ lichessSetStatus("Lichess is off in Settings"); renderLichessPanel(); return; }
   if (!username){ lichessSetStatus("Type a Lichess username to challenge."); renderLichessPanel(); return; }
   if (lichessAccount && username.toLowerCase() === String(lichessAccount.username).toLowerCase()){ lichessSetStatus("You can't challenge yourself."); renderLichessPanel(); return; }
   if (!lichessToken()){ lichessSetStatus("Connect your Lichess account in Settings first."); renderLichessPanel(); return; }
@@ -9010,6 +9082,7 @@ function lichessRefreshAccountAfterGame(status){
   }
   var before = (lichessAccount.perfs && lichessAccount.perfs[key] && typeof lichessAccount.perfs[key].rating === "number") ? lichessAccount.perfs[key].rating : null;
   return lichessVerifyToken(token).then(function(acc){
+    try { acc.fetchedAt = Date.now(); lichessAccount = acc; localStorage.setItem(LICHESS_ACCOUNT_KEY, JSON.stringify(lichessAccount)); lichessRatingsStale = false; lichessRatingsLastAttempt = Date.now(); } catch(e){}
     try { renderLichessCard(); } catch(e){}
     // The user may have started a new game (or left) while the refetch
     // was in flight — never write a stale game's numbers onto a new screen.
@@ -9025,7 +9098,7 @@ function lichessRefreshAccountAfterGame(status){
     var label = key.charAt(0).toUpperCase() + key.slice(1);
     r.textContent = label + " " + before + " → " + after + " (" + (d >= 0 ? "+" : "") + d + ")";
     return { key: key, before: before, after: after, delta: d };
-  }).catch(function(){ return null; });   // keep the old number — no crash, no blocking
+  }).catch(function(){ lichessRatingsStale = true; lichessRatingsLastAttempt = Date.now(); return null; });   // keep the old number — no crash, no blocking
 }
 function lichessEndGame(status, winner){
   if (!lichessGame || lichessGame.over) return;
@@ -9237,6 +9310,7 @@ function lichessSyncDrawUI(){
 }
 function lichessBoot(){
   if (lichessBootDone) return;
+  if (!lichessOn()) return;   // v28.59: gate — no token check, no resume, no event stream while Lichess is off
   lichessBootDone = true;
   var token = lichessToken();
   if (!token) return;
@@ -9312,7 +9386,7 @@ function ownerUnlockTry(){
   if (btn) btn.addEventListener("click", function(){ ownerUnlockTry(); });
 })();
 /* ================= end v28.42 ================= */
-var settings = { board:"green", sound:true, volume:"normal", moveVolume:70, musicOn:true, trackVolume:50, musicInGame:false, leavesOn:true, trackDelay:0, lichessTc:"10+0", lichessRated:true, slimV2837:true, pieces:"modern", character:"alien", moveSound:"chesscom", soundStyle:"chesscom", moveSoundAll:null, soundStyleWins:true, themeSounds:{}, boardFx:{}, playMode:"coach", sfLevel:"hard", botSide:"w", botElo:1000, timeControl:"10+0", userRating:1200, ratings:{rapid:null,blitz:null,bullet:null}, ratingStats:{rapid:{games:0,last:null},blitz:{games:0,last:null},bullet:{games:0,last:null}}, ratingHistory:{rapid:[],blitz:[],bullet:[]}, sfOn:true, autoHint:true, showEngine:false, showMarks:true, showArrows:true, pieceSpeed:"normal", moveFx:"theme", boardStyle:"theme", boardTexture:"keep", explainer:"classic", coachDelayMs:1000, piecesV2:true, piecesV3:true, piecesV4:true, piecesV289:true, soundV5:true, grassV6:true, soundV7:true, soundV8:true, miamiV28:true, forestV28:true, ogV283:true, themeDefaultV2815:true, coachDefaultV2816:true, alienDefaultV2820:true, engineDefaultV2820:true, coachDelayV2823:true, coachSizeDefaultV2827:true, ultraThemeV2829:true, slimV2832:true, helmet:false, coachSize:115, coachShiftX:0, coachShiftY:40, coachFreeSize:true, focusMode:false, notifications:{puzzle:true,challenge:true,turn:true,streak:true} };
+var settings = { board:"green", sound:true, volume:"normal", moveVolume:70, musicOn:true, trackVolume:50, musicInGame:false, leavesOn:true, trackDelay:0, lichessTc:"10+0", lichessRated:true, lichessOn:true, slimV2837:true, pieces:"modern", character:"alien", moveSound:"chesscom", soundStyle:"chesscom", moveSoundAll:null, soundStyleWins:true, themeSounds:{}, boardFx:{}, playMode:"coach", sfLevel:"hard", botSide:"w", botElo:1000, timeControl:"10+0", userRating:1200, ratings:{rapid:null,blitz:null,bullet:null}, ratingStats:{rapid:{games:0,last:null},blitz:{games:0,last:null},bullet:{games:0,last:null}}, ratingHistory:{rapid:[],blitz:[],bullet:[]}, sfOn:true, autoHint:true, showEngine:false, showMarks:true, showArrows:true, pieceSpeed:"normal", moveFx:"theme", boardStyle:"theme", boardTexture:"keep", explainer:"classic", coachDelayMs:1000, piecesV2:true, piecesV3:true, piecesV4:true, piecesV289:true, soundV5:true, grassV6:true, soundV7:true, soundV8:true, miamiV28:true, forestV28:true, ogV283:true, themeDefaultV2815:true, coachDefaultV2816:true, alienDefaultV2820:true, engineDefaultV2820:true, coachDelayV2823:true, coachSizeDefaultV2827:true, ultraThemeV2829:true, slimV2832:true, helmet:false, coachSize:115, coachShiftX:0, coachShiftY:40, coachFreeSize:true, focusMode:false, notifications:{puzzle:true,challenge:true,turn:true,streak:true} };
 try {
   var savedSettings = JSON.parse(localStorage.getItem("chessrank-settings") || "null");
   if (savedSettings){
@@ -9501,6 +9575,7 @@ try {
     // v28.42: online time control + rated choice (Lichess settings only — the token is local-only, never here)
     if (LICHESS_TCS.indexOf(savedSettings.lichessTc) >= 0) settings.lichessTc = savedSettings.lichessTc;
     if (typeof savedSettings.lichessRated === "boolean") settings.lichessRated = savedSettings.lichessRated;
+    if (typeof savedSettings.lichessOn === "boolean") settings.lichessOn = savedSettings.lichessOn;   // v28.59: the Lichess gate — default ON
     if (["easy","medium","hard"].indexOf(savedSettings.sfLevel) >= 0) settings.sfLevel = savedSettings.sfLevel;
     if (savedSettings.botSide === "b" || savedSettings.botSide === "r") settings.botSide = savedSettings.botSide;
     if (typeof savedSettings.botElo === "number" && isFinite(savedSettings.botElo)) settings.botElo = Math.max(800, Math.min(3000, Math.round(savedSettings.botElo)));
@@ -10440,6 +10515,7 @@ function setHomeTab(t){
    honestly "—" until bullet time controls exist, and a category with no
    rated game yet is "—" — never a made-up number. The Challenges list is
    the user's real saved games, newest first — tap one to replay it. */
+var v28GamesExpanded = false;   // v28.59: the one Games box — collapsed shows 5, View all expands in place
 function renderV28Home(){
   var r = $("v28Rapid");
   if (r) r.textContent = ratingText("rapid");
@@ -10451,7 +10527,10 @@ function renderV28Home(){
   if (!list) return;
   var games = (typeof savedStore !== "undefined" && savedStore.games) ? savedStore.games.slice() : []; /* v28.30-3: no cap — savedStore.games is already newest-first (unshift on save), so every saved game renders; the list itself scrolls inside the card. */
   var moreBtn = $("v28ChalMore");
-  if (moreBtn) moreBtn.hidden = !games.length;   // v28.48: no past players, no View more
+  if (moreBtn){ moreBtn.hidden = games.length <= 5; moreBtn.textContent = v28GamesExpanded ? "Show less ›" : "View all ›"; }   // v28.59: View all expands in place — no second list
+  var oppBtn = $("v28OppMore");
+  if (oppBtn) oppBtn.hidden = !games.length;   // v28.59: the Opponents detail keeps its own entry point
+  if (list) list.classList.toggle("v28-chal-expanded", v28GamesExpanded);
   if (!games.length){
     list.innerHTML = '<div class="v28-chal-empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l5-5 4 4 6-7"/><path d="M3 21h18"/></svg><p>No challenges yet — finish a game and save it, and it will show up here.</p><button type="button" class="v28-chal-play" id="v28ChalPlay">Play a game</button></div>';
     var cpb = list.querySelector("#v28ChalPlay");
@@ -10459,7 +10538,8 @@ function renderV28Home(){
     return;
   }
   list.innerHTML = "";
-  games.forEach(function(rec){
+  var shownGames = v28GamesExpanded ? games : games.slice(0, 5);   // v28.59: collapsed shows the first 5; View all shows the rest in the same box
+  shownGames.forEach(function(rec){
     var b = document.createElement("button");
     b.type = "button"; b.className = "v28-chal-row";
     var nm = document.createElement("span"); nm.className = "nm";
@@ -10470,7 +10550,9 @@ function renderV28Home(){
     var wrap = document.createElement("span");
     wrap.appendChild(nm); wrap.appendChild(sub);
     var ch = document.createElement("span"); ch.className = "chev"; ch.textContent = "›";
-    b.appendChild(wrap); b.appendChild(ch);
+    b.appendChild(wrap);
+    if (!rec.lichess){ var tg = document.createElement("span"); tg.className = "v28-coach-tag"; tg.textContent = "Coach"; b.appendChild(tg); }   // v28.59: coach games carry a Coach label
+    b.appendChild(ch);
     b.addEventListener("click", function(){ openGameReviewFromSaved(rec); });
     list.appendChild(b);
   });
@@ -10535,30 +10617,6 @@ function renderOppNotes(){
     return '<div class="stats-note-item"><div class="nm">' + escHtml(it.nm) + '</div><div class="nt">' + escHtml(it.nt) + '</div><div class="wh">' + escHtml(it.wh) + '</div></div>';
   }).join("");
 }
-function renderOppGames(){
-  var list = $("oppGamesList");
-  if (!list) return;
-  var games = (typeof savedStore !== "undefined" && savedStore.games) ? savedStore.games.slice() : [];
-  if (!games.length){
-    list.innerHTML = '<p class="stats-note" style="margin-top:0">No games saved yet — finish a game and save it, and it will show up here.</p>';
-    return;
-  }
-  list.innerHTML = "";
-  games.forEach(function(rec){
-    var b = document.createElement("button");
-    b.type = "button"; b.className = "v28-chal-row";
-    var nm = document.createElement("span"); nm.className = "nm";
-    nm.textContent = "vs " + (rec.coachName || "Coach");
-    var sub = document.createElement("span"); sub.className = "sub";
-    try { sub.textContent = savedResultText(rec.result, rec.lichess ? rec.coachName : null) + " · " + savedDateText(rec.dateISO); }
-    catch(e){ sub.textContent = savedDateText(rec.dateISO); }
-    var wrap = document.createElement("span"); wrap.appendChild(nm); wrap.appendChild(sub);
-    var ch = document.createElement("span"); ch.className = "chev"; ch.textContent = "›";
-    b.appendChild(wrap); b.appendChild(ch);
-    b.addEventListener("click", function(){ openGameReviewFromSaved(rec); });
-    list.appendChild(b);
-  });
-}
 function renderOppDetail(){
   var s = (typeof stats !== "undefined" && stats) ? stats : { solved: 0, streak: 0, attempts: 0, firstTry: 0 };
   var so = $("oppStatSolved"); if (so) so.textContent = s.solved;
@@ -10566,7 +10624,6 @@ function renderOppDetail(){
   var ac = $("oppStatAcc"); if (ac) ac.textContent = s.attempts === 0 ? "—" : Math.round(100 * s.firstTry / Math.max(1, s.attempts)) + "%";
   try { renderErrors("oppErrBox", false); } catch(e){}
   try { renderOppNotes(); } catch(e){}
-  try { renderOppGames(); } catch(e){}
   try { renderOpponents(); } catch(e){}
 }
 /* v28.48: Challenge again — a bot coach opens the Play setup with that
@@ -10577,6 +10634,7 @@ function challengeOpponent(o){
   function note(msg){ if (st) st.textContent = msg; }
   if (!o) return;
   if (o.lichess){
+    if (!lichessOn()){ note("Lichess is off in Settings"); return; }   // v28.59: gate
     var uname = o.username;
     if (!uname){ note("That opponent has no Lichess username saved — challenge them from the Lichess app instead."); return; }
     if (!lichessToken()){ note("Connect Lichess first — taking you to the Lichess settings."); try { openLichessSettings(); } catch(e){ showView("settings"); } return; }
@@ -10625,7 +10683,9 @@ if (hdc) hdc.addEventListener("click", function(){ try { openDaily(); } catch(e)
 var vra = $("v28RatingsAll");
 if (vra) vra.addEventListener("click", function(){ showView("stats"); });
 var vcm = $("v28ChalMore");
-if (vcm) vcm.addEventListener("click", function(){ try { renderOppDetail(); } catch(e){} showView("opp"); });
+if (vcm) vcm.addEventListener("click", function(){ v28GamesExpanded = !v28GamesExpanded; try { renderV28Home(); } catch(e){} });   // v28.59: View all expands the full list inside the same box
+var vop = $("v28OppMore");
+if (vop) vop.addEventListener("click", function(){ try { renderOppDetail(); } catch(e){} showView("opp"); });
 var obb = $("oppBackBtn");
 if (obb) obb.addEventListener("click", function(){ showView("home"); });
 try { renderV28Home(); } catch(e){}
@@ -13093,7 +13153,7 @@ function showView(name){
      handlers below mark their tab explicitly; this mapping is only
      the fallback for direct showView calls. */
   markNavTab(name === "home" ? "tabHome" : name === "play" || name === "pack" || name === "open" ? "tabPuzzles" : name === "bot" ? "tabPlay" : name === "save" ? "tabSave" : null);
-  if (name === "home" && typeof renderV28Home === "function") renderV28Home();
+  if (name === "home" && typeof renderV28Home === "function"){ renderV28Home(); try { lichessRefreshAccount(); } catch(e){} }
   if (name === "save" && typeof renderSavedList === "function") renderSavedList();
   if (name === "stats" && typeof renderErrors === "function"){ renderErrors(); renderStatsNotes(); renderStatsRatings(); }
   if (name === "bot" && typeof ensureBotGame === "function") ensureBotGame();
@@ -14818,12 +14878,24 @@ function stateToFEN(st){
    limit strength with its Skill Level option and the Play screen
    says "about Elo" honestly. If both fail, sfFail() runs as before
    and the coach's own check covers everything. */
+/* v28.59 — OFFLINE-FIRST: the engine is vendored in assets/stockfish/
+   (SF17 js 20,672 B + wasm 7,280,741 B, SF10 js 1,579,948 B) and the
+   loader tries the bundled copy FIRST, CDN only as fallback. The wasm
+   address travels in the worker URL hash as an ABSOLUTE url (the 17.1
+   build reads location.hash for it). In the single-file preview the
+   bundled files are NOT next to the file, so it falls through to the
+   CDN there — the pushed app (index.html + assets/ side by side)
+   never needs the network for Stockfish after first install. */
+var SF17_JS_LOCAL = "assets/stockfish/stockfish-17.1-lite-single-03e3232.js";
+var SF17_WASM_LOCAL = "assets/stockfish/stockfish-17.1-lite-single-03e3232.wasm";
+var SF10_JS_LOCAL = "assets/stockfish/stockfish-10.js";
 var SF17_JS = "https://unpkg.com/stockfish@17.1.0/src/stockfish-17.1-lite-single-03e3232.js";
 var SF17_WASM = "https://unpkg.com/stockfish@17.1.0/src/stockfish-17.1-lite-single-03e3232.wasm";
 var SF_URL = "https://cdn.jsdelivr.net/npm/stockfish.js@10.0.2/stockfish.js";
+function sfAbsUrl(rel){ try { return new URL(rel, document.baseURI).href; } catch(e){ return rel; } }
 var sfState = "idle", sfWorker = null, sfQueue = [], sfCur = null, sfCache = {}, sfReadyTimer = null;
 var sfEngineId = null;   // "sf17" when the UCI_Elo engine is ready, "sf10" when the fallback build had to be used
-var sfLoadStep = 0;      // which engine address is being tried (0 = Stockfish 17.1, 1 = Stockfish 10)
+var sfLoadStep = 0;      // v28.59: 0 = bundled SF17, 1 = CDN SF17, 2 = bundled SF10, 3 = CDN SF10
 function renderSfToggle(){
   var t = $("setSfToggle");
   if (t) t.setAttribute("aria-pressed", settings.sfOn ? "true" : "false");
@@ -14834,7 +14906,7 @@ function renderSfStatus(){
   renderSfToggle();
   if (!settings.sfOn){ el.innerHTML = "<b>Stockfish is OFF — your switch above.</b> No Stockfish hints, arrows or Stockfish bot anywhere on the site. The coach's own check still marks your moves (!, ?!, ?, ??), and in Play mode the Stockfish bot plays coach moves instead. Tap the switch to turn Stockfish back on."; return; }
   if (sfState === "ready") el.innerHTML = "<b>Stockfish is ON.</b> The free chess engine runs inside this page — no key, no cost. It checks every move and gives the marks: <b>!!</b> brilliant, <b>!</b> great, <b>?!</b> inaccuracy, <b>?</b> mistake, <b>??</b> blunder. The coach's GOAL / SETUP / TRAP review still explains each move in simple words.";
-  else if (sfState === "failed") el.innerHTML = "<b>Stockfish could not load.</b> The game still works fine — the coach's own review marks your moves instead (!, ?!, ?, ??). If you are offline, connect to the internet once and reload this page so the free engine can load.";
+  else if (sfState === "failed") el.innerHTML = "<b>Stockfish could not load.</b> The game still works fine — the coach's own review marks your moves instead (!, ?!, ?, ??). The engine is bundled with the app, so reload the page to try again.";
   else el.innerHTML = "<b>Stockfish is loading…</b> The free chess engine is starting inside this page. Until it is ready, the coach's own review marks your moves.";
   try { renderBotEloLine(); } catch(e){}
 }
@@ -14857,7 +14929,9 @@ function sfInit(){
 function sfLoadEngine(){
   if (sfReadyTimer){ clearTimeout(sfReadyTimer); sfReadyTimer = null; }
   var step = sfLoadStep;
-  var jsUrl = step === 0 ? SF17_JS : SF_URL;
+  var is17 = step < 2;
+  var jsUrl = step === 0 ? SF17_JS_LOCAL : step === 1 ? SF17_JS : step === 2 ? SF10_JS_LOCAL : SF_URL;
+  var wasmUrl = step === 0 ? sfAbsUrl(SF17_WASM_LOCAL) : step === 1 ? SF17_WASM : null;
   sfReadyTimer = setTimeout(function(){ if (sfState === "loading") sfLoadFailed(); }, 25000);
   try {
     fetch(jsUrl).then(function(r){
@@ -14867,7 +14941,7 @@ function sfLoadEngine(){
       if (sfState !== "loading" || sfLoadStep !== step) return;
       var blob = new Blob([txt], { type:"application/javascript" });
       var wurl = URL.createObjectURL(blob);
-      if (step === 0) wurl += "#" + encodeURIComponent(SF17_WASM);   // the 17.1 worker reads its .wasm address from the URL hash
+      if (is17 && wasmUrl) wurl += "#" + encodeURIComponent(wasmUrl);   // the 17.1 worker reads its .wasm address from the URL hash
       var w = new Worker(wurl);
       sfWorker = w;
       w.onmessage = sfOnMessage;
@@ -14884,7 +14958,7 @@ function sfLoadFailed(){
   if (sfReadyTimer){ clearTimeout(sfReadyTimer); sfReadyTimer = null; }
   try { if (sfWorker){ sfWorker.terminate(); sfWorker = null; } } catch(e){}
   sfLoadStep++;
-  if (sfLoadStep > 1){ sfFail(); return; }
+  if (sfLoadStep > 3){ sfFail(); return; }
   sfLoadEngine();
 }
 function sfOnMessage(e){
@@ -14892,7 +14966,7 @@ function sfOnMessage(e){
   if (line === "readyok"){
     if (sfState === "loading"){
       sfState = "ready";
-      sfEngineId = sfLoadStep === 0 ? "sf17" : "sf10";
+      sfEngineId = sfLoadStep < 2 ? "sf17" : "sf10";
       if (sfReadyTimer){ clearTimeout(sfReadyTimer); sfReadyTimer = null; }
       renderSfStatus();
       sfPump();
@@ -15502,7 +15576,7 @@ function fbOnAuth(u){
   try { notifMaybeRegister(); } catch(e){}
   if (u) fbDownloadProfile();
 }
-var CLOUD_SETTING_KEYS = ["board","sound","volume","moveVolume","pieces","character","moveSound","soundStyle","playMode","sfLevel","botSide","botElo","timeControl","userRating","ratings","ratingStats","ratingHistory","sfOn","autoHint","showEngine","showMarks","showArrows","pieceSpeed","moveFx","boardStyle","boardTexture","explainer","coachDelayMs","coachSize","coachShiftX","coachShiftY","coachFreeSize","focusMode","notifications","settingsUpdatedAt","slimV2832","musicOn","trackVolume","musicInGame","leavesOn","trackDelay","lichessTc","lichessRated","slimV2837"];
+var CLOUD_SETTING_KEYS = ["board","sound","volume","moveVolume","pieces","character","moveSound","soundStyle","playMode","sfLevel","botSide","botElo","lichessOn","timeControl","userRating","ratings","ratingStats","ratingHistory","sfOn","autoHint","showEngine","showMarks","showArrows","pieceSpeed","moveFx","boardStyle","boardTexture","explainer","coachDelayMs","coachSize","coachShiftX","coachShiftY","coachFreeSize","focusMode","notifications","settingsUpdatedAt","slimV2832","musicOn","trackVolume","musicInGame","leavesOn","trackDelay","lichessTc","lichessRated","slimV2837"];
 function cloudSettingsSnapshot(){
   var out = {};
   CLOUD_SETTING_KEYS.forEach(function(k){ if (typeof settings[k] !== "undefined") out[k] = settings[k]; });
@@ -15860,21 +15934,21 @@ window.cloudProfileFromLocal = cloudProfileFromLocal; window.cloudApplyProfile =
 window.fbCleanForCloud = fbCleanForCloud; window.fbPuzzleNotesForCloud = fbPuzzleNotesForCloud; window.fbPuzzleNotesFromCloud = fbPuzzleNotesFromCloud; window.fbPuzzleFromCloud = fbPuzzleFromCloud;
 window.cloudSyncNow = cloudSyncNow; window.cloudScheduleSync = cloudScheduleSync; window.fbDownloadProfile = fbDownloadProfile;
 
-/* ================= v28.57: Firebase push notifications =================
-   Real FCM web push, same lazy compat pattern as Auth/Firestore
-   (10.12.2, classic script tags, guarded — no SDK, no VAPID key,
-   permission denied or APK WebView never crashes the app).
-   Project: chaturanga-e90de (messagingSenderId 819876383529).
-   VAPID KEY IS NOT IN THIS FILE: there is no key in the repo, and
-   none is invented here. The owner pastes it in Settings →
-   Notifications (Firebase Console → Project settings → Cloud
-   Messaging → Web Push certificates → Generate key pair); it is
-   stored in localStorage on that device only. getToken is NEVER
-   called with an empty key. Tokens live at
-   users/{uid}/fcmTokens/{token} in Firestore (signed in only).
-   Sending needs a server — see functions/ (Cloud Functions draft,
-   not deployed): the client only registers and receives.
-   Web push does NOT work inside the APK WebView; the card says so. */
+/* ================= v28.59: silent push registration (NO UI) =================
+   v28.59 removed the Settings → Notifications card entirely (no toggles,
+   no VAPID field, no Enable/Test buttons): notifications are controlled
+   by Suryansh in chat only. What stays is the SILENT background path so
+   a notification sent later can still reach the app:
+   - firebase-messaging-sw.js (site root) shows background messages.
+   - this block registers an FCM token SILENTLY, only when permission
+     was already granted AND a VAPID key is baked in below. It never
+     prompts, never shows UI, never crashes when Firebase, permission
+     or the key is missing.
+   SILENT_VAPID_KEY is baked in below — fresh key pair generated in the
+   Firebase Console on Dec 8, 2026 (no existing key replaced). One
+   constant, never shown in the app. getToken is NEVER called with an
+   empty key. Push delivery is NOT verified — no delivery has been tested. */
+var SILENT_VAPID_KEY = "BBJYJr1Noxr5UIckv4PMFBBnRyW1XOQINM8C1qshA6rGrblv2GpyXFQ3XnSTpA-jXTGrG1Sqsr9btyJqXjzdMNo";   // v28.59: fresh VAPID public key, Firebase Console Dec 8, 2026 — silent registration only, never shown in UI
 var notifState = { ready:false, messaging:null, token:null, _init:null, _fgWired:false, lastShown:null };
 window.notifState = notifState;
 function notifUsername(){
@@ -15890,10 +15964,8 @@ function notifIsApk(ua){
 function notifPermission(){
   try { if (typeof Notification === "undefined") return "unsupported"; return Notification.permission || "default"; } catch(e){ return "unsupported"; }
 }
-function notifVapidKey(){
-  try { return (localStorage.getItem("chaturanga-fcm-vapid") || "").trim(); } catch(e){ return ""; }
-}
-function notifTypeEnabled(type){ return !!(settings.notifications && settings.notifications[type] !== false); }
+function notifVapidKey(){ return SILENT_VAPID_KEY; }
+function notifTypeEnabled(type){ return !!(settings.notifications && settings.notifications[type] !== false); }   // no UI: every type is on unless the (chat-side) sender says otherwise
 function notifCopy(type, data){
   data = data || {};
   var name = notifUsername();
@@ -15908,22 +15980,6 @@ function notifRoute(type){
     else if (type === "challenge" || type === "turn") showView("bot");
     else showView("home");
   } catch(e){}
-}
-function notifMsg(m){ var el = $("notifMsg"); if (el) el.textContent = m || ""; }
-function notifRefreshUI(){
-  var card = $("notifCard"); if (!card) return;
-  var perm = notifPermission();
-  var st = $("notifStatus");
-  var label = perm === "granted" ? (notifState.token ? "On" : "Allowed") : perm === "denied" ? "Blocked" : perm === "unsupported" ? "Not supported" : "Not asked";
-  if (st){ st.textContent = label; st.classList.toggle("on", perm === "granted" && !!notifState.token); st.classList.toggle("off", perm === "denied"); }
-  var apk = $("notifApkNote"); if (apk) apk.hidden = !notifIsApk();
-  var inp = $("notifVapidInput"); if (inp && document.activeElement !== inp) inp.value = notifVapidKey();
-  ["puzzle","challenge","turn","streak"].forEach(function(k){
-    var b = card.querySelector('[data-notif="' + k + '"]');
-    if (b) b.setAttribute("aria-pressed", notifTypeEnabled(k) ? "true" : "false");
-  });
-  var en = $("notifEnableBtn");
-  if (en) en.setAttribute("aria-pressed", perm === "granted" && !!notifState.token ? "true" : "false");
 }
 function notifLoadMessaging(){
   if (notifState.messaging) return Promise.resolve(notifState.messaging);
@@ -15960,14 +16016,12 @@ function notifSaveToken(token){
       return docRef.collection("fcmTokens").doc(token).set(payload).then(function(){ return true; }).catch(function(){ return false; });
     }
   } catch(e){}
-  // Fallback (older SDK / test mock without subcollections): keep the
-  // token on the user doc itself, merged, never overwriting the rest.
   return docRef.set({ fcmTokens:[token] }, { merge:true }).then(function(){ return true; }).catch(function(){ return false; });
 }
 function notifRegister(){
   var vapid = notifVapidKey();
-  if (!vapid){ notifMsg("Push not set up yet — paste your VAPID key below first (Firebase Console → Project settings → Cloud Messaging → Web Push certificates)."); return Promise.resolve(false); }
-  if (notifPermission() !== "granted"){ notifMsg("Notifications are not allowed yet — tap Enable notifications first."); return Promise.resolve(false); }
+  if (!vapid) return Promise.resolve(false);   // v28.59: no baked-in key yet — silent no-op, never prompts
+  if (notifPermission() !== "granted") return Promise.resolve(false);
   return notifLoadMessaging().then(function(messaging){
     if (!messaging || typeof messaging.getToken !== "function") throw new Error("Messaging unavailable");
     return messaging.getToken({ vapidKey: vapid });
@@ -15976,18 +16030,14 @@ function notifRegister(){
     return notifSaveToken(token);
   }).then(function(){
     notifState.ready = true;
-    notifMsg("Notifications are on for this device ✓");
-    notifRefreshUI();
     return true;
-  }).catch(function(err){
-    notifMsg("Couldn't register for push (" + (err && (err.code || err.message) || "unknown") + ") — check the VAPID key and try again.");
-    notifRefreshUI();
+  }).catch(function(){
     return false;
   });
 }
 function notifMaybeRegister(){
   // Sign-in only, never prompts: re-register only when permission is
-  // already granted and a VAPID key is saved on this device.
+  // already granted and a VAPID key is baked in.
   try { if (notifPermission() === "granted" && notifVapidKey() && fbState.user) notifRegister().catch(function(){}); } catch(e){}
 }
 function notifUnregister(){
@@ -16028,66 +16078,131 @@ function notifShowLocalFallback(copy, opts){
   try {
     if (typeof Notification !== "undefined" && Notification.permission === "granted"){ new Notification(copy.title, opts); return true; }
   } catch(e){}
-  notifMsg(copy.title + " — " + copy.body);
   return false;
 }
-function notifTest(){
-  var copy = notifCopy("puzzle");
-  if (!notifTypeEnabled("puzzle")){ notifMsg("Puzzle notifications are off — turn the toggle on first."); return Promise.resolve(false); }
-  var perm = notifPermission();
-  if (perm === "unsupported"){ notifMsg("This browser can't show notifications — try the installed PWA in Chrome."); return Promise.resolve(false); }
-  if (perm === "denied"){ notifMsg("Notifications are blocked for this site — allow them in your browser's site settings, then try again."); return Promise.resolve(false); }
-  var show = function(){ notifShowLocal(copy); notifMsg("Test notification shown — this is a local test on this device, not a real push from Firebase."); return true; };
-  if (perm === "granted") return Promise.resolve(show());
-  return Notification.requestPermission().then(function(p){
-    notifRefreshUI();
-    if (p === "granted") return show();
-    notifMsg("Notifications are off — allow them to see the test."); return false;
-  }).catch(function(){ return false; });
+// A notification tap opened the app via ?notif= / #notif= — route it (no UI involved).
+try {
+  var _nq = new URLSearchParams(window.location.search || "");
+  var _nt = _nq.get("notif") || (window.location.hash || "").replace(/^#notif=/, "");
+  if (_nt && ["puzzle","challenge","turn","streak"].indexOf(_nt) >= 0) setTimeout(function(){ notifRoute(_nt); }, 900);
+} catch(e){}
+window.notifRegister = notifRegister; window.notifCopy = notifCopy; window.notifRoute = notifRoute; window.notifHandleForeground = notifHandleForeground; window.notifShowLocal = notifShowLocal; window.notifIsApk = notifIsApk; window.notifVapidKey = notifVapidKey; window.notifSaveToken = notifSaveToken; window.notifUsername = notifUsername; window.notifMaybeRegister = notifMaybeRegister; window.notifUnregister = notifUnregister;
+
+/* ================= v28.59: in-app updater (web half, Flute pattern) =================
+   Same contract as Flute's FluteBridge (getVersionCode / getVersionName /
+   downloadAndInstallApk, results via window.__<app>ApkUpdateResult):
+   the native side is ChaturangaBridge (APK agent's job). The web side:
+   - version.json at the site root is the source of truth:
+     {versionCode, versionName, apkUrl, notes} (created at push time).
+   - Settings → App updates card: current version + Check for updates.
+   - Home banner: shown ONCE per version (dismissed versionCode in
+     localStorage); silent when offline or when version.json is
+     unreachable — the check must never error visibly.
+   - In the browser/PWA (no bridge) the action is a plain APK download
+     link; in the APK the bridge downloads + installs. */
+var APP_VERSION_NAME = "28.59";
+var APP_VERSION_CODE = 2859;   // 28.59 → 2859; bump with every version
+window.APP_VERSION_NAME = APP_VERSION_NAME;
+window.APP_VERSION_CODE = APP_VERSION_CODE;
+var appUpdateState = { checked: false, latest: null };
+function appUpdateBridge(){ try { return window.ChaturangaBridge || null; } catch(e){ return null; } }
+function appUpdateInstalledCode(){
+  var b = appUpdateBridge();
+  if (b && typeof b.getVersionCode === "function"){ try { var c = b.getVersionCode(); if (typeof c === "number" && c > 0) return c; } catch(e){} }
+  return APP_VERSION_CODE;
 }
-function notifEnable(){
-  if (notifIsApk()){ notifMsg("Push does not work inside the APK WebView — use the installed PWA / browser for notifications. (Native APK notifications need the native app update.)"); notifRefreshUI(); return Promise.resolve(false); }
-  var perm = notifPermission();
-  if (perm === "unsupported"){ notifMsg("This browser can't show notifications — try the installed PWA in Chrome."); return Promise.resolve(false); }
-  if (perm === "denied"){ notifMsg("Notifications are blocked for this site — allow them in your browser's site settings (padlock → Site settings → Notifications), then tap Enable again."); return Promise.resolve(false); }
-  if (!notifVapidKey()){ notifMsg("Push not set up yet — paste your VAPID key below first (Firebase Console → Project settings → Cloud Messaging → Web Push certificates → Generate key pair)."); var inp = $("notifVapidInput"); if (inp) inp.focus(); return Promise.resolve(false); }
-  if (perm === "granted") return notifRegister();
-  return Notification.requestPermission().then(function(p){
-    notifRefreshUI();
-    if (p === "granted") return notifRegister();
-    notifMsg("Notifications are off — allow them to turn push on."); return false;
-  }).catch(function(){ return false; });
-}
-function notifWire(){
-  var b;
-  b = $("notifEnableBtn"); if (b) b.addEventListener("click", function(){ notifEnable(); });
-  b = $("notifTestBtn"); if (b) b.addEventListener("click", function(){ notifTest(); });
-  b = $("notifVapidSaveBtn"); if (b) b.addEventListener("click", function(){
-    var inp = $("notifVapidInput"); var v = inp ? inp.value.trim() : "";
-    try { if (v) localStorage.setItem("chaturanga-fcm-vapid", v); else localStorage.removeItem("chaturanga-fcm-vapid"); } catch(e){}
-    notifMsg(v ? "VAPID key saved on this device — now tap Enable notifications." : "VAPID key cleared.");
-    notifRefreshUI();
-  });
-  var card = $("notifCard");
-  if (card) card.querySelectorAll("[data-notif]").forEach(function(btn){
-    btn.addEventListener("click", function(){
-      var k = btn.getAttribute("data-notif");
-      if (!settings.notifications) settings.notifications = { puzzle:true, challenge:true, turn:true, streak:true };
-      settings.notifications[k] = !settings.notifications[k];
-      try { saveSettings(); } catch(e){}
-      notifRefreshUI();
-    });
-  });
-  notifRefreshUI();
-  // A notification tap opened the app via ?notif= / #notif= — route it.
+function appUpdateDismissed(code){ try { return parseInt(localStorage.getItem("chaturanga-update-dismissed") || "0", 10) === code; } catch(e){ return false; } }
+function appUpdateDismiss(code){ try { localStorage.setItem("chaturanga-update-dismissed", String(code)); } catch(e){} }
+function appUpdateFetchLatest(){
+  var opts = { cache: "no-store" };
   try {
-    var q = new URLSearchParams(window.location.search || "");
-    var t = q.get("notif") || (window.location.hash || "").replace(/^#notif=/, "");
-    if (t && ["puzzle","challenge","turn","streak"].indexOf(t) >= 0) setTimeout(function(){ notifRoute(t); }, 900);
+    var ctrl = new AbortController();
+    opts.signal = ctrl.signal;
+    setTimeout(function(){ try { ctrl.abort(); } catch(e){} }, 6000);
   } catch(e){}
+  return fetch("version.json", opts).then(function(r){
+    if (!r.ok) throw new Error("version.json " + r.status);
+    return r.json();
+  }).then(function(j){
+    if (!j || typeof j.versionCode !== "number" || !j.apkUrl) throw new Error("bad version.json");
+    return j;
+  });
 }
-notifWire();
-window.notifEnable = notifEnable; window.notifTest = notifTest; window.notifRegister = notifRegister; window.notifRefreshUI = notifRefreshUI; window.notifCopy = notifCopy; window.notifRoute = notifRoute; window.notifHandleForeground = notifHandleForeground; window.notifShowLocal = notifShowLocal; window.notifIsApk = notifIsApk; window.notifVapidKey = notifVapidKey; window.notifSaveToken = notifSaveToken; window.notifUsername = notifUsername; window.notifMaybeRegister = notifMaybeRegister; window.notifUnregister = notifUnregister;
+function appUpdateSetStatus(t){ var el = $("appUpdateStatus"); if (el) el.textContent = t || ""; }
+function appUpdateShowAction(latest){
+  var btn = $("appUpdateActionBtn"); if (!btn) return;
+  var lab = $("appUpdateActionLabel"), sub = $("appUpdateActionSub");
+  var b = appUpdateBridge();
+  var downloaded = 0;
+  if (b && typeof b.getDownloadedApkVersionCode === "function"){ try { downloaded = b.getDownloadedApkVersionCode() || 0; } catch(e){} }
+  if (downloaded === latest.versionCode){ if (lab) lab.textContent = "Install update v" + (latest.versionName || latest.versionCode); }
+  else if (b){ if (lab) lab.textContent = "Download & install v" + (latest.versionName || latest.versionCode); }
+  else { if (lab) lab.textContent = "Download APK v" + (latest.versionName || latest.versionCode); }
+  if (sub) sub.textContent = latest.notes || "";
+  btn.hidden = false;
+}
+function appUpdateHideAction(){ var btn = $("appUpdateActionBtn"); if (btn) btn.hidden = true; }
+function appUpdateApply(latest){
+  appUpdateState.latest = latest;
+  var cur = $("appUpdateCurrent"); if (cur) cur.textContent = "v" + APP_VERSION_NAME;
+  if (latest.versionCode <= appUpdateInstalledCode()){
+    appUpdateSetStatus("You're on the latest version (v" + APP_VERSION_NAME + ").");
+    appUpdateHideAction();
+    return false;
+  }
+  appUpdateSetStatus("Update available: v" + (latest.versionName || latest.versionCode) + " — " + (latest.notes || "A newer version is ready."));
+  appUpdateShowAction(latest);
+  return true;
+}
+function appUpdateCheck(loud){
+  return appUpdateFetchLatest().then(function(latest){
+    return appUpdateApply(latest);
+  }).catch(function(){
+    if (loud) appUpdateSetStatus("Couldn't reach the update server — check your connection and try again.");
+    return false;
+  });
+}
+function appUpdateMaybeShowBanner(){
+  if (appUpdateState.checked) return;
+  appUpdateState.checked = true;
+  appUpdateFetchLatest().then(function(latest){
+    if (!latest || latest.versionCode <= appUpdateInstalledCode()) return;
+    if (appUpdateDismissed(latest.versionCode)) return;
+    var ban = $("appUpdateBanner"); if (!ban) return;
+    var tx = $("appUpdateBannerText");
+    if (tx) tx.textContent = "Update available: v" + (latest.versionName || latest.versionCode) + " — tap Update to get it.";
+    ban.hidden = false;
+  }).catch(function(){ /* silent: offline or no version.json yet — never error visibly */ });
+}
+function appUpdateInstall(){
+  var latest = appUpdateState.latest;
+  if (!latest) return;
+  var b = appUpdateBridge();
+  if (b && typeof b.downloadAndInstallApk === "function"){
+    try { b.downloadAndInstallApk(latest.apkUrl, latest.versionCode); appUpdateSetStatus("Downloading update…"); } catch(e){ appUpdateSetStatus("Couldn't start the download — try again."); }
+    return;
+  }
+  try { window.open(latest.apkUrl, "_blank"); } catch(e){}
+}
+window.__chaturangaApkUpdateResult = function(res){
+  try {
+    var st = (res && res.stage) || "";
+    if (st === "downloaded" || st === "ready") appUpdateSetStatus("Update downloaded — tap Install update to finish.");
+    else if (st === "failed") appUpdateSetStatus("Update failed" + (res && res.error ? " (" + res.error + ")" : "") + " — try again.");
+    else if (st === "needs-permission") appUpdateSetStatus("Allow \u201cInstall unknown apps\u201d for Chaturanga, then tap the update again.");
+    else if (st) appUpdateSetStatus("Update: " + st);
+  } catch(e){}
+};
+window.appUpdateCheck = appUpdateCheck; window.appUpdateMaybeShowBanner = appUpdateMaybeShowBanner; window.appUpdateInstall = appUpdateInstall; window.appUpdateApply = appUpdateApply;
+(function(){
+  var c = $("appUpdateCheckBtn"); if (c) c.addEventListener("click", function(){ appUpdateSetStatus("Checking for updates…"); appUpdateCheck(true); });
+  var a = $("appUpdateActionBtn"); if (a) a.addEventListener("click", function(){ appUpdateInstall(); });
+  var g = $("appUpdateBannerGo"); if (g) g.addEventListener("click", function(){ var b = $("appUpdateBanner"); if (b) b.hidden = true; appUpdateInstall(); });
+  var l = $("appUpdateBannerLater"); if (l) l.addEventListener("click", function(){ var b = $("appUpdateBanner"); if (b) b.hidden = true; if (appUpdateState.latest) appUpdateDismiss(appUpdateState.latest.versionCode); });
+  var cur = $("appUpdateCurrent"); if (cur) cur.textContent = "v" + APP_VERSION_NAME;
+  setTimeout(function(){ try { appUpdateMaybeShowBanner(); } catch(e){} }, 2500);
+})();
+
 
 var botFlipped = false;      // Play board orientation: true = seen from Black's side (Black's pieces at the bottom). Set at every game start from the side pick — play Black and the board turns around — and the Flip board button turns it by hand at any time.
 function clearBotDragVisual(){
@@ -16599,8 +16714,11 @@ function ratingFor(cat){
   var r = settings.ratings;
   return (r && typeof r[cat] === "number") ? r[cat] : null;
 }
-/* v28.54: a rating is provisional until 10 rated games in that
-   category — it shows with a "?" suffix, Lichess-style. */
+/* v28.54: a rating was provisional until 10 rated games in that
+   category and showed with a "?" suffix, Lichess-style. v28.59 removes
+   the "?" everywhere — a rating is always the plain number (1222, 1198),
+   "—" only when truly unknown. isProvisional stays for callers that
+   need the underlying fact, but it no longer leaks into any display. */
 function isProvisional(cat){
   var m = (settings.ratingStats && settings.ratingStats[cat]) || null;
   return (typeof ratingFor(cat) === "number") && !(m && typeof m.games === "number" && m.games >= 10);
@@ -16608,7 +16726,7 @@ function isProvisional(cat){
 function ratingText(cat){
   var v = ratingFor(cat);
   if (typeof v !== "number") return "—";
-  return String(v) + (isProvisional(cat) ? "?" : "");
+  return String(v);
 }
 function setRating(cat, v){
   if (["rapid","blitz","bullet"].indexOf(cat) < 0) return;
@@ -16742,7 +16860,7 @@ function showBotResult(title, sub){
     if (!botResultRated){
       botResultRated = true;
       var ch = botRatingChange();
-      if (ch && ch.cat){ var q = isProvisional(ch.cat) ? "?" : ""; r.textContent = (ch.cat.charAt(0).toUpperCase() + ch.cat.slice(1)) + " " + ch.before + q + " \u2192 " + ch.after + q + " (" + (ch.delta >= 0 ? "+" : "") + ch.delta + ")"; }
+      if (ch && ch.cat){ r.textContent = (ch.cat.charAt(0).toUpperCase() + ch.cat.slice(1)) + " " + ch.before + " \u2192 " + ch.after + " (" + (ch.delta >= 0 ? "+" : "") + ch.delta + ")"; }
       else if (ch && ch.unrated) r.textContent = botUnratedReasonText(ch.unrated);   // v28.53: an unrated finish says why instead of leaving a blank line
       else r.textContent = "";   // Lichess games: the perfs refetch writes the before → after below, once it answers
     } else r.textContent = "";
@@ -17112,6 +17230,7 @@ function reviewOpenCategory(key, side){
 }
 function reviewGoTo(ply){
   if (!botSans.length) return;
+  if (reviewBranch){ reviewBranch = null; try { renderBranchUI(); } catch(e){} }   // v28.59: stepping the main line leaves any branch
   rvTopNote = "";
   if (reviewMode === "learn" && learnActive){
     /* v28.54: in the puzzle the board only shows the position before the
@@ -17130,6 +17249,47 @@ function reviewGoTo(ply){
   botGoTo(ply);
   updateReviewPanel();
 }
+/* ================= v28.59: Game Review Branch =================
+   v28.6 removed Branch because the old one CUT history (reviewing
+   truncated the game). This one never cuts anything: from the current
+   review ply it opens a variation line kept entirely in reviewBranch
+   ({fromPly, sans, ucis, state, cap}) — botSans / botSnaps / botMarks /
+   the saved game record / the PGN are never written. "Main line"
+   (or stepping, Play, or leaving Review) drops the branch and restores
+   the exact main-line ply. */
+var reviewBranch = null;
+function reviewBranchStart(){
+  if (!reviewActive || reviewBranch || (reviewMode === "learn" && learnActive)) return false;
+  var ply = (typeof reviewPly === "number" && reviewPly > 0) ? reviewPly : botSans.length;
+  var snap = botSnaps[ply];
+  var st = snap ? snap.state : botState;
+  if (!st) return false;
+  reviewBranch = { fromPly: ply, sans: [], ucis: [], state: cloneState(st),
+    cap: { w: (snap ? snap.capW : botCaptured.w).slice(), b: (snap ? snap.capB : botCaptured.b).slice() } };
+  botState = cloneState(st);
+  botSelected = null; botLegalSel = []; botHintSq = [];
+  try { syncBotViewToState(); } catch(e){}
+  try { renderBotSquares(); renderBotInfo(); } catch(e){}
+  renderBranchUI();
+  try { botSay("Branch from move " + ply + " — play moves to explore a variation. It won't change the recorded game; Main line takes you back."); } catch(e){}
+  return true;
+}
+function reviewBranchExit(){
+  if (!reviewBranch) return false;
+  var ply = reviewBranch.fromPly;
+  reviewBranch = null;
+  renderBranchUI();
+  try { botGoTo(ply); } catch(e){}
+  try { updateReviewPanel(); } catch(e){}
+  return true;
+}
+function renderBranchUI(){
+  var bar = $("rvBranchBar"); if (bar) bar.hidden = !reviewBranch;
+  var lab = $("rvBranchLabel");
+  if (lab) lab.textContent = reviewBranch ? ("Branch from move " + reviewBranch.fromPly + (reviewBranch.sans.length ? " · " + reviewBranch.sans.join(" ") : " · no moves yet")) : "";
+  var b = $("rvBranch"); if (b) b.setAttribute("aria-pressed", reviewBranch ? "true" : "false");
+}
+window.reviewBranchStart = reviewBranchStart; window.reviewBranchExit = reviewBranchExit; window.renderBranchUI = renderBranchUI;
 function enterBotReview(showSummary){
   if (!botSans.length) return false;
   if (lichessLock()) return false;   // v28.42: Fair Play — no live analysis of a Lichess game; Review opens after it ends
@@ -17142,6 +17302,7 @@ function enterBotReview(showSummary){
   try { reviewEnsureMarks(); } catch(e){}
   try { reviewEnsureSfEvals(); } catch(e){}
   reviewActive = true;
+  reviewBranch = null; try { renderBranchUI(); } catch(e){}
   document.body.classList.add("rv-mode");
   rvTopNote = ""; rvDeepLine = { ply: 0, text: "" };
   reviewMode = "quick"; learnActive = false; reviewFilter = null; learnState = "waiting"; learnViewPlayed = false;
@@ -17161,6 +17322,7 @@ function enterBotReview(showSummary){
 }
 function exitBotReview(){
   reviewActive = false; reviewPly = 0; learnActive = false;
+  reviewBranch = null; try { renderBranchUI(); } catch(e){}
   reviewFilter = null; learnState = "waiting"; learnViewPlayed = false; learnTryMark = null;
   try { renderReviewFilterBar(); } catch(e){}
   document.body.classList.remove("rv-mode");
@@ -17247,9 +17409,16 @@ window.reviewPlayFromReview = reviewPlayFromReview;
 window.reviewPlayBackToReview = reviewPlayBackToReview;
 $("rvShow").addEventListener("click", function(){
   if (!reviewActive) return;
+  try { reviewBranchExit(); } catch(e){}   // v28.59: Play starts from the main line, never from a branch
   if (reviewMode === "learn" && learnActive){ learnViewPlayed = true; reviewGoTo(learnPly); return; }
   reviewPlayFromReview();
 });
+$("rvBranch").addEventListener("click", function(){
+  if (!reviewActive) return;
+  if (reviewBranch) reviewBranchExit();
+  else reviewBranchStart();
+});
+$("rvBranchMain").addEventListener("click", function(){ reviewBranchExit(); });
 $("rvBest").addEventListener("click", function(){
   if (!reviewActive || reviewPly < 1) return;
   if (reviewMode === "learn" && learnActive){
@@ -17459,6 +17628,8 @@ window.reviewOpenSkill = reviewOpenSkill;
    showView("save") on any error, which is exactly the reported bug. */
 function openGameReviewFromSaved(rec){
   if (!rec) return false;
+  if (rec.lichess && !lichessOn()){ lichessGateNote(); return false; }   // v28.59: gate — a saved Lichess game does not open while Lichess is off
+
   if (lichessLiveGame()){ try { botSay("Finish your live online game first — Review can wait until it ends."); } catch(e){} return false; }
   try { openSavedGame(rec); } catch(e){}
   if (botSans.length && botResult !== "*"){
@@ -17671,6 +17842,42 @@ function botReply(){
   }
 }
 function attemptBotUserMove(from, to, promoChoice){
+  if (reviewActive && reviewBranch){
+    /* v28.59 Branch: the move is recorded ONLY in reviewBranch — the
+       recorded game (botSans/botSnaps/saved record/PGN) is untouched. */
+    if (!botState) return;
+    var blegal = legalMoves(botState, from), bmatches = [], bi;
+    for (bi = 0; bi < blegal.length; bi++) if (blegal[bi].to === to) bmatches.push(blegal[bi]);
+    if (!bmatches.length){ botSelected = null; botLegalSel = []; syncBotViewToState(); renderBotSquares(); playSound("wrong"); return; }
+    var bmv = bmatches[0];
+    if (bmatches.length > 1){
+      if (!promoChoice){
+        botSelected = from; botLegalSel = blegal; renderBotSquares();
+        showPromoPicker("bot", botBoardEl, from, to, botState.b[from][0], botDispPos(to), function(pc){ attemptBotUserMove(from, to, pc); });
+        return;
+      }
+      for (var bj = 0; bj < bmatches.length; bj++) if (bmatches[bj].promo === promoChoice) bmv = bmatches[bj];
+    }
+    var bbefore = botState;
+    var bafter = applyMove(bbefore, bmv);
+    var btrySan = "";
+    try { btrySan = sanFor(bbefore, bmv); } catch(e){}
+    var bmover = bbefore.b[bmv.from];
+    var bcapCode = bbefore.b[bmv.to];
+    if (!bcapCode && bmover[1] === "P" && bmv.to === bbefore.ep && sqFile(bmv.from) !== sqFile(bmv.to)) bcapCode = opp(bmover[0]) + "P";
+    if (bcapCode) reviewBranch.cap[bmover[0]].push(bcapCode);
+    reviewBranch.state = cloneState(bafter);
+    reviewBranch.sans.push(btrySan);
+    reviewBranch.ucis.push(sqName(bmv.from) + sqName(bmv.to) + (bmv.promo ? bmv.promo.toLowerCase() : ""));
+    botState = bafter;
+    botCaptured = { w: reviewBranch.cap.w.slice(), b: reviewBranch.cap.b.slice() };
+    botLastMove = { from: bmv.from, to: bmv.to };
+    botSelected = null; botLegalSel = [];
+    syncBotViewToState(); renderBotSquares(); renderBotInfo();
+    playSound(bcapCode ? "capture" : "move");
+    renderBranchUI();
+    return;
+  }
   if (reviewActive && !(reviewMode === "learn" && learnActive)) return;   /* v28.56: Review is read-only — only Play starts a game */
   if (lichessGame && lichessGame.over) return;   // v28.42: a finished online game is a record — it can't be played on
   /* v28.54: Learn puzzle — play the try on the board from the position
@@ -18071,6 +18278,7 @@ function renderPlayModeUI(){
 Array.prototype.forEach.call(document.querySelectorAll("[data-play-mode]"), function(b){
   b.addEventListener("click", function(){
     if (settings.playMode === b.getAttribute("data-play-mode")) return;
+    if (b.getAttribute("data-play-mode") === "online" && !lichessOn()){ lichessGateNote(); renderPlayModeUI(); return; }   // v28.59: Online never opens while Lichess is off
     settings.playMode = b.getAttribute("data-play-mode") || "coach";
     if (settings.playMode === "analysis") matchSfHints = true;   // Analysis is the engine panel — choosing it turns this match's hints on
     saveSettings();
@@ -19095,24 +19303,70 @@ function botFlash(text){
   botSetTurn(text);
   setTimeout(function(){ if (!botOver && !botBusy) botSetTurn("Your move."); }, 1800);
 }
+/* v28.59: the one global toast — visible feedback that never depends on
+   the turn line (the old botFlash text was blanked while reviewing, so
+   PGN copies from the Options sheet showed nothing). */
+function showToast(msg){
+  var t = $("appToast"); if (!t) return;
+  t.textContent = msg;
+  t.classList.add("show");
+  if (showToast._t) clearTimeout(showToast._t);
+  showToast._t = setTimeout(function(){ t.classList.remove("show"); }, 2400);
+}
+window.showToast = showToast;
+/* v28.59: offline pill — the app already degrades gracefully (coach
+   check covers Stockfish, Lichess/Firebase calls fail soft), this just
+   says so instead of leaving the user guessing. */
+function syncOfflinePill(){
+  var p = $("offlinePill"); if (!p) return;
+  var off = (typeof navigator !== "undefined" && navigator.onLine === false);
+  p.hidden = !off;
+}
+try { window.addEventListener("online", syncOfflinePill); window.addEventListener("offline", syncOfflinePill); } catch(e){}
+try { syncOfflinePill(); } catch(e){}
+/* v28.59: the PGN header names the REAL opponent of the game. The old
+   builder always wrote rec.coachName — and the in-game Export path built
+   its record from currentCoach(), so a Lichess game copied as "Zorp"
+   (the coach default). Lichess records already store the opponent in
+   coachName; coach games store the coach. Colour is honoured too:
+   a game played as Black writes White <opponent> / Black "You". */
+function oppNameForPGN(rec){
+  var n = rec.lichess ? (rec.coachName || rec.oppUsername || "Opponent") : (rec.coachName || "Coach");
+  return String(n).replace(/"/g, "");
+}
 function buildPGN(rec){
   var d = new Date(rec.dateISO);
   function p2(n){ return (n < 10 ? "0" : "") + n; }
   var ds = isNaN(d.getTime()) ? "????.??.??" : d.getFullYear() + "." + p2(d.getMonth() + 1) + "." + p2(d.getDate());
-  var coach = String(rec.coachName || "Coach").replace(/"/g, "");
+  var opp = oppNameForPGN(rec);
+  var meBlack = rec.myColor === "b";
+  var white = meBlack ? opp : "You";
+  var black = meBlack ? "You" : opp;
   var mt = [];
   for (var i = 0; i < rec.sans.length; i += 2)
     mt.push((i / 2 + 1) + ". " + rec.sans[i] + (rec.sans[i + 1] ? " " + rec.sans[i + 1] : ""));
-  return '[Event "Chaturanga — You vs ' + coach + '"]\n'
+  return '[Event "Chaturanga — You vs ' + opp + '"]\n'
     + '[Site "Chaturanga"]\n'
     + '[Date "' + ds + '"]\n'
-    + '[White "You"]\n'
-    + '[Black "' + coach + '"]\n'
+    + '[White "' + white + '"]\n'
+    + '[Black "' + black + '"]\n'
     + '[Result "' + (rec.result || "*") + '"]\n\n'
     + mt.join(" ") + " " + (rec.result || "*") + "\n";
 }
+/* v28.59: the record the LIVE game exports — the loaded save when there
+   is one (a Lichess save keeps its opponent name and colour), else the
+   live Lichess game, else the current coach. Never currentCoach() for a
+   Lichess game (that was the Zorp bug). */
+function liveGamePgnRec(){
+  var rec = null;
+  if (botLoadedSaveId) savedStore.games.forEach(function(g){ if (g.id === botLoadedSaveId) rec = g; });
+  if (rec) return { dateISO: rec.dateISO, lichess: !!rec.lichess, coachName: rec.coachName, oppUsername: rec.oppUsername, myColor: rec.myColor || "w", sans: botSans.slice(), result: botResult };
+  if (lichessGame) return { dateISO: new Date().toISOString(), lichess: true, coachName: ((lichessGame.opponent && (lichessGame.opponent.name || lichessGame.opponent.username)) || "Opponent"), oppUsername: (lichessGame.opponent && lichessGame.opponent.username) || null, myColor: lichessGame.myColor || "w", sans: botSans.slice(), result: botResult };
+  return { dateISO: new Date().toISOString(), coachName: currentCoach().name, myColor: settings.botSide === "b" ? "b" : "w", sans: botSans.slice(), result: botResult };
+}
 function exportPGN(rec, notify){
   var pgn = buildPGN(rec);
+  try { showToast("PGN copied"); } catch(e){}   // v28.59: EVERY copy path toasts — the turn-line flash was invisible while reviewing
   if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(pgn).catch(function(){});
   else {
     var ta = document.createElement("textarea");
@@ -19143,6 +19397,7 @@ function saveCurrentGame(note){
   if (!rec.lichess){   // v28.48: a Lichess record keeps its opponent name — a later manual Save must not overwrite it with the current coach
     rec.coachId = coach.id;
     rec.coachName = coach.name;
+    rec.myColor = settings.botSide === "b" ? "b" : "w";   // v28.59: PGN colour
   }
   rec.sans = botSans.slice();
   rec.ucis = botUcis.slice();
@@ -19164,6 +19419,7 @@ function saveLichessGame(){
   savedStore.games.unshift(rec);
   botLoadedSaveId = rec.id;
   rec.lichess = true;
+  rec.myColor = g.myColor || "w";   // v28.59: PGN colour
   rec.coachId = null;
   rec.coachName = opp.name || opp.username || "Opponent";
   rec.oppUsername = opp.username || opp.name || null;
@@ -20242,9 +20498,7 @@ $("botSaveBtn").addEventListener("click", function(){
 });
 $("botPgnBtn").addEventListener("click", function(){
   if (!botStarted || !botSans.length){ botFlash("No moves yet — play a move first."); return; }
-  var dISO = new Date().toISOString();
-  if (botLoadedSaveId) savedStore.games.forEach(function(g){ if (g.id === botLoadedSaveId) dISO = g.dateISO; });
-  exportPGN({ dateISO: dISO, coachName: currentCoach().name, sans: botSans.slice(), result: botResult },
+  exportPGN(liveGamePgnRec(),
     function(){ botFlash("PGN copied — the .pgn file is downloading too."); });
 });
 $("btnSavePuzzle").addEventListener("click", function(){
@@ -20293,7 +20547,7 @@ document.addEventListener("pointerdown", function(e){
 });
 
 /* ================= settings wiring ================= */
-function openSettings(){ refreshCoachUI(); showView("settings"); try { notifRefreshUI(); } catch(e){} }
+function openSettings(){ refreshCoachUI(); showView("settings"); }
 $("homeSettingsBtn").addEventListener("click", openSettings);
 $("charCloseBtn").addEventListener("click", closeCharPicker);
 $("charOverlay").addEventListener("click", function(e){ if (e.target === this) closeCharPicker(); });
@@ -21208,6 +21462,8 @@ setHomeTab("puzzles");  // the Puzzles tab is the default tab, and it shows the 
   <button id="focusFwdBtn" type="button" aria-label="One move forward" title="One move forward"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.5 5.5 6.5 6.5-6.5 6.5"/></svg></button>
   <button id="focusExitBtn" type="button" aria-label="Exit focus mode" title="Exit focus mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12"/><path d="M18 6L6 18"/></svg></button>
 </div>
+<div id="appToast" role="status" aria-live="polite"></div>
+<div id="offlinePill" hidden>Offline — puzzles, games and coach work; Lichess and sync need a connection</div>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});} /* v28.30-2b: the bare register() rejected uncaught wherever sw.js is missing (the preview serves index.html alone) — a missing worker is not an error, it just means no offline cache. */</script>
 <script>
 /* v28.5 — wire the new Options rows added by the v28i1 patch. The hidden
