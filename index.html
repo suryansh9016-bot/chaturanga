@@ -14835,9 +14835,9 @@ function runEnginePanel(kind){
 /* ================= Stockfish (free, in-browser) + move marks =================
    Free Stockfish (stockfish.js, the public single-file build) runs in
    a Web Worker inside this page — no server, no key, no payment. The
-   script is fetched once from a public CDN, turned into a Blob worker
-   (a cross-origin Worker URL would be blocked), and after that the
-   engine runs fully on-device. It judges every move the user plays
+   bundled script is fetched once from assets/stockfish/, turned into
+   a Blob worker (a cross-origin Worker URL would be blocked), and after
+   that the engine runs fully on-device. It judges every move the user plays
    (puzzles and Play vs Bot, and the bot's moves too): how much the
    position dropped, what the best move was, and whether the move was
    a sacrifice — turned into the chess.com-style marks !! (brilliant),
@@ -14878,24 +14878,24 @@ function stateToFEN(st){
    limit strength with its Skill Level option and the Play screen
    says "about Elo" honestly. If both fail, sfFail() runs as before
    and the coach's own check covers everything. */
-/* v28.59 — OFFLINE-FIRST: the engine is vendored in assets/stockfish/
-   (SF17 js 20,672 B + wasm 7,280,741 B, SF10 js 1,579,948 B) and the
-   loader tries the bundled copy FIRST, CDN only as fallback. The wasm
-   address travels in the worker URL hash as an ABSOLUTE url (the 17.1
-   build reads location.hash for it). In the single-file preview the
-   bundled files are NOT next to the file, so it falls through to the
-   CDN there — the pushed app (index.html + assets/ side by side)
-   never needs the network for Stockfish after first install. */
+/* v28.59 patch 1 — OFFLINE-FIRST, LOCAL-ONLY: the engine is vendored
+   in assets/stockfish/ (SF17 js 20,672 B + wasm 7,280,741 B, SF10 js
+   1,579,948 B) and the loader tries ONLY the bundled copies — there is
+   no CDN fallback anywhere, so the APK offline gate (which fails the
+   build on any https stockfish URL) passes and the engine works with
+   no network at all. The wasm address travels in the worker URL hash
+   as an ABSOLUTE url (the 17.1 build reads location.hash for it). In
+   the single-file preview the bundled files are NOT next to the file,
+   so Stockfish reports failed there and the coach covers — the pushed
+   app (index.html + assets/ side by side) never needs the network
+   for Stockfish. */
 var SF17_JS_LOCAL = "assets/stockfish/stockfish-17.1-lite-single-03e3232.js";
 var SF17_WASM_LOCAL = "assets/stockfish/stockfish-17.1-lite-single-03e3232.wasm";
 var SF10_JS_LOCAL = "assets/stockfish/stockfish-10.js";
-var SF17_JS = "https://unpkg.com/stockfish@17.1.0/src/stockfish-17.1-lite-single-03e3232.js";
-var SF17_WASM = "https://unpkg.com/stockfish@17.1.0/src/stockfish-17.1-lite-single-03e3232.wasm";
-var SF_URL = "https://cdn.jsdelivr.net/npm/stockfish.js@10.0.2/stockfish.js";
 function sfAbsUrl(rel){ try { return new URL(rel, document.baseURI).href; } catch(e){ return rel; } }
 var sfState = "idle", sfWorker = null, sfQueue = [], sfCur = null, sfCache = {}, sfReadyTimer = null;
 var sfEngineId = null;   // "sf17" when the UCI_Elo engine is ready, "sf10" when the fallback build had to be used
-var sfLoadStep = 0;      // v28.59: 0 = bundled SF17, 1 = CDN SF17, 2 = bundled SF10, 3 = CDN SF10
+var sfLoadStep = 0;      // v28.59 patch 1: 0 = bundled SF17, 1 = bundled SF10 (local-only, no CDN steps)
 function renderSfToggle(){
   var t = $("setSfToggle");
   if (t) t.setAttribute("aria-pressed", settings.sfOn ? "true" : "false");
@@ -14929,9 +14929,9 @@ function sfInit(){
 function sfLoadEngine(){
   if (sfReadyTimer){ clearTimeout(sfReadyTimer); sfReadyTimer = null; }
   var step = sfLoadStep;
-  var is17 = step < 2;
-  var jsUrl = step === 0 ? SF17_JS_LOCAL : step === 1 ? SF17_JS : step === 2 ? SF10_JS_LOCAL : SF_URL;
-  var wasmUrl = step === 0 ? sfAbsUrl(SF17_WASM_LOCAL) : step === 1 ? SF17_WASM : null;
+  var is17 = step === 0;
+  var jsUrl = step === 0 ? SF17_JS_LOCAL : SF10_JS_LOCAL;
+  var wasmUrl = step === 0 ? sfAbsUrl(SF17_WASM_LOCAL) : null;
   sfReadyTimer = setTimeout(function(){ if (sfState === "loading") sfLoadFailed(); }, 25000);
   try {
     fetch(jsUrl).then(function(r){
@@ -14958,7 +14958,7 @@ function sfLoadFailed(){
   if (sfReadyTimer){ clearTimeout(sfReadyTimer); sfReadyTimer = null; }
   try { if (sfWorker){ sfWorker.terminate(); sfWorker = null; } } catch(e){}
   sfLoadStep++;
-  if (sfLoadStep > 3){ sfFail(); return; }
+  if (sfLoadStep > 1){ sfFail(); return; }
   sfLoadEngine();
 }
 function sfOnMessage(e){
@@ -14966,7 +14966,7 @@ function sfOnMessage(e){
   if (line === "readyok"){
     if (sfState === "loading"){
       sfState = "ready";
-      sfEngineId = sfLoadStep < 2 ? "sf17" : "sf10";
+      sfEngineId = sfLoadStep === 0 ? "sf17" : "sf10";
       if (sfReadyTimer){ clearTimeout(sfReadyTimer); sfReadyTimer = null; }
       renderSfStatus();
       sfPump();
