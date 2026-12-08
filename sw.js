@@ -1,7 +1,7 @@
 /* Chaturanga service worker: cache the site's own files so the installed
    app opens fast and works offline. Only same-origin files listed below are
    cached; Lichess/Stockfish requests always go to the network. */
-var CACHE = 'chaturanga-v28-57';
+var CACHE = 'chaturanga-v28-59';
 var FILES = [
   "index.html",
   "manifest.json",
@@ -99,6 +99,18 @@ var FILES = [
   "assets/pieces-space/wP.svg",
   "assets/pieces-space/wQ.svg",
   "assets/pieces-space/wR.svg",
+  "assets/pieces-twelve/bB.svg",
+  "assets/pieces-twelve/bK.svg",
+  "assets/pieces-twelve/bN.svg",
+  "assets/pieces-twelve/bP.svg",
+  "assets/pieces-twelve/bQ.svg",
+  "assets/pieces-twelve/bR.svg",
+  "assets/pieces-twelve/wB.svg",
+  "assets/pieces-twelve/wK.svg",
+  "assets/pieces-twelve/wN.svg",
+  "assets/pieces-twelve/wP.svg",
+  "assets/pieces-twelve/wQ.svg",
+  "assets/pieces-twelve/wR.svg",
   "assets/sounds/chesscom-move.mp3",
   "assets/sounds/chesscom-capture.mp3",
   "assets/sounds/chesscom-check.mp3",
@@ -139,7 +151,15 @@ var FILES = [
      here so repeat opens play instantly from cache. Install runs in
      the background and a single failed entry is skipped, so this
      never blocks the page load. */
-  "audio/leaves-of-chaturanga.mp3"
+  "audio/leaves-of-chaturanga.mp3",
+  /* v28.59: the vendored Stockfish engine + the update manifest, so the
+     app works offline after one install. A missing file is skipped
+     (install never fails on one bad entry, as before). */
+  "assets/stockfish/stockfish-17.1-lite-single-03e3232.js",
+  "assets/stockfish/stockfish-17.1-lite-single-03e3232.wasm",
+  "assets/stockfish/stockfish-10.js",
+  "version.json",
+  "firebase-messaging-sw.js"
 ];
 self.addEventListener('install', function (e) {
   /* v28.4: add files one by one — a single missing file used to fail
@@ -163,8 +183,10 @@ self.addEventListener('fetch', function (e) {
   if (e.request.method !== 'GET') return;
   /* v28.4: Stockfish JS from the CDN is runtime-cached (network-first,
      cache fallback) so the bot keeps working offline after one online
-     load; everything else is cache-first as before. */
-  if (e.request.url.indexOf('stockfish.js') !== -1) {
+     load; everything else is cache-first as before. v28.59: the same
+     rule now covers the vendored engine files (stockfish-17.1 js/wasm,
+     stockfish-10 js) — any stockfish request is network-first. */
+  if (e.request.url.indexOf('stockfish') !== -1) {
     e.respondWith(fetch(e.request).then(function (res) {
       try {
         var copy = res.clone();
@@ -177,5 +199,10 @@ self.addEventListener('fetch', function (e) {
   e.respondWith(caches.match(e.request).then(function (hit) {
     if (hit) return hit;
     return fetch(e.request);
-  }).catch(function () { return fetch(e.request); }));
+  }).catch(function () {
+    /* v28.59: offline + uncached navigation falls back to the cached
+       app shell instead of a browser error page. */
+    if (e.request.mode === 'navigate') return caches.match('index.html');
+    return fetch(e.request);
+  }));
 });
