@@ -2,7 +2,7 @@
    app opens fast and works offline. Only same-origin files listed below are
    cached; Lichess requests always go to the network, and the Stockfish
    engine is one of the cached same-origin files (local-only, no CDN). */
-var CACHE = 'chaturanga-v28-59-1';
+var CACHE = 'chaturanga-v28-60';
 var FILES = [
   "index.html",
   "manifest.json",
@@ -112,6 +112,29 @@ var FILES = [
   "assets/pieces-twelve/wP.svg",
   "assets/pieces-twelve/wQ.svg",
   "assets/pieces-twelve/wR.svg",
+  "assets/ice-board.webp",
+  "assets/marble-board.webp",
+  "assets/background-winter.webp",
+  "assets/background-winter-castle-gate.webp",
+  "assets/pieces-winter/bB.webp",
+  "assets/pieces-winter/bK.webp",
+  "assets/pieces-winter/bN.webp",
+  "assets/pieces-winter/bP.webp",
+  "assets/pieces-winter/bQ.webp",
+  "assets/pieces-winter/bR.webp",
+  "assets/pieces-winter/wB.webp",
+  "assets/pieces-winter/wK.webp",
+  "assets/pieces-winter/wN.webp",
+  "assets/pieces-winter/wP.webp",
+  "assets/pieces-winter/wQ.webp",
+  "assets/pieces-winter/wR.webp",
+  "assets/snow-cap-blob.webp",
+  "assets/snow-cap-zip-daily-left.webp",
+  "assets/snow-cap-zip2-rapid.webp",
+  "assets/snow-cap-zip2-blitz.webp",
+  "assets/snow-cap-zip2-gr-left.webp",
+  "assets/snow-cap-zip2-gr-right.webp",
+  "assets/snow-cap-zip2-right.webp",
   "assets/sounds/chesscom-move.mp3",
   "assets/sounds/chesscom-capture.mp3",
   "assets/sounds/chesscom-check.mp3",
@@ -153,6 +176,10 @@ var FILES = [
      the background and a single failed entry is skipped, so this
      never blocks the page load. */
   "audio/leaves-of-chaturanga.mp3",
+  /* v28.60 bk13: Winter's official track — "Winter of Chaturanga",
+     streams progressively like Green Wind's Leaves; precached here
+     so repeat opens play instantly from cache. */
+  "audio/winter-of-chaturanga.mp3",
   /* v28.59: the vendored Stockfish engine + the update manifest, so the
      app works offline after one install. A missing file is skipped
      (install never fails on one bad entry, as before). */
