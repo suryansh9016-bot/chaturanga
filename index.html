@@ -5208,7 +5208,13 @@ body[data-view="learn"] .scroll-area{display:block;overflow-y:auto;padding:8px 1
    top). Uniform scale, so the art is not stretched; the board grows a few
    px taller (aspect-ratio below) so the top frame + full grid stay visible.
    sq-layer moves with the grid: left 0, width 100%, same top/height %. */
-body.bsid-ice .board{background-image:url("assets/ice-board.webp");background-color:transparent;background-size:104.57% auto;background-position:center top;background-repeat:no-repeat;box-shadow:none;aspect-ratio:1/1.0682}
+/* bk52 (user 2026-12-14: Full board wala setup cut me shift kardo):
+   CUT now uses the bk43 Full framing verbatim — whole artwork at
+   100% x 100%, element wider than the slot and centred (play/bot
+   rules with the bk52 Full rules below), frame sliver visible both
+   sides, grid insets the measured ones. Supersedes the bk9/bk10
+   zoom (104.57% bg, grid edge-to-edge, aspect 1/1.0682). */
+body.bsid-ice .board{background-image:url("assets/ice-board.webp");background-color:transparent;background-size:100% 100%;background-position:center top;background-repeat:no-repeat;box-shadow:none;aspect-ratio:103.326/100}
 /* bk10: the box must fit the FULL zoomed image vertically. bk9's
    aspect-ratio lost to the aspect-ratio:1/1 !important rules in css/04
    (play) and css/05 (bot, rv-mode), so the box stayed square and the
@@ -5220,17 +5226,17 @@ body.bsid-ice .board{background-image:url("assets/ice-board.webp");background-co
    trainer). 07 loads last, so ties go our way. The zoom is unchanged
    (grid stays 390px / 48.75px) — only the box now fits it, so the top
    AND bottom frames stay visible. */
-body.bsid-ice .board{aspect-ratio:1/1.0682 !important}
+body.bsid-ice .board{aspect-ratio:103.326/100 !important}
 body[data-view="play"].bsid-ice .game-box .board-slot .board,
-body[data-view="bot"].bsid-ice .bot-wrap>.bot-board-slot .board{aspect-ratio:1/1.0682 !important}
-body.rv-mode[data-view="bot"].bsid-ice .bot-wrap>.bot-board-slot .board{aspect-ratio:1/1.0682 !important}
-body.bsid-marble .board{aspect-ratio:1/1.0735 !important}
+body[data-view="bot"].bsid-ice .bot-wrap>.bot-board-slot .board{margin-left:calc(-1.535% - 0.5px) !important;width:calc(103.07% + 1px) !important;max-width:none !important;aspect-ratio:103.326/100 !important}
+body.rv-mode[data-view="bot"].bsid-ice .bot-wrap>.bot-board-slot .board{aspect-ratio:103.326/100 !important}
+body.bsid-marble .board{aspect-ratio:103.146/100 !important}
 body[data-view="play"].bsid-marble .game-box .board-slot .board,
-body[data-view="bot"].bsid-marble .bot-wrap>.bot-board-slot .board{aspect-ratio:1/1.0735 !important}
-body.rv-mode[data-view="bot"].bsid-marble .bot-wrap>.bot-board-slot .board{aspect-ratio:1/1.0735 !important}
-body.bsid-ice .sq-layer,body.bsid-ice .pieces-layer{top:2.64%;left:0%;width:100%;height:95.19%}
-body.bsid-marble .board{background-image:url("assets/marble-board.webp");background-color:transparent;background-size:103.70% auto;background-position:center top;background-repeat:no-repeat;box-shadow:none;aspect-ratio:1/1.0735}
-body.bsid-marble .sq-layer,body.bsid-marble .pieces-layer{top:1.72%;left:0%;width:100%;height:95.45%}
+body[data-view="bot"].bsid-marble .bot-wrap>.bot-board-slot .board{margin-left:calc(-1.445% - 0.5px) !important;width:calc(102.89% + 1px) !important;max-width:none !important;aspect-ratio:103.146/100 !important}
+body.rv-mode[data-view="bot"].bsid-marble .bot-wrap>.bot-board-slot .board{aspect-ratio:103.146/100 !important}
+body.bsid-ice .sq-layer,body.bsid-ice .pieces-layer{top:2.64%;left:2.13%;width:95.63%;height:95.19%}
+body.bsid-marble .board{background-image:url("assets/marble-board.webp");background-color:transparent;background-size:100% 100%;background-position:center top;background-repeat:no-repeat;box-shadow:none;aspect-ratio:103.146/100}
+body.bsid-marble .sq-layer,body.bsid-marble .pieces-layer{top:1.72%;left:1.78%;width:96.43%;height:95.45%}
 body[class].bsid-ice .board .sq-layer .sq.light,body[class].bsid-marble .board .sq-layer .sq.light{background:transparent}
 body[class].bsid-ice .board .sq-layer .sq.dark,body[class].bsid-marble .board .sq-layer .sq.dark{background:transparent}
 body.bsid-ice .sq.last::after,body.bsid-marble .sq.last::after{background:rgba(125,249,255,.28)!important;box-shadow:none!important}
@@ -5242,7 +5248,7 @@ body.bsid-ice .sq.light .dot,body.bsid-ice .sq.dark .dot,body.bsid-marble .sq.li
 body.bsid-ice .sq.light .ring,body.bsid-ice .sq.dark .ring,body.bsid-marble .sq.light .ring,body.bsid-marble .sq.dark .ring{border-color:rgba(255,255,255,.9);box-shadow:0 0 12px 3px rgba(125,249,255,.7)}
 body.bsid-ice .sq.light .coord,body.bsid-ice .sq.dark .coord,body.bsid-marble .sq.light .coord,body.bsid-marble .sq.dark .coord{color:#0b2a4a;text-shadow:0 0 3px rgba(255,255,255,.95),0 0 6px rgba(255,255,255,.8)}
 /* Winter pieces: 88% sprite + PROMPT drop-shadow (PROMPT Job 1c). */
-body.pieces-winter .piece{background-size:88%;filter:drop-shadow(0 3px 3px rgba(0,15,35,.55))}
+body.pieces-winter .piece{background-size:88%}
 body.pieces-winter .piece.drag-clone{filter:drop-shadow(0 8px 10px rgba(0,0,0,.4))}
 body.pieces-winter .promo-picker img{filter:drop-shadow(0 3px 3px rgba(0,15,35,.55))}
 .capfig img.cap-fig-img{width:1em;height:1em;vertical-align:-.12em;object-fit:contain}
@@ -5267,9 +5273,9 @@ body .v28-capcorners .v28-capright .cap-fig{color:#262421!important;filter:drop-
    became Winter's own default. bk31: "Remove blur" — back to NO blur
    (brightness .97 only); the Background blur setting's home/game/all
    scopes below still raise it to 2px when he picks them. */
-body.theme-winter .pack-bg{filter:brightness(.97)}
-body.theme-winter .pack-bg::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 52%,rgba(10,20,32,.5) 100%),linear-gradient(180deg,rgba(10,20,32,.22),transparent 22%,transparent 72%,rgba(10,20,32,.28));pointer-events:none}
-body.theme-winter .v28-card,body.theme-winter .v28-rate,body.theme-winter .list-card,body.theme-winter .stats-card,body.theme-winter .v28-chal-row{backdrop-filter:blur(10px) saturate(1.25);-webkit-backdrop-filter:blur(10px) saturate(1.25)}
+body.theme-winter .pack-bg{filter:none}
+body.theme-winter .pack-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.03),rgba(0,0,0,.03)),radial-gradient(ellipse at center,transparent 52%,rgba(10,20,32,.5) 100%),linear-gradient(180deg,rgba(10,20,32,.22),transparent 22%,transparent 72%,rgba(10,20,32,.28));pointer-events:none}
+body.theme-winter .v28-card,body.theme-winter .v28-rate,body.theme-winter .list-card,body.theme-winter .stats-card,body.theme-winter .v28-chal-row{backdrop-filter:none;-webkit-backdrop-filter:none}
 body.theme-winter .v28-card,body.theme-winter .v28-rate,body.theme-winter .set-card{position:relative}
 /* bk13 FIX 1: Settings snow is SELECTIVE + VARIED — bk12 put the same
    long drift on EVERY set-card and EVERY fold head and it looked bad
@@ -5309,7 +5315,7 @@ overhang past the sides, no floating gap above the card.
    left) — a mound, not a flat band. */
 body.theme-winter .set-fold-head{position:relative}
 body.theme-winter .set-fold-head::before{display:none}
-body.theme-winter #acctCard .auth-acct{position:relative;background:linear-gradient(180deg,rgba(49,85,138,.57),rgba(49,85,138,.57));border:1.5px solid rgba(160,200,240,.55);backdrop-filter:blur(10px) saturate(1.25);-webkit-backdrop-filter:blur(10px) saturate(1.25);box-shadow:inset 0 0 18px rgba(255,255,255,.10),inset 0 -8px 16px rgba(130,190,240,.06),0 4px 14px rgba(10,30,50,.22)}
+body.theme-winter #acctCard .auth-acct{position:relative;background:linear-gradient(180deg,rgba(49,85,138,.57),rgba(49,85,138,.57));border:1.5px solid rgba(160,200,240,.55);backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:inset 0 0 18px rgba(255,255,255,.10),inset 0 -8px 16px rgba(130,190,240,.06),0 4px 14px rgba(10,30,50,.22)}
 /* bk17: FULL snow images, natural aspect, overhang — the cropped mound file
    is RETIRED (the user: why crop the snow, use the full image, just fix
    the size). Root cause, measured: the blob is a TALL image (mound body
@@ -5431,7 +5437,7 @@ body.theme-winter:not([data-view="home"]) .v28-playbig{position:relative}
    Learn left (blob)  width 65, top -10, left -4
    Learn right        width 140, top -42, right -17
    Daily Puzzle left  width 150, top -12, left -14 (mirrored,
-                      bottom clip 42%)
+                      bottom clip 42% + bk51 bottom fade)
    Game Review right  width 150, top -26, right -26
    Game Review left   width 150, top -39, left -17
    Rapid left         width 138, top -44, left -16
@@ -5482,6 +5488,16 @@ body.theme-winter:not([data-view="home"]) .v28-playbig{position:relative}
    corner right (right -14 -> -17), Learn left blob half
    size (width 130 -> 65, top -20 -> -10, left -8 -> -4);
    only there, everything else fixed.
+   bk50 (user 2026-12-14, phone screenshot): Play left snow
+   faded more from below (mask 40% solid, 47% at .4 alpha,
+   transparent 54%; was transparent 68%) so it no longer
+   grows below the button; position/size unchanged, Play
+   right untouched (its fade already ends inside button).
+   bk51 (user 2026-12-14, phone screenshot, Daily named):
+   Daily Puzzle left snow faded a little from below (mask
+   36% solid, 47% at .45 alpha, transparent 58% = same end
+   as the 42% bottom clip, clip kept); position/size and
+   top band unchanged, nothing else moved.
    No literal file paths in this comment. */
 /* bk47 (user 2026-12-13, bk46 good): Learn card gets different ice on
    BOTH sides — left = Bullet white blob mound (natural, no mirror),
@@ -5516,7 +5532,7 @@ body.theme-winter #homeLearnCard::after{display:block;content:"";position:absolu
    lose the brightness(1.18) boost and Bullet gets a different
    cap — the white blob mound, mirrored to the right corner.
    Moon Castle joins the Background picker (JS/HTML). */
-body.theme-winter #homeDailyCard::before{content:"";position:absolute;top:-12px;left:-14px;width:150px;aspect-ratio:1892/1884;background-image:url("assets/snow-cap-zip-daily-left.webp");background-size:100% 100%;background-repeat:no-repeat;pointer-events:none;z-index:2;transform:scaleX(-1);clip-path:inset(0 0 42% 0)}
+body.theme-winter #homeDailyCard::before{content:"";position:absolute;top:-12px;left:-14px;width:150px;aspect-ratio:1892/1884;background-image:url("assets/snow-cap-zip-daily-left.webp");background-size:100% 100%;background-repeat:no-repeat;pointer-events:none;z-index:2;transform:scaleX(-1);clip-path:inset(0 0 42% 0);-webkit-mask-image:linear-gradient(180deg,#000 36%,rgba(0,0,0,.45) 47%,transparent 58%);mask-image:linear-gradient(180deg,#000 36%,rgba(0,0,0,.45) 47%,transparent 58%)}
 /* bk34 (user 2026-12-13, snow zip 2 — 5 Picsart transparent PNGs):
    last one -> Game Review right, a left corner -> Game Review
    left, different ones for Rapid and Blitz (file 2 spare). Used
@@ -5533,7 +5549,7 @@ body.theme-winter .v28-chal::before{content:"";position:absolute;top:-26px;right
 body.theme-winter .v28-card::after,body.theme-winter .v28-chal::after{display:none}
 body.theme-winter .v28-chal::after{display:block;content:"";position:absolute;top:-39px;left:-17px;width:150px;aspect-ratio:1/1;background-image:url("assets/snow-cap-zip2-gr-left.webp");background-size:100% 100%;background-repeat:no-repeat;pointer-events:none;z-index:2}
 body.theme-winter .v28-rate::after{display:none}
-body.theme-winter .v28-playbig::before{content:"";position:absolute;top:-19px;left:-20px;width:140px;aspect-ratio:1/1;background-image:url("assets/snow-cap-zip2-blitz.webp");background-size:100% 100%;background-repeat:no-repeat;pointer-events:none;z-index:0;-webkit-mask-image:linear-gradient(180deg,#000 40%,transparent 68%);mask-image:linear-gradient(180deg,#000 40%,transparent 68%)}
+body.theme-winter .v28-playbig::before{content:"";position:absolute;top:-19px;left:-20px;width:140px;aspect-ratio:1/1;background-image:url("assets/snow-cap-zip2-blitz.webp");background-size:100% 100%;background-repeat:no-repeat;pointer-events:none;z-index:0;-webkit-mask-image:linear-gradient(180deg,#000 40%,rgba(0,0,0,.4) 47%,transparent 54%);mask-image:linear-gradient(180deg,#000 40%,rgba(0,0,0,.4) 47%,transparent 54%)}
 body.theme-winter .v28-playbig::after{content:"";position:absolute;top:-44px;left:0;right:0;bottom:0;background-image:url("assets/snow-cap-zip2-gr-right.webp"),linear-gradient(180deg,rgba(8,30,60,0) 0%,rgba(8,30,60,0) 46%,rgba(8,30,60,.38) 62%,rgba(8,30,60,.38) 86%,rgba(8,30,60,.1) 96%,rgba(8,30,60,0) 100%);background-size:140px auto,100% 100%;background-position:calc(100% + 22px) 21px,0 0;background-repeat:no-repeat;pointer-events:none;z-index:0;border-radius:inherit;-webkit-mask-image:linear-gradient(180deg,#000 58%,transparent 92%);mask-image:linear-gradient(180deg,#000 58%,transparent 92%)}
 body.theme-winter .v28-playbig svg,body.theme-winter .v28-playbig span{position:relative;z-index:1}
 body.theme-winter .v28-playbig span{text-shadow:0 1px 4px rgba(8,25,50,.85),0 0 10px rgba(8,25,50,.55)}
@@ -5570,15 +5586,28 @@ body.theme-winter .v28-playbig{background-image:linear-gradient(180deg,rgba(117,
    insets), OFF keeps the bk10 zoom (grid fills the slot, sides cropped).
    These beat the bk10 (0,5,1)/(0,6,1) !important zoom overrides the same
    way bk10 beat css/04/05: one more class in the selector. */
-body.full-board.bsid-ice .board{background-size:100% 100% !important;aspect-ratio:1/1 !important}
+/* bk52 (user 2026-12-14: full board me board ke dono kone dikhane
+   chiye, stretch karke fix karna): FULL fits the artwork to the
+   screen with both frame corners showing. bk53 (user 2026-12-14:
+   left aur right dono me stretch karo thoda thoda, left me jyada,
+   to make it fit): stretched wider than bk52's inside-screen
+   98.5% -- element 102% wide, margin-left -1.1%, so the left edge
+   extends past the screen more than the right (overhang ~4.3px
+   left, ~3.5px right at 390px) and about half the frame/corner
+   shows on each side (Ice frame visible ~4.2px left, ~5.4px
+   right; Marble ~2.8px left, ~3.6px right). Aspect 102/100 keeps
+   the board height exactly the slot width, same as Cut -- no
+   layout jump between modes; insets are percentages, so
+   pieces/coordinates stay on the painted squares. */
+body.full-board.bsid-ice .board{background-size:100% 100% !important;aspect-ratio:102/100 !important}
 body.full-board[data-view="play"].bsid-ice .game-box .board-slot .board,
-body.full-board[data-view="bot"].bsid-ice .bot-wrap>.bot-board-slot .board{aspect-ratio:1/1 !important}
-body.full-board.rv-mode[data-view="bot"].bsid-ice .bot-wrap>.bot-board-slot .board{aspect-ratio:1/1 !important}
+body.full-board[data-view="bot"].bsid-ice .bot-wrap>.bot-board-slot .board{aspect-ratio:102/100 !important}
+body.full-board.rv-mode[data-view="bot"].bsid-ice .bot-wrap>.bot-board-slot .board{aspect-ratio:102/100 !important}
 body.full-board.bsid-ice .sq-layer,body.full-board.bsid-ice .pieces-layer{top:2.64%;left:2.13%;width:95.63%;height:95.19%}
-body.full-board.bsid-marble .board{background-size:100% 100% !important;aspect-ratio:1/1 !important}
+body.full-board.bsid-marble .board{background-size:100% 100% !important;aspect-ratio:102/100 !important}
 body.full-board[data-view="play"].bsid-marble .game-box .board-slot .board,
-body.full-board[data-view="bot"].bsid-marble .bot-wrap>.bot-board-slot .board{aspect-ratio:1/1 !important}
-body.full-board.rv-mode[data-view="bot"].bsid-marble .bot-wrap>.bot-board-slot .board{aspect-ratio:1/1 !important}
+body.full-board[data-view="bot"].bsid-marble .bot-wrap>.bot-board-slot .board{aspect-ratio:102/100 !important}
+body.full-board.rv-mode[data-view="bot"].bsid-marble .bot-wrap>.bot-board-slot .board{aspect-ratio:102/100 !important}
 body.full-board.bsid-marble .sq-layer,body.full-board.bsid-marble .pieces-layer{top:1.72%;left:1.78%;width:96.43%;height:95.45%}
 /* bk13 FIX: Full mode — the left frame half-cut. The full frosty frame
    (Ice 2.13%, Marble 1.78% of the board width) sat fully inside the
@@ -5622,10 +5651,12 @@ body.full-board.bsid-marble .sq-layer,body.full-board.bsid-marble .pieces-layer{
    (Ice grid 2.1..387.5, Marble grid 1.0..389.0 at 390px).
    Width/aspect/insets unchanged — pieces and coordinates stay
    aligned, no h-scroll. Cut mode untouched. */
+/* bk52: the bk43 centred values above moved to CUT (base rules).
+   bk53: FULL play/bot boards stretch edge-to-edge, left more. */
 body.full-board[data-view="play"].bsid-ice .game-box .board-slot .board,
-body.full-board[data-view="bot"].bsid-ice .bot-wrap>.bot-board-slot .board{margin-left:calc(-1.535% - 0.5px) !important;width:calc(103.07% + 1px) !important;max-width:none !important;aspect-ratio:103.326/100 !important}
+body.full-board[data-view="bot"].bsid-ice .bot-wrap>.bot-board-slot .board{margin-left:-1.1% !important;width:102% !important;max-width:none !important;aspect-ratio:102/100 !important}
 body.full-board[data-view="play"].bsid-marble .game-box .board-slot .board,
-body.full-board[data-view="bot"].bsid-marble .bot-wrap>.bot-board-slot .board{margin-left:calc(-1.445% - 0.5px) !important;width:calc(102.89% + 1px) !important;max-width:none !important;aspect-ratio:103.146/100 !important}
+body.full-board[data-view="bot"].bsid-marble .bot-wrap>.bot-board-slot .board{margin-left:-1.1% !important;width:102% !important;max-width:none !important;aspect-ratio:102/100 !important}
 /* bk11: no horizontal scroll at 390px — belt-and-braces on the page
    wrappers (the Daily Puzzle carousel peek inside .v28-cards is by
    design; the PAGE itself must never scroll sideways). The snow caps
@@ -5664,7 +5695,7 @@ body.theme-winter #packsPanel .sec-head.row-head{margin-bottom:34px}
    55-60% opacity (alpha .57) — packs split from the Settings
    fill here; Settings stays alpha .37 = Guest (bk44). Frosted
    blur/shadow and the snow corners are unchanged. */
-body.theme-winter #catGrid .cat-row{position:relative;overflow:visible;background:linear-gradient(180deg,rgba(49,85,138,.57),rgba(49,85,138,.57));border:1.5px solid rgba(160,200,240,.55);border-radius:16px;backdrop-filter:blur(10px) saturate(1.25);-webkit-backdrop-filter:blur(10px) saturate(1.25);box-shadow:inset 0 0 18px rgba(255,255,255,.10),inset 0 -8px 16px rgba(130,190,240,.06),0 4px 14px rgba(10,30,50,.22);padding:24px 13px 11px}
+body.theme-winter #catGrid .cat-row{position:relative;overflow:visible;background:linear-gradient(180deg,rgba(49,85,138,.57),rgba(49,85,138,.57));border:1.5px solid rgba(160,200,240,.55);border-radius:16px;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:inset 0 0 18px rgba(255,255,255,.10),inset 0 -8px 16px rgba(130,190,240,.06),0 4px 14px rgba(10,30,50,.22);padding:24px 13px 11px}
 /* bk31: packs rows get his zip corner on the RIGHT of every row
    (replaces the alternating blob; same as-is art, snow band
    straddling the row's top edge, frost fading into the corner).
@@ -5706,17 +5737,17 @@ body.theme-winter #catGrid .cat-row:nth-child(6n+5)::before{top:-19px;left:-23px
    Lichess fold (and the shadow now matches Guest exactly) —
    clear glass, same colour + transparency as Guest. Packs rows
    keep their frost with their own bk45 colour. */
-body.theme-winter .set-group{background:linear-gradient(180deg,rgba(49,85,138,.57),rgba(49,85,138,.57));border:1.5px solid rgba(160,200,240,.55);backdrop-filter:blur(10px) saturate(1.25);-webkit-backdrop-filter:blur(10px) saturate(1.25);box-shadow:inset 0 0 18px rgba(255,255,255,.10),inset 0 -8px 16px rgba(130,190,240,.06),0 4px 14px rgba(10,30,50,.22)}
+body.theme-winter .set-group{background:linear-gradient(180deg,rgba(49,85,138,.57),rgba(49,85,138,.57));border:1.5px solid rgba(160,200,240,.55);backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:inset 0 0 18px rgba(255,255,255,.10),inset 0 -8px 16px rgba(130,190,240,.06),0 4px 14px rgba(10,30,50,.22)}
 body.theme-winter .set-group .set-fold + .set-fold .set-fold-head{border-top:1px solid rgba(255,255,255,.55)}
 body.theme-winter .set-group .set-fold.open .set-fold-body{border-top:1px solid rgba(255,255,255,.55)}
-body.theme-winter .set-card{background:linear-gradient(180deg,rgba(49,85,138,.57),rgba(49,85,138,.57));border:1.5px solid rgba(160,200,240,.55);backdrop-filter:blur(10px) saturate(1.25);-webkit-backdrop-filter:blur(10px) saturate(1.25);box-shadow:inset 0 0 18px rgba(255,255,255,.10),inset 0 -8px 16px rgba(130,190,240,.06),0 4px 14px rgba(10,30,50,.22)}
+body.theme-winter .set-card{background:linear-gradient(180deg,rgba(49,85,138,.57),rgba(49,85,138,.57));border:1.5px solid rgba(160,200,240,.55);backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:inset 0 0 18px rgba(255,255,255,.10),inset 0 -8px 16px rgba(130,190,240,.06),0 4px 14px rgba(10,30,50,.22)}
 /* bk12 DEFECT 2: the Lichess fold sits directly under .js-settings, NOT
    inside a .set-group and its toggle row is not in a .set-card, so the
    D2 group/card backgrounds never covered it — the "Lichess / On: play
    online..." description floated over the bright photo. The fold itself
    gets the same dark frosted card treatment; its head goes transparent
    so it reads as one card (fold border + radius provide the shape). */
-body.theme-winter .set-fold[data-fold="lichess"]{background:linear-gradient(180deg,rgba(49,85,138,.57),rgba(49,85,138,.57));border:1.5px solid rgba(160,200,240,.55);border-radius:14px;backdrop-filter:blur(10px) saturate(1.25);-webkit-backdrop-filter:blur(10px) saturate(1.25);box-shadow:inset 0 0 18px rgba(255,255,255,.10),inset 0 -8px 16px rgba(130,190,240,.06),0 4px 14px rgba(10,30,50,.22)}
+body.theme-winter .set-fold[data-fold="lichess"]{background:linear-gradient(180deg,rgba(49,85,138,.57),rgba(49,85,138,.57));border:1.5px solid rgba(160,200,240,.55);border-radius:14px;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:inset 0 0 18px rgba(255,255,255,.10),inset 0 -8px 16px rgba(130,190,240,.06),0 4px 14px rgba(10,30,50,.22)}
 body.theme-winter .set-fold[data-fold="lichess"] .set-fold-head{background:transparent;border-color:transparent}
 /* bk46: every remaining Winter card surface gets the same
    Puzzle Packs treatment (fill/border/frost blur/shadow) —
@@ -5725,7 +5756,7 @@ body.theme-winter .set-fold[data-fold="lichess"] .set-fold-head{background:trans
    a transparent container for its rows, so it stays clear.
    Game board box, coach bubble, tab bar and buttons are not
    card surfaces and keep their own treatment. */
-body.theme-winter .list-card,body.theme-winter .stats-card,body.theme-winter .v28-chal-row,body.theme-winter #openGrid .cat-row,body.theme-winter .learn-card-box,body.theme-winter .learn-queue-row,body.theme-winter .learn-trainer-btn,body.theme-winter .learn-deck-item,body.theme-winter .learn-open-row,body.theme-winter .panel,body.theme-winter .info-card,body.theme-winter .saved-item,body.theme-winter .save-folder,body.theme-winter .more-box{background:linear-gradient(180deg,rgba(49,85,138,.57),rgba(49,85,138,.57));border:1.5px solid rgba(160,200,240,.55);backdrop-filter:blur(10px) saturate(1.25);-webkit-backdrop-filter:blur(10px) saturate(1.25);box-shadow:inset 0 0 18px rgba(255,255,255,.10),inset 0 -8px 16px rgba(130,190,240,.06),0 4px 14px rgba(10,30,50,.22)}
+body.theme-winter .list-card,body.theme-winter .stats-card,body.theme-winter .v28-chal-row,body.theme-winter #openGrid .cat-row,body.theme-winter .learn-card-box,body.theme-winter .learn-queue-row,body.theme-winter .learn-trainer-btn,body.theme-winter .learn-deck-item,body.theme-winter .learn-open-row,body.theme-winter .panel,body.theme-winter .info-card,body.theme-winter .saved-item,body.theme-winter .save-folder,body.theme-winter .more-box{background:linear-gradient(180deg,rgba(49,85,138,.57),rgba(49,85,138,.57));border:1.5px solid rgba(160,200,240,.55);backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:inset 0 0 18px rgba(255,255,255,.10),inset 0 -8px 16px rgba(130,190,240,.06),0 4px 14px rgba(10,30,50,.22)}
 body.theme-winter .v28-chal .v28-chal-row{background:linear-gradient(180deg,rgba(49,85,138,.57),rgba(49,85,138,.57))!important;border:1.5px solid rgba(160,200,240,.55)!important}
 body.theme-winter #openGrid .list-card{background:transparent;border:none;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
 /* bk11 FIX D: the fixed Home Play button (52px tall, bottom 66px) used
@@ -5737,6 +5768,22 @@ body.theme-winter #openGrid .list-card{background:transparent;border:none;box-sh
    above the button. The !important beats the 100px !important rule in
    css/04. Home only — every theme shares the same fixed Play button. */
 body[data-view="home"] .scroll-area{padding-bottom:calc(140px + env(safe-area-inset-bottom,0px)) !important}
+/* bk49 (user 2026-12-14: Winter theme lagging a lot): measured in
+   headless Chromium, 390px, DSF2, 4x CPU throttle, 4s Home scroll —
+   baseline avg frame 19-20ms, p95 33-50ms, 18-27 frames >32ms.
+   Two costs: (1) backdrop blur on 85 Winter card surfaces in the DOM
+   (6 visible, ~97k CSS px) repainting over the photo background on
+   every scroll frame; (2) the falling snow lives INSIDE .pack-bg,
+   which carried filter:brightness(.97) — animated children inside a
+   filtered full-screen layer force the whole layer to repaint.
+   Fixes, look kept: card backdrop blur removed everywhere (fill
+   #31558A alpha .57, border and shadows unchanged); the background
+   layer filter removed and its 3% darkening moved into the vignette
+   overlay as a flat wash; per-piece drop-shadow removed (drag clone
+   keeps its shadow); snow pauses while a game is open and while the
+   document is hidden. Optional Background-blur scopes still blur
+   the layer, so snow pauses there too instead of repainting it. */
+body.theme-winter[data-view="bot"] .pack-flake,body.theme-winter[data-view="bot"] .pack-flake svg,body.fx-paused .pack-flake,body.fx-paused .pack-flake svg,body.theme-winter.bg-blur-all .pack-flake,body.theme-winter.bg-blur-all .pack-flake svg,body.theme-winter.bg-blur-home[data-view="home"] .pack-flake,body.theme-winter.bg-blur-home[data-view="home"] .pack-flake svg,body.theme-winter.bg-blur-game[data-view="bot"] .pack-flake,body.theme-winter.bg-blur-game[data-view="bot"] .pack-flake svg{animation-play-state:paused}
 </style>
 
 </head>
@@ -6701,7 +6748,7 @@ body[data-view="home"] .scroll-area{padding-bottom:calc(140px + env(safe-area-in
     <div class="set-sec">App updates</div>
     <div class="set-group">
     <div class="set-fold" data-fold="appupdates">
-      <button class="set-fold-head" type="button" data-fold-head aria-expanded="false"><span class="fh-nm">App updates</span><span class="fh-cur" id="appUpdateCurrent">v28.60</span><span class="fh-chev" aria-hidden="true">›</span></button>
+      <button class="set-fold-head" type="button" data-fold-head aria-expanded="false"><span class="fh-nm">App updates</span><span class="fh-cur" id="appUpdateCurrent">v28.61</span><span class="fh-chev" aria-hidden="true">›</span></button>
       <div class="set-fold-body">
         <div class="set-card" id="appUpdateCard" style="margin-bottom:12px">
           <div class="set-hint" id="appUpdateStatus">You're on the latest version.</div>
@@ -17075,8 +17122,8 @@ window.notifRegister = notifRegister; window.notifCopy = notifCopy; window.notif
      unreachable — the check must never error visibly.
    - In the browser/PWA (no bridge) the action is a plain APK download
      link; in the APK the bridge downloads + installs. */
-var APP_VERSION_NAME = "28.60";
-var APP_VERSION_CODE = 2860;   // 28.60 → 2860; bump with every version
+var APP_VERSION_NAME = "28.61";
+var APP_VERSION_CODE = 2861;   // 28.61 → 2861; bump with every version
 window.APP_VERSION_NAME = APP_VERSION_NAME;
 window.APP_VERSION_CODE = APP_VERSION_CODE;
 var appUpdateState = { checked: false, latest: null };
@@ -23398,6 +23445,14 @@ if (typeof registerThemePack === "function"){
    theme, init ran before the pack existed and fell back to Default —
    re-apply settings once now so the Winter theme AND the saved
    background pick survive a reload. */
+/* bk49: pause falling snow while the document is hidden (CSS in
+   07-v28-60.css keys off body.fx-paused; gameplay pause is pure CSS
+   via body[data-view="bot"]). */
+try {
+  var _fxPaused = function(){ document.body.classList.toggle("fx-paused", !!document.hidden); };
+  document.addEventListener("visibilitychange", _fxPaused);
+  _fxPaused();
+} catch(e){}
 try { syncWinterBgUI(); } catch(e){}
 try {
   if (settings.board === "winter") applySettings(false);

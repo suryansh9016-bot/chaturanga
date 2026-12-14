@@ -2,7 +2,7 @@
    app opens fast and works offline. Only same-origin files listed below are
    cached; Lichess requests always go to the network, and the Stockfish
    engine is one of the cached same-origin files (local-only, no CDN). */
-var CACHE = 'chaturanga-v28-60';
+var CACHE = 'chaturanga-v28-61';
 var FILES = [
   "index.html",
   "manifest.json",
