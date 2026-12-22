@@ -17297,7 +17297,17 @@ var APP_VERSION_CODE = 2862;   // 28.62 → 2862; bump with every version
 window.APP_VERSION_NAME = APP_VERSION_NAME;
 window.APP_VERSION_CODE = APP_VERSION_CODE;
 var appUpdateState = { checked: false, latest: null };
-function appUpdateBridge(){ try { return window.ChaturangaBridge || null; } catch(e){ return null; } }
+/* bk59: native exposes the bridge as window.ChaturangaNative (MainActivity
+   addJavascriptInterface), NOT ChaturangaBridge — the old lookup was always
+   null inside the APK, so installed version fell back to the WEB version
+   and a phone on an old APK showed "latest" with no install option. */
+function appUpdateBridge(){ try { return window.ChaturangaNative || window.ChaturangaBridge || null; } catch(e){ return null; } }
+function appUpdateInstalledName(){
+  var b = appUpdateBridge();
+  if (b && typeof b.getVersionName === "function"){ try { var n = b.getVersionName(); if (n) return String(n); } catch(e){} }
+  var c = appUpdateInstalledCode();
+  return Math.floor(c / 100) + "." + (c % 100);
+}
 function appUpdateInstalledCode(){
   var b = appUpdateBridge();
   if (b && typeof b.getVersionCode === "function"){ try { var c = b.getVersionCode(); if (typeof c === "number" && c > 0) return c; } catch(e){} }
@@ -17336,13 +17346,13 @@ function appUpdateShowAction(latest){
 function appUpdateHideAction(){ var btn = $("appUpdateActionBtn"); if (btn) btn.hidden = true; }
 function appUpdateApply(latest){
   appUpdateState.latest = latest;
-  var cur = $("appUpdateCurrent"); if (cur) cur.textContent = "v" + APP_VERSION_NAME;
+  var cur = $("appUpdateCurrent"); if (cur) cur.textContent = "v" + appUpdateInstalledName();
   if (latest.versionCode <= appUpdateInstalledCode()){
-    appUpdateSetStatus("You're on the latest version (v" + APP_VERSION_NAME + ").");
+    appUpdateSetStatus("You're on the latest version (v" + appUpdateInstalledName() + ").");
     appUpdateHideAction();
     return false;
   }
-  appUpdateSetStatus("Update available: v" + (latest.versionName || latest.versionCode) + " — " + (latest.notes || "A newer version is ready."));
+  appUpdateSetStatus("App installed: v" + appUpdateInstalledName() + " \u00b7 New APK: v" + (latest.versionName || latest.versionCode) + " — tap Install to update the app.");
   appUpdateShowAction(latest);
   return true;
 }
@@ -17358,11 +17368,12 @@ function appUpdateMaybeShowBanner(){
   if (appUpdateState.checked) return;
   appUpdateState.checked = true;
   appUpdateFetchLatest().then(function(latest){
+    appUpdateState.latest = latest;   /* bk59: banner Update button needs it */
     if (!latest || latest.versionCode <= appUpdateInstalledCode()) return;
     if (appUpdateDismissed(latest.versionCode)) return;
     var ban = $("appUpdateBanner"); if (!ban) return;
     var tx = $("appUpdateBannerText");
-    if (tx) tx.textContent = "Update available: v" + (latest.versionName || latest.versionCode) + " — tap Update to get it.";
+    if (tx) tx.textContent = "App installed: v" + appUpdateInstalledName() + " \u00b7 New APK: v" + (latest.versionName || latest.versionCode) + " — tap Update to install it.";
     ban.hidden = false;
   }).catch(function(){ /* silent: offline or no version.json yet — never error visibly */ });
 }
@@ -17391,7 +17402,7 @@ window.appUpdateCheck = appUpdateCheck; window.appUpdateMaybeShowBanner = appUpd
   var a = $("appUpdateActionBtn"); if (a) a.addEventListener("click", function(){ appUpdateInstall(); });
   var g = $("appUpdateBannerGo"); if (g) g.addEventListener("click", function(){ var b = $("appUpdateBanner"); if (b) b.hidden = true; appUpdateInstall(); });
   var l = $("appUpdateBannerLater"); if (l) l.addEventListener("click", function(){ var b = $("appUpdateBanner"); if (b) b.hidden = true; if (appUpdateState.latest) appUpdateDismiss(appUpdateState.latest.versionCode); });
-  var cur = $("appUpdateCurrent"); if (cur) cur.textContent = "v" + APP_VERSION_NAME;
+  var cur = $("appUpdateCurrent"); if (cur) cur.textContent = "v" + appUpdateInstalledName();
   setTimeout(function(){ try { appUpdateMaybeShowBanner(); } catch(e){} }, 2500);
 })();
 
