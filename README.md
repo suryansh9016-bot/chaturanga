@@ -3,8 +3,8 @@
 A chess app that runs as a single-page web app — play against a bot, solve puzzles, and replay legendary matches, with a coach that explains your moves.
 
 **Live site:** https://suryansh9016-bot.github.io/chaturanga/
-**Latest version:** v28.61 — 14 Dec 2026, Winter lag fix (backdrop-blur removed from all Winter cards, background filter and piece drop-shadow removed, falling snow pauses during games and when hidden), Play and Daily Puzzle left snow bottom fades, board fit: Cut adopts the old Full framing and Full is stretched edge-to-edge (102%, left more) with both frame corners half-visible; SW cache chaturanga-v28-61.
-**Previous version:** v28.60 — 13 Dec 2026, Learn is a real training hub (weakness profile from your games, Box Count Heatmap + Knight Fork Shield trainers, My Mistakes deck, daily drills; Puzzles tab scrolls to the puzzles) and the Winter theme (Ice/Marble boards, Winter pieces, falling snow, snow-capped cards, Frozen Lake background with Castle Gate optional, Winter of Chaturanga track); Winter is the default theme for now; SW cache chaturanga-v28-60.
+**Latest version:** v28.62 — 22 Dec 2026, smoother piece movement (transform-only drag/glide, per-piece drop-shadow removed), coach bubble area fixed with space reserved for two messages from game start so the board never jumps (no fade), Blue board and Misty War board added to Settings → Board, Learn boards use the selected board/pieces/corners like Play/Puzzles with simplified Learn UI and improved Box Count Heatmap practice (steps, score/streak, quiz); SW cache chaturanga-v28-62.
+**Previous version:** v28.61 — 14 Dec 2026, Winter lag fix (backdrop-blur removed from all Winter cards, background filter and piece drop-shadow removed, falling snow pauses during games and when hidden), Play and Daily Puzzle left snow bottom fades, board fit: Cut adopts the old Full framing and Full is stretched edge-to-edge (102%, left more) with both frame corners half-visible; SW cache chaturanga-v28-61.
 
 ## What it does
 
