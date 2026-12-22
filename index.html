@@ -6685,6 +6685,8 @@ body.theme-winter .js-learn .chip,body.theme-winter .js-learn .player-bar{backgr
         <div class="set-card">
           <button class="set-opt winter-bg-opt" type="button" data-winter-bg="castle" aria-pressed="true"><span class="winter-bg-thumb" aria-hidden="true"></span><span class="main"><span class="nm">Frozen Lake</span><span class="sub">Castle, waterfall and the frozen lake — the main Winter background.</span></span><span class="set-check"></span></button>
           <button class="set-opt winter-bg-opt" type="button" data-winter-bg="castle-gate" aria-pressed="false"><span class="winter-bg-thumb" aria-hidden="true"></span><span class="main"><span class="nm">Castle Gate</span><span class="sub">King and knight statues at the castle gate — optional.</span></span><span class="set-check"></span></button>
+          <button class="set-opt winter-bg-opt" type="button" data-winter-bg="king-night" aria-pressed="false"><span class="winter-bg-thumb" aria-hidden="true"></span><span class="main"><span class="nm">King Night</span><span class="sub">The giant king over the chessboard floor at night.</span></span><span class="set-check"></span></button>
+          <button class="set-opt winter-bg-opt" type="button" data-winter-bg="king-day" aria-pressed="false"><span class="winter-bg-thumb" aria-hidden="true"></span><span class="main"><span class="nm">King Day</span><span class="sub">The giant king over the chessboard floor by day.</span></span><span class="set-check"></span></button>
         </div>
           </div>
         </div>
@@ -6917,7 +6919,7 @@ body.theme-winter .js-learn .chip,body.theme-winter .js-learn .player-bar{backgr
     <div class="set-sec">App updates</div>
     <div class="set-group">
     <div class="set-fold" data-fold="appupdates">
-      <button class="set-fold-head" type="button" data-fold-head aria-expanded="false"><span class="fh-nm">App updates</span><span class="fh-cur" id="appUpdateCurrent">v28.62</span><span class="fh-chev" aria-hidden="true">›</span></button>
+      <button class="set-fold-head" type="button" data-fold-head aria-expanded="false"><span class="fh-nm">App updates</span><span class="fh-cur" id="appUpdateCurrent">v28.63</span><span class="fh-chev" aria-hidden="true">›</span></button>
       <div class="set-fold-body">
         <div class="set-card" id="appUpdateCard" style="margin-bottom:12px">
           <div class="set-hint" id="appUpdateStatus">You're on the latest version.</div>
@@ -10772,7 +10774,7 @@ try {
     if (savedSettings.boardStyle === "theme" || savedSettings.boardStyle === "nebula" || savedSettings.boardStyle === "deepblue" || savedSettings.boardStyle === "spaceclassic" || savedSettings.boardStyle === "space2planet" || savedSettings.boardStyle === "misty-war" || savedSettings.boardStyle === "blue" || savedSettings.boardStyle === "ice" || savedSettings.boardStyle === "marble" || BOARD_THEMES[savedSettings.boardStyle]) settings.boardStyle = savedSettings.boardStyle;
     if (typeof savedSettings.fullBoard === "boolean") settings.fullBoard = savedSettings.fullBoard;   // bk11 FIX A: Full board toggle
     if (["theme","game","home","all"].indexOf(savedSettings.bgBlur) >= 0) settings.bgBlur = savedSettings.bgBlur;   // bk11 FIX C: background blur scope
-    if (savedSettings.winterBg === "castle" || savedSettings.winterBg === "castle-gate") settings.winterBg = savedSettings.winterBg;   // bk45: main (castle) + optional (castle-gate) — a saved removed pick falls back to the main background
+    if (savedSettings.winterBg === "castle" || savedSettings.winterBg === "castle-gate" || savedSettings.winterBg === "king-night" || savedSettings.winterBg === "king-day") settings.winterBg = savedSettings.winterBg;   // bk45: main (castle) + optional (castle-gate) — a saved removed pick falls back to the main background
     // One-time fix (Dec 2026, v28.37): only two boards remain — Default
     // (green) and Bamboo (Dr Wolf). Anyone saved on a removed board
     // (Nebula, Deep Blue Nebula, Space Classic, Space 2 Planets, or
@@ -17292,8 +17294,8 @@ window.notifRegister = notifRegister; window.notifCopy = notifCopy; window.notif
      unreachable — the check must never error visibly.
    - In the browser/PWA (no bridge) the action is a plain APK download
      link; in the APK the bridge downloads + installs. */
-var APP_VERSION_NAME = "28.62";
-var APP_VERSION_CODE = 2862;   // 28.62 → 2862; bump with every version
+var APP_VERSION_NAME = "28.63";
+var APP_VERSION_CODE = 2863;   // 28.63 → 2863; bump with every version
 window.APP_VERSION_NAME = APP_VERSION_NAME;
 window.APP_VERSION_CODE = APP_VERSION_CODE;
 var appUpdateState = { checked: false, latest: null };
@@ -23655,7 +23657,9 @@ var WINTER_BG = "data:image/webp;base64,UklGRhpbBgBXRUJQVlA4IA5bBgCwLRGdASqtA4gG
    whitelist + the sync below). */
 var WINTER_BGS = [
   { id:"castle", name:"Frozen Lake", src:WINTER_BG },
-  { id:"castle-gate", name:"Castle Gate", src:"assets/background-winter-castle-gate.webp" }
+  { id:"castle-gate", name:"Castle Gate", src:"assets/background-winter-castle-gate.webp" },
+  { id:"king-night", name:"King Night", src:"assets/background-winter-king-night.webp" },
+  { id:"king-day", name:"King Day", src:"assets/background-winter-king-day.webp" }
 ];
 function syncWinterBgUI(){
   var ok = false, cur = WINTER_BGS[0];

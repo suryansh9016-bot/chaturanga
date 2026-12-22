@@ -2,7 +2,7 @@
    app opens fast and works offline. Only same-origin files listed below are
    cached; Lichess requests always go to the network, and the Stockfish
    engine is one of the cached same-origin files (local-only, no CDN). */
-var CACHE = 'chaturanga-v28-62b';
+var CACHE = 'chaturanga-v28-63';
 var FILES = [
   "index.html",
   "manifest.json",
@@ -117,6 +117,8 @@ var FILES = [
   "assets/misty-war-board.webp",
   "assets/background-winter.webp",
   "assets/background-winter-castle-gate.webp",
+  "assets/background-winter-king-night.webp",
+  "assets/background-winter-king-day.webp",
   "assets/pieces-winter/bB.webp",
   "assets/pieces-winter/bK.webp",
   "assets/pieces-winter/bN.webp",
