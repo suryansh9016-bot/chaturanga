@@ -17298,8 +17298,8 @@ window.notifRegister = notifRegister; window.notifCopy = notifCopy; window.notif
      unreachable — the check must never error visibly.
    - In the browser/PWA (no bridge) the action is a plain APK download
      link; in the APK the bridge downloads + installs. */
-var APP_VERSION_NAME = "28.64";
-var APP_VERSION_CODE = 2864;   // 28.64 → 2864; bump with every version
+var APP_VERSION_NAME = "28.67";
+var APP_VERSION_CODE = 2867;   // 28.67 → 2867; bump with every version
 window.APP_VERSION_NAME = APP_VERSION_NAME;
 window.APP_VERSION_CODE = APP_VERSION_CODE;
 var appUpdateState = { checked: false, latest: null };
@@ -17392,16 +17392,29 @@ function appUpdateInstall(){
   var latest = appUpdateState.latest;
   if (!latest) return;
   var b = appUpdateBridge();
-  if (b && typeof b.downloadAndInstallApk === "function"){
-    try { b.downloadAndInstallApk(latest.apkUrl, latest.versionCode); appUpdateSetStatus("Downloading update…"); } catch(e){ appUpdateSetStatus("Couldn't start the download — try again."); }
-    return;
+  if (b){
+    /* v28.67: the button says "Install update" when the APK is
+       already downloaded — actually install that file. The old
+       code re-downloaded on every Install tap, over the existing
+       file, and the installer then opened the stale copy and
+       kicked the user back out with no update. */
+    var downloaded = 0;
+    if (typeof b.getDownloadedApkVersionCode === "function"){ try { downloaded = b.getDownloadedApkVersionCode() || 0; } catch(e){} }
+    if (downloaded === latest.versionCode && typeof b.installDownloadedApk === "function"){
+      try { b.installDownloadedApk(); appUpdateSetStatus("Opening installer…"); } catch(e){ appUpdateSetStatus("Couldn't open the installer — tap Install again."); }
+      return;
+    }
+    if (typeof b.downloadAndInstallApk === "function"){
+      try { b.downloadAndInstallApk(latest.apkUrl, latest.versionCode); appUpdateSetStatus("Downloading update…"); } catch(e){ appUpdateSetStatus("Couldn't start the download — try again."); }
+      return;
+    }
   }
   try { window.open(latest.apkUrl, "_blank"); } catch(e){}
 }
 window.__chaturangaApkUpdateResult = function(res){
   try {
     var st = (res && res.stage) || "";
-    if (st === "downloaded" || st === "ready") appUpdateSetStatus("Update downloaded — tap Install update to finish.");
+    if (st === "downloaded" || st === "ready"){ appUpdateSetStatus("Update downloaded — tap Install update to finish."); if (appUpdateState.latest) appUpdateShowAction(appUpdateState.latest); }
     else if (st === "failed") appUpdateSetStatus("Update failed" + (res && res.error ? " (" + res.error + ")" : "") + " — try again.");
     else if (st === "needs-permission") appUpdateSetStatus("Allow \u201cInstall unknown apps\u201d for Chaturanga, then tap the update again.");
     else if (st) appUpdateSetStatus("Update: " + st);
