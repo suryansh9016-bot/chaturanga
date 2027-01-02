@@ -3,7 +3,8 @@
 A chess app that runs as a single-page web app — play against a bot, solve puzzles, and replay legendary matches, with a coach that explains your moves.
 
 **Live site:** https://suryansh9016-bot.github.io/chaturanga/
-**Latest version:** v28.64 web patch — 1 Jan 2027: two new puzzle packs, King & Early Checkmate (15) and Endgame Puzzles Part 2 (15), Lichess CC0 puzzles; SW cache chaturanga-v28-65.
+**Latest version:** v28.64 web patch — 2 Jan 2027: new puzzle pack Deceptive King Checkmate Part 2 (30 mate-in-2/3 puzzles, Lichess CC0); SW cache chaturanga-v28-66.
+**Previous version:** v28.64 web patch — 1 Jan 2027: two new puzzle packs, King & Early Checkmate (15) and Endgame Puzzles Part 2 (15), Lichess CC0 puzzles; SW cache chaturanga-v28-65.
 **Previous version:** v28.64 — 30 Dec 2026: new famous game Stockfish vs Leela (CCC23 Rapid Finals 2024, four-sacrifice stalemate) in Save > Matches, now in the APK too; in-app update check fixed (APK fetches live version.json instead of a relative path that 404s on appassets); SW cache chaturanga-v28-64.
 **Previous version:** v28.63 web patch — 30 Dec 2026: same famous game web-only; SW cache chaturanga-v28-63b.
 **Previous version:** v28.63 base — 22 Dec 2026, app-open offline fix (native: old service worker storage purged once per version before WebView creation, every appassets.android.com request served manually from APK assets with 404-on-miss, never DNS escape to the raw Android error page); SW cache chaturanga-v28-63.
